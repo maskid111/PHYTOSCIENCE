@@ -17,7 +17,7 @@ and the full order opens ready to send in WhatsApp. No online payment, no server
 ## Admin panel
 
 Open `/admin/` on the site, on a phone or computer. Add, edit, reorder or remove
-products, packages and package levels, upload pictures, and change contact details.
+products, packages and package levels, upload pictures (including each product's slideshow), and change contact details.
 Each save is stored in this repository and the site rebuilds itself in a few minutes.
 If a save contains a mistake, such as a package with no products, the site stays as it was
 and the failed deployment's log on Vercel says what to fix.

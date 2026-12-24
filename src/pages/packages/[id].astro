@@ -4,6 +4,8 @@ import Icon from '../../components/Icon.astro';
 import PackageCard from '../../components/PackageCard.astro';
 import DeliveryCheck from '../../components/DeliveryCheck.astro';
 import { packages, tiers, naira, href, count, contentsOf, contentsText, unitsIn, savingText, stockText, type Package } from '../../data/catalogue';
+import Slides from '../../components/Slides.astro';
+import { gallery } from '../../lib/images';
 import { wallHtml } from '../../lib/wall';
 import { waLink, askAbout } from '../../lib/order';
 export const getStaticPaths = () => [
@@ -14,6 +16,9 @@ const { p, t } = Astro.props as { p?: Package; t?: (typeof tiers)[number] };
 const tier = t ?? tiers.find((x) => x.id === p!.tier)!;
 const inTier = packages.filter((x) => x.tier === tier.id);
 const others = inTier.filter((x) => x !== p);
+/** Each product inside, taking turns: best photo of each first, then the next of each. */
+const inPack = p ? contentsOf(p).map(([x]) => ({ x, photos: gallery(x).slice(0, 3) })) : [];
+const photos = [0, 1, 2].flatMap((n) => inPack.flatMap(({ x, photos }) => (photos[n] ? [{ src: photos[n], alt: `${x.name}, included in ${p!.name}`, href: href(x) }] : [])));
 const codesText = inTier.map((x) => x.code).join(inTier.length > 2 ? ', ' : ' and ');
 ---
 {t ? (
@@ -49,6 +54,10 @@ const codesText = inTier.map((x) => x.code).join(inTier.length > 2 ? ', ' : ' an
           </div>
         </div>
       </div>
+      {photos.length > 0 && <section class="look">
+        <div class="sec-head"><h2>A closer look at what's inside</h2><p>Tap a picture to read more about that product.</p></div>
+        <Slides auto label={`Products in ${p!.name}`} sizes="(min-width: 960px) 560px, 92vw" slides={photos} />
+      </section>}
       {others.length > 0 && <section style="padding-bottom:56px">
         <div class="sec-head"><h2>Compare with {others.map((x) => x.code).join(' or ')}</h2></div>
         <div class="grid-k pair">{others.map((x) => <PackageCard pack={x} />)}</div>

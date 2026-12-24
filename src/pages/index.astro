@@ -6,23 +6,17 @@ import DeliveryCheck from '../components/DeliveryCheck.astro';
 import Icon from '../components/Icon.astro';
 import Faqs from '../components/Faqs.astro';
 import { products, packages, naira, href } from '../data/catalogue';
-import { packImage } from '../lib/images';
+import Slides from '../components/Slides.astro';
+import { packImage, gallery } from '../lib/images';
 import { groups } from '../data/catalogue';
-import apple from '../assets/art/apple.png';
-import doubleStemcell from '../assets/home/double-stemcell.webp';
-import crystalCell from '../assets/home/crystal-cell.webp';
-import snowphyll from '../assets/home/snowphyll-forte.webp';
-import iiq from '../assets/home/iiq-plus.webp';
-import essence from '../assets/home/miracle-intense-essence.webp';
 import apples from '../assets/home/apples.jpg';
 import grapes from '../assets/home/grapes.jpg';
 import tomatoes from '../assets/home/tomatoes.jpg';
 import { orderMessage } from '../lib/order';
 const sample = orderMessage('PSC-261224-A7KD', [{ id: packages[0].id, qty: 1 }], { name: 'Your name', phone: 'Your phone number', email: '', state: 'Lagos', lga: 'Eti-Osa', town: 'Lekki', street: 'Your street address', landmark: '', note: '', offers: false }).replaceAll('*', '');
-const cast = [
-  { src: essence, at: 'mie' }, { src: crystalCell, at: 'cc' }, { src: iiq, at: 'iiq' },
-  { src: snowphyll, at: 'sf' }, { src: doubleStemcell, at: 'ds' },
-];
+/** Studio photo of each product first, then a second photo of each. */
+const shot = products.filter((p) => gallery(p).length);
+const hero = [0, 1].flatMap((n) => shot.flatMap((p) => (gallery(p)[n] ? [{ src: gallery(p)[n], alt: p.name, href: href(p) }] : [])));
 const about: Record<string, string> = {
   Nutrition: 'Drink mixes and blends with fruit and plant extracts.',
   Skincare: 'The Triple Stemcell range, for use on your skin.',
@@ -33,14 +27,11 @@ const madeWith = products.flatMap((p) => { const f = p.facts.find(([k]) => k ===
   <section class="hello">
     <div class="wrap hello-in">
       <div class="hello-copy">
-        <h1>Welcome to Phytoscience</h1>
-        <p>Your Nigerian online shop for fruit and plant drinks and Triple Stemcell skincare. Choose what you like, then order on WhatsApp.</p>
+        <h1>Welcome<br /> to everyday<br /> wellness</h1>
+        <p>Discover Phytoscience: premium drinks made with apple, grape and other plant extracts, and Triple Stemcell skincare, delivered to you in Nigeria.</p>
         <div class="hello-act"><a class="btn btn-main" href="/shop/">Shop products</a><a class="btn btn-white" href="/packages/">See packages</a></div>
       </div>
-      <div class="cast" role="img" aria-label="Phytoscience products gathered around the green apple from our logo">
-        <Image class="c-apple" src={apple} alt="" widths={[240, 420, 640]} sizes="(min-width: 960px) 300px, 46vw" loading="eager" fetchpriority="high" />
-        {cast.map((x) => <Image class={`c-${x.at}`} src={x.src} alt="" widths={[180, 340, 520]} sizes="(min-width: 960px) 250px, 40vw" loading="eager" />)}
-      </div>
+      {hero.length > 0 && <Slides auto eager class="hello-slides" label="Phytoscience products" sizes="(min-width: 960px) 580px, 92vw" slides={hero} />}
     </div>
   </section>
 
@@ -61,21 +52,26 @@ const madeWith = products.flatMap((p) => { const f = p.facts.find(([k]) => k ===
   </section>
 
   <section class="ways wrap" aria-label="Ways to shop">
-    {groups.slice(0, 2).map((g, i) => (
-      <a class={`way way-${i}`} href={`/shop/#${g.id}`}>
-        <span><b>{g.name}</b><small>{about[g.name] ?? `${g.items.length} products`}</small><u>Shop {g.name.toLowerCase()}</u></span>
-        <i>{g.items.filter((p) => p.photo).concat(g.items.filter((p) => !p.photo)).slice(0, 2).map((p) => <Image src={packImage(p)} alt="" widths={[180, 340, 520]} sizes="(min-width: 960px) 260px, 34vw" />)}</i>
-      </a>
-    ))}
+    {groups.slice(0, 2).map((g, i) => {
+      const photo = g.items.map((p) => gallery(p)[0]).find(Boolean);
+      return (
+        <a class:list={['way', `way-${i}`, photo && 'way-photo']} href={`/shop/#${g.id}`}>
+          <span><b>{g.name}</b><small>{about[g.name] ?? `${g.items.length} products`}</small><u>Shop {g.name.toLowerCase()}</u></span>
+          <i>{photo
+            ? <Image src={photo} alt="" widths={[360, 640, 960]} sizes="(min-width: 960px) 620px, 60vw" />
+            : g.items.slice(0, 2).map((p) => <Image src={packImage(p)} alt="" widths={[180, 340, 520]} sizes="(min-width: 960px) 260px, 34vw" />)}</i>
+        </a>
+      );
+    })}
     <a class="way way-2" href="/packages/">
       <span><b>Packages</b><small>{packages.length} ready-made mixes, from {naira(packages[0].price)}.</small><u>See packages</u></span>
-      <i class="stack">{[doubleStemcell, snowphyll, doubleStemcell].map((x) => <Image src={x} alt="" widths={[180, 340, 520]} sizes="(min-width: 960px) 260px, 34vw" />)}</i>
+      <i class="heap">{products.slice(0, 6).map((p) => <Image src={packImage(p)} alt="" widths={[120, 240, 360]} sizes="(min-width: 960px) 150px, 24vw" />)}</i>
     </a>
   </section>
 
   <section class="sec">
-    <div class="wrap"><div class="sec-head"><h2>Our products</h2><p>Add one to your cart, or open it to read more and see which packages include it.</p></div></div>
-    <div class="shelf" tabindex="0" role="region" aria-label="Products">{products.map((p) => <ProductCard product={p} sizes="(min-width: 960px) 330px, 74vw" />)}</div>
+    <div class="wrap"><div class="sec-head"><h2>Our products</h2><p>Swipe through the pictures, or tap one to read more.</p></div></div>
+    <div class="wrap"><div class="grid-p">{products.map((p) => <ProductCard product={p} />)}</div></div>
   </section>
 
   {madeWith.length > 0 && <section class="sec fruit">

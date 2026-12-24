@@ -1,5 +1,6 @@
 import { products, packages, findItem, blocked, naira, href, contentsText, type Item } from '../data/catalogue.ts';
 import { priceCart, MAX_QTY } from '../lib/order.ts';
+import './slides.ts';
 import { addToCart, getCart, cartUnits } from './cart.ts';
 
 const $ = <T extends HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);

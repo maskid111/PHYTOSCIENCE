@@ -20,6 +20,8 @@ export interface Product {
   /** Section of the shop, e.g. Nutrition. */
   group: string;
   image: string;
+  /** Photos for the slideshows. The first one also represents the product on the home page. */
+  gallery: string[];
   /** False while we show a drawing instead of a real photo. */
   photo: boolean;
   background: string;
@@ -57,7 +59,7 @@ export type Item = Product | Package;
 /** What the admin panel may save: optional boxes can be missing, empty or null. */
 type Maybe<T> = T | null | undefined;
 interface RawProduct {
-  name: string; id: string; group?: Maybe<string>; image?: Maybe<string>; photo?: Maybe<boolean>; background?: Maybe<string>; shape?: Maybe<string>;
+  name: string; id: string; group?: Maybe<string>; image?: Maybe<string>; gallery?: Maybe<string[]>; photo?: Maybe<boolean>; background?: Maybe<string>; shape?: Maybe<string>;
   price?: Maybe<number | string>; stock?: Maybe<string>; summary?: Maybe<string>; facts?: Maybe<{ label: string; value: string }[]>;
   unit?: Maybe<{ one?: Maybe<string>; many?: Maybe<string> }>; search?: Maybe<string>;
 }
@@ -76,6 +78,7 @@ export const products: Product[] = (productData.products as RawProduct[]).map((p
   name: text(p.name),
   group: text(p.group) || 'More products',
   image: p.image ?? '',
+  gallery: p.gallery ?? [],
   photo: p.photo ?? true,
   background: p.background || '#eff6ea',
   shape: p.shape === 'wide' || p.shape === 'square' ? p.shape : 'tall',

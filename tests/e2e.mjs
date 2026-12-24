@@ -22,6 +22,34 @@ async function open(opts = phone) {
   return p;
 }
 const checks = {
+  async 'slideshows move, stop when touched and respect reduced motion'() {
+    const now = (p) => p.evaluate(() => { const t = document.querySelector('.hello .slides-track'); return Math.round(t.scrollLeft / t.clientWidth); });
+    const desk = { viewport: { width: 1280, height: 900 } };
+    const [p, calm, item] = await Promise.all([open(), open({ ...phone, reducedMotion: 'reduce' }), open(desk)]);
+    await Promise.all([p.goto(base + '/'), calm.goto(base + '/'), item.goto(base + '/products/iiq-plus/')]);
+    await p.waitForFunction(() => { const t = document.querySelector('.hello .slides-track'); return t.scrollLeft >= t.clientWidth - 2; });
+    await p.click('.hello [data-pause]');
+    const held = await now(p);
+    await p.waitForTimeout(5500);
+    assert.equal(await now(p), held, 'pause holds the picture');
+    assert.equal(await now(calm), 0, 'no auto-play with reduced motion');
+    const at = () => item.locator('.slides-thumbs [aria-current]').getAttribute('data-to');
+    await item.click('[data-to="5"]');
+    await item.waitForFunction(() => document.querySelector('.slides-thumbs [aria-current]').dataset.to === '5');
+    await item.hover('.slides-frame');
+    await item.click('.slides-frame .next');
+    await item.waitForFunction(() => document.querySelector('.slides-thumbs [aria-current]').dataset.to === '6');
+    await item.waitForTimeout(5000);
+    assert.equal(await at(), '6', 'choosing a picture stops auto-play');
+    const shop = await open(desk);
+    await shop.goto(base + '/shop/');
+    await shop.hover('.card-slides >> nth=0');
+    await shop.click('.card-slides .next >> nth=0');
+    await shop.waitForTimeout(700);
+    assert.ok(shop.url().endsWith('/shop/'), 'arrows do not open the product');
+    await shop.click('.card-slides .slide >> nth=1');
+    await shop.waitForURL('**/products/double-stemcell/');
+  },
   async 'order S1 + B2 reaches WhatsApp in full'() {
     const p = await open();
     await p.goto(base + '/packages/silver-s1/');
@@ -89,7 +117,7 @@ const checks = {
         await p.goto(base + (path === '/compare/' ? '/compare/?codes=p1,p2,j1' : path));
         const over = await p.evaluate(() => {
           const w = visualViewport.width;
-          return [...document.querySelectorAll('main *, header *, footer *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.right > w + 1 && !e.closest('.shelf,.scroll,.way'); }).slice(0, 2).map((e) => e.outerHTML.slice(0, 90));
+          return [...document.querySelectorAll('main *, header *, footer *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.right > w + 1 && !e.closest('.slides-track,.scroll,.way'); }).slice(0, 2).map((e) => e.outerHTML.slice(0, 90));
         });
         assert.ok(await p.evaluate(() => { scrollTo(50, 0); const x = scrollX; scrollTo(0, 0); return x === 0; }), `${path} scrolls sideways at ${width}`);
         assert.deepEqual(over, [], `${path} at ${width}`);
