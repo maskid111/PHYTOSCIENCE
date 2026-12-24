@@ -20,17 +20,17 @@ Open `/admin/` on the site, on a phone or computer. Add, edit, reorder or remove
 products, packages and package levels, upload pictures, and change contact details.
 Each save is stored in this repository and the site rebuilds itself in a few minutes.
 If a save contains a mistake, such as a package with no products, the site stays as it was
-and the Actions tab on GitHub says what to fix.
+and the failed deployment's log on Vercel says what to fix.
 
 To sign in, each person needs a GitHub account that can write to this repository, and an
 access token: GitHub > Settings > Developer settings > Fine-grained tokens, this repository
 only, with Contents set to "Read and write". Treat the token like a password.
 
-## Publishing on GitHub
+## Publishing on Vercel
 
-In the repository: Settings > Pages > Source > "GitHub Actions". Then Actions > Publish site >
-Run workflow. After that it publishes on every change to the default branch. The link is public.
-A custom domain can be added on the same Pages screen.
+Import this repository at vercel.com/new and keep the suggested settings (Astro, `npm run build`,
+`dist`). Vercel then republishes on every push, including saves from the admin panel. Connect the
+domain under Settings > Domains, then redeploy once so share links use it.
 
 ## Where things live
 

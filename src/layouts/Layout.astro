@@ -7,7 +7,6 @@ import emblem from '../assets/art/emblem.png';
 import { packImage } from '../lib/images';
 import { products, packages, tiers } from '../data/catalogue';
 import { store } from '../config';
-import { to } from '../lib/base';
 import { waLink } from '../lib/order';
 import Icon from '../components/Icon.astro';
 
@@ -37,7 +36,7 @@ const here = Astro.url.pathname;
     <meta property="og:url" content={url} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={store.name} />
-    <meta property="og:image" content={new URL(to('/share.jpg'), Astro.site)} />
+    <meta property="og:image" content={new URL('/share.jpg', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />

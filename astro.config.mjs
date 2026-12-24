@@ -2,12 +2,11 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 const privatePages = ['/cart', '/checkout', '/order-sent', '/track-order', '/compare', '/admin'];
-// The GitHub publishing job sets both. Without them the site is built for its own domain.
-const { SITE_URL, BASE_PATH } = process.env;
+// Vercel supplies the address the site is really on: your domain once connected, *.vercel.app before that.
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'phytostemcellhealth.com.ng';
 
 export default defineConfig({
-  site: SITE_URL || 'https://phytostemcellhealth.com.ng',
-  base: BASE_PATH || '/',
+  site: `https://${host}`,
   integrations: [
     sitemap({ filter: (page) => !privatePages.some((p) => new URL(page).pathname.includes(p)) }),
   ],

@@ -20,7 +20,6 @@ const caps = [...new Set(packages.map((p) => p.price))].slice(0, -1);
 </Layout>
 <script>
   import { packagesWith } from '../../data/catalogue.ts';
-  import { to } from '../../lib/base.ts';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-f]')];
   const max = $<HTMLSelectElement>('max');
@@ -58,7 +57,7 @@ const caps = [...new Set(packages.map((p) => p.price))].slice(0, -1);
     document.body.classList.toggle('docked', got.length > 0);
     const go = $<HTMLAnchorElement>('go');
     go.textContent = got.length < 2 ? 'Choose one or two more' : `Compare ${got.length} packages`;
-    if (got.length < 2) go.removeAttribute('href'); else go.href = to(`/compare/?codes=${got.map((t) => t.dataset.compare).join(',')}`);
+    if (got.length < 2) go.removeAttribute('href'); else go.href = `/compare/?codes=${got.map((t) => t.dataset.compare).join(',')}`;
   }
   ticks.forEach((t) => t.addEventListener('change', tray));
   $('untick').addEventListener('click', () => { ticks.forEach((t) => (t.checked = false)); tray(); });

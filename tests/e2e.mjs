@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM ?? import.meta.url)('playwright');
 const base = process.env.BASE ?? 'http://localhost:4321';
-// The site may sit in a folder, like /PHYTOSCIENCE on the GitHub link.
+// The site may sit in a folder, if BASE has one.
 const { origin, pathname } = new URL(base);
 const root = pathname.replace(/\/$/, '');
 const dist = process.env.DIST ?? 'dist';

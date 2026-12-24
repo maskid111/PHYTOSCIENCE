@@ -19,7 +19,6 @@ import Icon from '../components/Icon.astro';
   </div>
 </Layout>
 <script>
-  import { to } from '../lib/base.ts';
   import { read, setCart } from '../scripts/cart.ts';
   import { store } from '../config.ts';
   import type { Line } from '../lib/order.ts';
@@ -29,6 +28,6 @@ import Icon from '../components/Icon.astro';
     $('done').hidden = false; $('nothing').hidden = true;
     $('ref').textContent = o.ref; ($('again') as HTMLAnchorElement).href = o.url;
     $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(new URL(o.url).searchParams.get('text')!); $('copy').textContent = 'Message copied'; } catch { $('copy').textContent = 'Copying is blocked on this phone'; } });
-    $('edit').addEventListener('click', () => { setCart(o.lines); location.href = to('/cart/'); });
+    $('edit').addEventListener('click', () => { setCart(o.lines); location.href = '/cart/'; });
   }
 </script>

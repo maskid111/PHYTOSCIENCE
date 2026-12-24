@@ -92,7 +92,6 @@ const sample = orderMessage('PSC-261224-A7KD', [{ id: packages[0].id, qty: 1 }],
 <script>
   import { packages, packagesWith, findItem, contentsText, naira, href, blocked, type Package } from '../data/catalogue.ts';
   import { waLink } from '../lib/order.ts';
-  import { to } from '../lib/base.ts';
   import { wallHtml } from '../lib/wall.ts';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -105,7 +104,7 @@ const sample = orderMessage('PSC-261224-A7KD', [{ id: packages[0].id, qty: 1 }],
     const link = $<HTMLAnchorElement>('answer-link');
     if (!want.length) {
       $('answer').textContent = `${packages.length} packages, from ${naira(packages[0].price)} to ${naira(packages.at(-1)!.price)}.`;
-      link.textContent = 'Compare packages'; link.href = to('/packages/');
+      link.textContent = 'Compare packages'; link.href = '/packages/';
       return;
     }
     const list = names.format(want.map((c) => findItem(c)!.name));
@@ -113,7 +112,7 @@ const sample = orderMessage('PSC-261224-A7KD', [{ id: packages[0].id, qty: 1 }],
       ? `Only ${fit[0].name} includes ${want.length > 3 ? 'all of these' : list}: ${naira(fit[0].price)}.`
       : `${n} packages include ${want.length > 3 ? 'all of these' : list}, from ${naira(fit[0].price)}.`;
     link.textContent = n === 1 ? `See ${fit[0].name}` : `See ${n === packages.length ? 'all ' : ''}${n} packages`;
-    link.href = n === 1 ? href(fit[0]) : to(`/packages/?has=${want.join(',')}`);
+    link.href = n === 1 ? href(fit[0]) : `/packages/?has=${want.join(',')}`;
   }
   picks.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); answer(); }));
   answer();
@@ -136,7 +135,7 @@ const sample = orderMessage('PSC-261224-A7KD', [{ id: packages[0].id, qty: 1 }],
     range.style.setProperty('--p', `${(Number(range.value) / Math.max(1, prices.length - 1)) * 100}%`);
     range.setAttribute('aria-valuetext', `${naira(price)}, ${here.map((p) => p.name).join(' or ')}`);
     $('bud-price').textContent = naira(price);
-    const a = $<HTMLAnchorElement>('bud-fit'); a.textContent = `See ${fit === 1 ? 'the one package' : fit === 2 ? 'both packages' : `all ${fit} packages`} within this budget`; a.href = to(`/packages/?max=${price}`);
+    const a = $<HTMLAnchorElement>('bud-fit'); a.textContent = `See ${fit === 1 ? 'the one package' : fit === 2 ? 'both packages' : `all ${fit} packages`} within this budget`; a.href = `/packages/?max=${price}`;
     $('bud-tabs').innerHTML = here.map((p) => `<button class="chip" data-id="${p.id}">${p.name}</button>`).join('');
     show(here[0]);
   }

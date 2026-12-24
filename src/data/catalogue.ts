@@ -7,7 +7,6 @@
 import productData from './products.json' with { type: 'json' };
 import levelData from './levels.json' with { type: 'json' };
 import packageData from './packages.json' with { type: 'json' };
-import { to } from '../lib/base.ts';
 
 /** 'ask' = orders accepted, staff confirm stock on WhatsApp. 'out' = cannot be ordered. */
 export type Stock = 'ask' | 'in' | 'out';
@@ -138,7 +137,7 @@ export const findItem = (id: string) => byId.get(id);
 export const findPackage = (code: string) => packages.find((p) => p.code.toLowerCase() === code.toLowerCase());
 
 export const naira = (n: number) => '₦' + n.toLocaleString('en-NG').replace(/\u00a0/g, ',');
-export const href = (i: Item) => to(i.kind === 'product' ? `/products/${i.id}/` : `/packages/${i.id}/`);
+export const href = (i: Item) => (i.kind === 'product' ? `/products/${i.id}/` : `/packages/${i.id}/`);
 export const count = (n: number, [one, many]: [string, string]) => `${n} ${n === 1 ? one : many}`;
 
 /** Contents in catalogue order: [product, quantity] pairs. */
