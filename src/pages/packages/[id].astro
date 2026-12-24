@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import PackageCard from '../../components/PackageCard.astro';
 import DeliveryCheck from '../../components/DeliveryCheck.astro';
-import { packages, tiers, naira, href, count, contentsOf, unitsIn, savingText, stockText, type Package } from '../../data/catalogue';
+import { packages, tiers, naira, href, count, contentsOf, contentsText, unitsIn, savingText, stockText, type Package } from '../../data/catalogue';
 import { wallHtml } from '../../lib/wall';
 import { waLink, askAbout } from '../../lib/order';
 export const getStaticPaths = () => [
@@ -17,18 +17,18 @@ const others = inTier.filter((x) => x !== p);
 const codesText = inTier.map((x) => x.code).join(inTier.length > 2 ? ', ' : ' and ');
 ---
 {t ? (
-  <Layout title={`Compare Phytoscience ${t.name} ${codesText}`} description={`${t.intro} See prices and exact pack counts for every ${t.name} option.`} wa={`Hello, I'm comparing ${t.name} ${codesText}. Can you confirm availability and the delivery fee to my area?`}>
+  <Layout title={`${inTier.length > 1 ? 'Compare ' : ''}Phytoscience ${t.name} ${codesText}`} description={`${t.intro} See prices and exact pack counts for every ${t.name} option.`} wa={`Hello, I'm comparing ${t.name} ${codesText}. Can you confirm availability and the delivery fee to my area?`}>
     <div class="wrap">
       <a class="crumb" href="/packages/"><Icon name="back" size={20} />All packages</a>
       <h1>{t.heading}</h1>
       <p class="lede">{t.intro}</p>
       <div class:list={['grid-k', inTier.length === 2 && 'pair']} style="margin:28px 0">{inTier.map((x) => <PackageCard pack={x} />)}</div>
-      <a class="btn btn-soft" href={`/compare/?codes=${inTier.map((x) => x.code.toLowerCase()).join(',')}`}>Compare side by side</a>
+      {inTier.length > 1 && <a class="btn btn-soft" href={`/compare/?codes=${inTier.slice(0, 3).map((x) => x.code.toLowerCase()).join(',')}`}>Compare side by side</a>}
       <div class="narrow" style="padding-block:48px 72px"><DeliveryCheck about={t.name} /></div>
     </div>
   </Layout>
 ) : (
-  <Layout title={`${p!.name} Package Price & Contents`} description={`${p!.name} is ${naira(p!.price)}. ${p!.summary}`} wa={askAbout(p!)}>
+  <Layout title={`${p!.name} Package Price & Contents`} description={`${p!.name} is ${naira(p!.price)}. ${p!.summary || contentsText(p!)}`} wa={askAbout(p!)}>
     <div class="wrap">
       <a class="crumb" href="/packages/"><Icon name="back" size={20} />All packages</a>
       <div class="detail">
@@ -36,7 +36,7 @@ const codesText = inTier.map((x) => x.code).join(inTier.length > 2 ? ', ' : ' an
         <div class="info">
           <div class="khead"><h1>{p!.name}</h1>{p!.promo && <span class="tag">Promo</span>}</div>
           <div><p class="price num">{naira(p!.price)}</p><p class="save num">{savingText(p!)}</p></div>
-          <p class="lead">{p!.summary}</p>
+          <p class="lead">{p!.summary || contentsText(p!)}</p>
           <div class="buy" data-main-buy>
             <div class="qty"><button data-step="-1" aria-label="One less"><Icon name="minus" size={20} /></button><input id="qty" inputmode="numeric" value="1" min="1" aria-label="Quantity" /><button data-step="1" aria-label="One more"><Icon name="plus" size={20} /></button></div>
             <button class="btn btn-main" data-add={p!.id} data-qty="#qty">Add to cart</button>
@@ -45,15 +45,15 @@ const codesText = inTier.map((x) => x.code).join(inTier.length > 2 ? ', ' : ' an
           <p class="note">{p!.promo ? "This is a promo package. We'll confirm it is still running, and that you qualify for it, before you pay." : `${stockText(p!)}, along with the delivery fee, before you pay.`}</p>
           <div>
             <h2 style="font-size:1.5rem;margin:12px 0 14px">{unitsIn(p!)} items inside</h2>
-            <div class="rows">{contentsOf(p!).map(([x, q]) => <a href={href(x)}><i class={`t t-${x.code}`}></i><span><b>{x.name}</b><small>{x.facts[0][0] === 'Pack size' ? x.facts[0][1] : x.facts.at(-1)![1]}</small></span><span class="num">{count(q, x.unit)}</span></a>)}</div>
+            <div class="rows">{contentsOf(p!).map(([x, q]) => <a href={href(x)}><i class={`t t-${x.id}`}></i><span><b>{x.name}</b><small>{(x.facts.find(([k]) => k === 'Pack size') ?? x.facts.at(-1))?.[1]}</small></span><span class="num">{count(q, x.unit)}</span></a>)}</div>
           </div>
         </div>
       </div>
-      <section style="padding-bottom:56px">
+      {others.length > 0 && <section style="padding-bottom:56px">
         <div class="sec-head"><h2>Compare with {others.map((x) => x.code).join(' or ')}</h2></div>
         <div class="grid-k pair">{others.map((x) => <PackageCard pack={x} />)}</div>
-        <a class="link" href={`/compare/?codes=${inTier.map((x) => x.code.toLowerCase()).join(',')}`}>See {codesText} side by side</a>
-      </section>
+        <a class="link" href={`/compare/?codes=${inTier.slice(0, 3).map((x) => x.code.toLowerCase()).join(',')}`}>See {codesText} side by side</a>
+      </section>}
       <div class="narrow" style="padding-bottom:72px"><DeliveryCheck about={p!.name} /></div>
     </div>
     <div class="buybar" data-buybar inert><div><b class="num">{naira(p!.price)}</b><span>{p!.name}</span></div><button class="btn btn-main" data-add={p!.id} data-qty="#qty">Add to cart</button></div>

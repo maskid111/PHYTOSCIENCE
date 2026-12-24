@@ -1,0 +1,168 @@
+{
+  "products": [
+    {
+      "name": "Double Stemcell",
+      "id": "double-stemcell",
+      "image": "/src/assets/packs/double-stemcell.png",
+      "photo": true,
+      "background": "#4b0d1a",
+      "shape": "wide",
+      "price": 60000,
+      "stock": "ask",
+      "summary": "A fruit blend featuring Swiss apple and Burgundy grape extracts.",
+      "facts": [
+        {
+          "label": "Pack size",
+          "value": "14 sachets of 1,200 mg"
+        },
+        {
+          "label": "Features",
+          "value": "Swiss apple and Burgundy grape extracts"
+        },
+        {
+          "label": "Type",
+          "value": "Nutrition"
+        }
+      ],
+      "unit": {
+        "one": "pack",
+        "many": "packs"
+      },
+      "search": "double stem cell doublestemcell apple grape ds"
+    },
+    {
+      "name": "Crystal Cell",
+      "id": "crystal-cell",
+      "image": "/src/assets/packs/crystal-cell.png",
+      "photo": false,
+      "background": "#d3482f",
+      "shape": "tall",
+      "price": 60000,
+      "stock": "ask",
+      "summary": "A blend featuring tomato extract, packed in sachets inside a pouch.",
+      "facts": [
+        {
+          "label": "Features",
+          "value": "Tomato extract"
+        },
+        {
+          "label": "Type",
+          "value": "Nutrition"
+        }
+      ],
+      "unit": {
+        "one": "pack",
+        "many": "packs"
+      },
+      "search": "crystalcell crystal cell tomato cc"
+    },
+    {
+      "name": "Snowphyll Forte",
+      "id": "snowphyll-forte",
+      "image": "/src/assets/packs/snowphyll-forte.png",
+      "photo": true,
+      "background": "#c4e6f4",
+      "shape": "wide",
+      "price": 60000,
+      "stock": "ask",
+      "summary": "A botanical drink mix with wheat grass, chlorophyll and snow algae.",
+      "facts": [
+        {
+          "label": "Pack size",
+          "value": "15 sachets of 3,000 mg"
+        },
+        {
+          "label": "Features",
+          "value": "Wheat grass, chlorophyll and snow algae"
+        },
+        {
+          "label": "Type",
+          "value": "Nutrition"
+        }
+      ],
+      "unit": {
+        "one": "pack",
+        "many": "packs"
+      },
+      "search": "snowphyll snow phyll snowphyl chlorophyll algae sf"
+    },
+    {
+      "name": "iiQ Plus",
+      "id": "iiq-plus",
+      "image": "/src/assets/packs/iiq-plus.png",
+      "photo": true,
+      "background": "#dcd0fa",
+      "shape": "tall",
+      "price": 100000,
+      "stock": "ask",
+      "summary": "A mixed fruit juice drink with lutein, zeaxanthin and goji berry.",
+      "facts": [
+        {
+          "label": "Features",
+          "value": "Lutein, zeaxanthin and goji berry"
+        },
+        {
+          "label": "Type",
+          "value": "Nutrition"
+        }
+      ],
+      "unit": {
+        "one": "box",
+        "many": "boxes"
+      },
+      "search": "iiq iq plus iiqplus juice lutein goji"
+    },
+    {
+      "name": "H2O Moisturizer",
+      "id": "triple-stemcell-h2o-moisturizer",
+      "image": "/src/assets/packs/h2o-moisturizer.png",
+      "photo": false,
+      "background": "#f3d9d8",
+      "shape": "square",
+      "price": null,
+      "stock": "ask",
+      "summary": "A moisturising gel in the Triple Stemcell skincare range.",
+      "facts": [
+        {
+          "label": "Range",
+          "value": "Triple Stemcell"
+        },
+        {
+          "label": "Type",
+          "value": "Skincare, for use on skin only"
+        }
+      ],
+      "unit": {
+        "one": "unit",
+        "many": "units"
+      },
+      "search": "h2o h20 triple stemcell stem cell moisturizer moisturiser gel skincare cream"
+    },
+    {
+      "name": "Miracle Intense Essence",
+      "id": "triple-stemcell-miracle-intense-essence",
+      "image": "/src/assets/packs/miracle-intense-essence.png",
+      "photo": false,
+      "background": "#f3d9d8",
+      "shape": "tall",
+      "price": 100000,
+      "stock": "ask",
+      "summary": "A topical skincare essence in the Triple Stemcell range.",
+      "facts": [
+        {
+          "label": "Range",
+          "value": "Triple Stemcell"
+        },
+        {
+          "label": "Type",
+          "value": "Skincare, for use on skin only"
+        }
+      ],
+      "unit": {
+        "one": "unit",
+        "many": "units"
+      },
+      "search": "mie triple stemcell stem cell miracle intense essence serum skincare"
+    }
+  ]
+}

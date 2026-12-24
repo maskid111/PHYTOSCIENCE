@@ -73,7 +73,7 @@ function search() {
   const words = box.value.split(/\s+/).map(norm).filter(Boolean);
   const all = norm(box.value);
   const hits = index.filter(([k]) => !all || k.includes(all) || words.every((w) => k.includes(w))).map(([, i]) => i).slice(0, all ? 12 : 6);
-  list.innerHTML = hits.map((i) => `<li><a href="${href(i)}"><i class="t ${i.kind === 'product' ? 't-' + i.code : 'code'}">${i.kind === 'package' ? i.code : ''}</i><span><b>${i.name}</b><small>${i.kind === 'package' ? contentsText(i) : i.summary}</small></span><span class="num">${i.price === null ? 'Ask' : naira(i.price)}</span></a></li>`).join('');
+  list.innerHTML = hits.map((i) => `<li><a href="${href(i)}"><i class="t ${i.kind === 'product' ? 't-' + i.id : 'code'}">${i.kind === 'package' ? i.code : ''}</i><span><b>${i.name}</b><small>${i.kind === 'package' ? contentsText(i) : i.summary}</small></span><span class="num">${i.price === null ? 'Ask' : naira(i.price)}</span></a></li>`).join('');
   $('#noresults')!.hidden = hits.length > 0;
 }
 box?.addEventListener('input', search);

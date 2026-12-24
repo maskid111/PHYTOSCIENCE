@@ -5,6 +5,10 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM ?? import.meta.url)('playwright');
 const base = process.env.BASE ?? 'http://localhost:4321';
+// The site may sit in a folder, like /PHYTOSCIENCE on the GitHub link.
+const { origin, pathname } = new URL(base);
+const root = pathname.replace(/\/$/, '');
+const dist = process.env.DIST ?? 'dist';
 const b = await chromium.launch();
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
 const errors = [];
@@ -52,7 +56,7 @@ const checks = {
   },
   async 'filters, compare and search'() {
     const p = await open();
-    await p.goto(base + '/packages/?has=iiq&max=2124100');
+    await p.goto(base + '/packages/?has=iiq-plus&max=2124100');
     assert.equal(await p.locator('[data-pack]:visible').count(), 4);
     await p.click('#reset');
     await p.waitForFunction(() => document.querySelectorAll('[data-pack]:not([hidden])').length === 11);
@@ -61,7 +65,7 @@ const checks = {
     for (const [q, want] of [['double stem cell', '/products/double-stemcell/'], ['IIQ', '/products/iiq-plus/'], ['snowphyll', '/products/snowphyll-forte/'], ['b1', '/packages/bronze-b1/']]) {
       await p.click('[data-open=search]');
       await p.fill('#q', q);
-      assert.equal(await p.locator('#results a').first().getAttribute('href'), want, q);
+      assert.equal(await p.locator('#results a').first().getAttribute('href'), root + want, q);
       await p.click('#search [data-close]');
     }
   },
@@ -72,10 +76,10 @@ const checks = {
     await p.evaluate(() => localStorage.setItem('phyto-cart', '[{"id":"triple-stemcell-h2o-moisturizer","qty":1}]'));
     await p.goto(base + '/cart/');
     await p.getByText('Price on request').waitFor();
-    assert.equal(await p.locator('a[href="/checkout/"]').count(), 0);
+    assert.equal(await p.locator('a[href$="/checkout/"]').count(), 0);
   },
   async 'every page fits 320, 390, 768 and 1280 wide, and links resolve'() {
-    const pages = readdirSync('dist', { recursive: true }).map(String).filter((f) => f.endsWith('index.html')).map((f) => '/' + f.replace('index.html', ''));
+    const pages = readdirSync(dist, { recursive: true }).map(String).filter((f) => f.endsWith('index.html') && !f.startsWith('admin')).map((f) => '/' + f.replace('index.html', ''));
     const links = new Set();
     await Promise.all([320, 390, 768, 1280].map(async (width) => {
       const p = await open({ viewport: { width, height: 800 }, isMobile: width < 700, hasTouch: width < 700 });
@@ -92,11 +96,13 @@ const checks = {
         for (const h of await p.$$eval('a[href^="/"]', (a) => a.map((x) => x.getAttribute('href').split('?')[0]))) links.add(h);
       }
     }));
-    for (const l of links) assert.equal((await fetch(base + l)).status, 200, l);
+    for (const l of links) assert.equal((await fetch(origin + l)).status, 200, l);
   },
 };
-const results = await Promise.allSettled(Object.values(checks).map((f) => f()));
-Object.keys(checks).forEach((n, i) => console.log(results[i].status === 'fulfilled' ? 'ok  ' : 'FAIL', n, results[i].reason?.message ?? ''));
+const only = process.env.ONLY;
+const run = Object.entries(checks).filter(([n]) => !only || n.includes(only));
+const results = await Promise.allSettled(run.map(([, f]) => f()));
+run.map(([n]) => n).forEach((n, i) => console.log(results[i].status === 'fulfilled' ? 'ok  ' : 'FAIL', n, results[i].reason?.message ?? ''));
 if (errors.length) console.log('Page errors:', errors);
 await b.close();
 process.exit(errors.length || results.some((r) => r.status === 'rejected') ? 1 : 0);

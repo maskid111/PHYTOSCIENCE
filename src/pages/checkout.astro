@@ -39,6 +39,7 @@ import { states } from '../lib/states';
   </div>
 </Layout>
 <script>
+  import { to } from '../lib/base.ts';
   import { naira, contentsText } from '../data/catalogue.ts';
   import { priceCart, orderMessage, orderRef, nigerianPhone, waLink, type Customer } from '../lib/order.ts';
   import { getCart, setCart, read, write } from '../scripts/cart.ts';
@@ -72,7 +73,7 @@ import { states } from '../lib/states';
   function draw() {
     const { ok, subtotal } = priceCart(getCart());
     $('empty').hidden = ok.length > 0; $('body').hidden = !ok.length;
-    $('sum').innerHTML = `<h2>Your order</h2>${ok.map(({ item: i, qty, total }) => `<div class="sum"><span>${i.name} x ${qty}${i.kind === 'package' ? `<br><small class="mute">${contentsText(i)}</small>` : ''}</span><span class="num">${naira(total)}</span></div>`).join('')}<p class="sum"><span>Items total</span><b class="num">${naira(subtotal)}</b></p><p class="note">Delivery is not included. We confirm the fee on WhatsApp before you pay.</p><a class="link" href="/cart/">Edit cart</a>`;
+    $('sum').innerHTML = `<h2>Your order</h2>${ok.map(({ item: i, qty, total }) => `<div class="sum"><span>${i.name} x ${qty}${i.kind === 'package' ? `<br><small class="mute">${contentsText(i)}</small>` : ''}</span><span class="num">${naira(total)}</span></div>`).join('')}<p class="sum"><span>Items total</span><b class="num">${naira(subtotal)}</b></p><p class="note">Delivery is not included. We confirm the fee on WhatsApp before you pay.</p><a class="link" href="${to('/cart/')}">Edit cart</a>`;
     preview();
   }
   function preview() { $('msg').textContent = orderMessage(ref, getCart(), details()).replaceAll('*', ''); }
@@ -93,7 +94,7 @@ import { states } from '../lib/states';
     write('localStorage', 'phyto-ref', ref);
     const w = window.open(url, '_blank');
     if (w) w.opener = null;
-    if (read('sessionStorage', 'phyto-order')) { setCart([]); location.href = '/order-sent/'; }
+    if (read('sessionStorage', 'phyto-order')) { setCart([]); location.href = to('/order-sent/'); }
     else if (!w) location.href = url;
   });
   document.addEventListener('cart', draw);

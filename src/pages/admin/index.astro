@@ -1,0 +1,20 @@
+---
+import icon from '../../assets/art/emblem.png';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Phytoscience admin</title>
+    <link rel="icon" href="/favicon-96.png" type="image/png" />
+  </head>
+  <body data-logo={icon.src}>
+    <script>
+      import CMS from '@sveltia/cms';
+      import { config } from '../../admin/config.ts';
+      CMS.init({ config: config(document.body.dataset.logo!) });
+    </script>
+  </body>
+</html>

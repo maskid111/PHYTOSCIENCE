@@ -1,0 +1,34 @@
+{
+  "levels": [
+    {
+      "name": "Bronze",
+      "id": "bronze",
+      "heading": "Two ways to buy Bronze",
+      "intro": "Both include one pack of Snowphyll Forte. Choose the second product you want."
+    },
+    {
+      "name": "Silver",
+      "id": "silver",
+      "heading": "Two ways to buy Silver",
+      "intro": "Both include four Crystal Cell packs. S1 adds Double Stemcell, S2 adds more Snowphyll Forte."
+    },
+    {
+      "name": "Gold",
+      "id": "gold",
+      "heading": "Three ways to buy Gold",
+      "intro": "G1 is the standard mix. G2 and G3 are promo packages that add iiQ Plus."
+    },
+    {
+      "name": "Jnr. Platinum",
+      "id": "jnr-platinum",
+      "heading": "Which product do you want more of?",
+      "intro": "J1 is mostly Crystal Cell. J2 reverses the counts and is mostly Double Stemcell."
+    },
+    {
+      "name": "Platinum",
+      "id": "platinum",
+      "heading": "Two ways to buy Platinum",
+      "intro": "Both include 30 Double Stemcell packs. P2 has more of the rest and adds skincare."
+    }
+  ]
+}

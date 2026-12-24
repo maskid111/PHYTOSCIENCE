@@ -1,6 +1,6 @@
 # Phytoscience Stem Cell Therapy store
 
-A fast static shop, mobile first. Customers fill a cart, enter delivery details,
+A fast static shop with an admin panel, mobile first. Customers fill a cart, enter delivery details,
 and the full order opens ready to send in WhatsApp. No online payment, no server.
 
 ## Run it
@@ -14,22 +14,32 @@ and the full order opens ready to send in WhatsApp. No online payment, no server
 
 `dist/` is plain files and can go on any host.
 
-## Where to change things
+## Admin panel
+
+Open `/admin/` on the site, on a phone or computer. Add, edit, reorder or remove
+products, packages and package levels, upload pictures, and change contact details.
+Each save is stored in this repository and the site rebuilds itself in a few minutes.
+If a save contains a mistake, such as a package with no products, the site stays as it was
+and the Actions tab on GitHub says what to fix.
+
+To sign in, each person needs a GitHub account that can write to this repository, and an
+access token: GitHub > Settings > Developer settings > Fine-grained tokens, this repository
+only, with Contents set to "Read and write". Treat the token like a password.
+
+## Publishing on GitHub
+
+In the repository: Settings > Pages > Source > "GitHub Actions". Then Actions > Publish site >
+Run workflow. After that it publishes on every change to the default branch. The link is public.
+A custom domain can be added on the same Pages screen.
+
+## Where things live
 
 | What | File |
 | --- | --- |
-| Prices, stock, package contents, promo end dates | `src/data/catalogue.ts` |
-| WhatsApp number, phone, email, launch switch | `src/config.ts` |
+| Products, packages, levels, contact details | `src/data/*.json` (edited by the admin panel) |
+| Product pictures | `src/assets/packs/` |
+| Boxes shown in the admin panel | `src/admin/config.ts` |
+| Rules that stop a broken save | `problems()` in `src/data/catalogue.ts` |
 | Wording of the order message | `src/lib/order.ts` |
-| Product pictures | `src/assets/packs/` (transparent PNG, same file name) |
 
-- Sold out: set `stock: 'out'`. The buy button is replaced everywhere, including saved carts.
-- Promo dates: set `promoEnds` on the package. It stops being orderable at the end of that day, Lagos time.
-- Real photo added: replace the PNG and set `photo: true` on the product.
-
-After any change, rebuild and upload `dist/` again. If a price changes, update the figures in `tests/store.test.ts` too.
-
-## Before launch
-
-`launched` in `src/config.ts` is `false`, which asks Google not to list the site.
-Set it to `true` once `docs/questions-for-founder.md` is answered.
+"Let Google list the site" under Contact details is off until launch.

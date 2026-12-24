@@ -1,27 +1,36 @@
 /**
  * The one catalogue. Every price, quantity, card, filter, cart total and
- * WhatsApp message on the site is built from this file.
+ * WhatsApp message on the site is built from the JSON files beside this one.
+ * The admin panel at /admin/ edits those files, so nothing here may assume how
+ * many products, levels or packages there are.
  */
+import productData from './products.json' with { type: 'json' };
+import levelData from './levels.json' with { type: 'json' };
+import packageData from './packages.json' with { type: 'json' };
+import { to } from '../lib/base.ts';
 
-export type ProductCode = 'ds' | 'cc' | 'sf' | 'iiq' | 'h2o' | 'mie';
 /** 'ask' = orders accepted, staff confirm stock on WhatsApp. 'out' = cannot be ordered. */
 export type Stock = 'ask' | 'in' | 'out';
+export type Shape = 'tall' | 'square' | 'wide';
 
 export interface Product {
   kind: 'product';
+  /** Also the web address: /products/<id>/ */
   id: string;
-  code: ProductCode;
   name: string;
+  image: string;
+  /** False while we show a drawing instead of a real photo. */
+  photo: boolean;
+  background: string;
+  shape: Shape;
   /** What one sale unit is called: "2 packs", "1 box". */
   unit: [one: string, many: string];
   /** null = price on request, cannot be added to the cart. */
   price: number | null;
   stock: Stock;
   summary: string;
-  /** Only facts printed on the pack or given in the brief. */
+  /** Only facts printed on the pack or supplied by the business. */
   facts: [label: string, value: string][];
-  /** False while we show a drawing instead of a real photo. */
-  photo: boolean;
   search: string;
 }
 
@@ -29,112 +38,116 @@ export interface Package {
   kind: 'package';
   id: string;
   code: string;
-  tier: TierId;
+  tier: string;
   name: string;
   price: number;
   stock: Stock;
   promo: boolean;
   /** Last day of the promo, e.g. '2027-01-31'. null = no date supplied yet. */
   promoEnds: string | null;
-  contents: Partial<Record<ProductCode, number>>;
+  /** Product id to quantity. */
+  contents: Record<string, number>;
   summary: string;
 }
 
-export type TierId = 'bronze' | 'silver' | 'gold' | 'jnr-platinum' | 'platinum';
+export interface Tier { id: string; name: string; heading: string; intro: string }
 export type Item = Product | Package;
 
-export const products: Product[] = [
-  {
-    kind: 'product', id: 'double-stemcell', code: 'ds', name: 'Double Stemcell',
-    unit: ['pack', 'packs'], price: 60_000, stock: 'ask', photo: true,
-    summary: 'A fruit blend featuring Swiss apple and Burgundy grape extracts.',
-    facts: [['Pack size', '14 sachets of 1,200 mg'], ['Features', 'Swiss apple and Burgundy grape extracts'], ['Type', 'Nutrition']],
-    search: 'double stem cell doublestemcell apple grape ds',
-  },
-  {
-    kind: 'product', id: 'crystal-cell', code: 'cc', name: 'Crystal Cell',
-    unit: ['pack', 'packs'], price: 60_000, stock: 'ask', photo: false,
-    summary: 'A blend featuring tomato extract, packed in sachets inside a pouch.',
-    facts: [['Features', 'Tomato extract'], ['Type', 'Nutrition']],
-    search: 'crystalcell crystal cell tomato cc',
-  },
-  {
-    kind: 'product', id: 'snowphyll-forte', code: 'sf', name: 'Snowphyll Forte',
-    unit: ['pack', 'packs'], price: 60_000, stock: 'ask', photo: true,
-    summary: 'A botanical drink mix with wheat grass, chlorophyll and snow algae.',
-    facts: [['Pack size', '15 sachets of 3,000 mg'], ['Features', 'Wheat grass, chlorophyll and snow algae'], ['Type', 'Nutrition']],
-    search: 'snowphyll snow phyll snowphyl chlorophyll algae sf',
-  },
-  {
-    kind: 'product', id: 'iiq-plus', code: 'iiq', name: 'iiQ Plus',
-    unit: ['box', 'boxes'], price: 100_000, stock: 'ask', photo: true,
-    summary: 'A mixed fruit juice drink with lutein, zeaxanthin and goji berry.',
-    facts: [['Features', 'Lutein, zeaxanthin and goji berry'], ['Type', 'Nutrition']],
-    search: 'iiq iq plus iiqplus juice lutein goji',
-  },
-  {
-    kind: 'product', id: 'triple-stemcell-h2o-moisturizer', code: 'h2o', name: 'H2O Moisturizer',
-    unit: ['unit', 'units'], price: null, stock: 'ask', photo: false,
-    summary: 'A moisturising gel in the Triple Stemcell skincare range.',
-    facts: [['Range', 'Triple Stemcell'], ['Type', 'Skincare, for use on skin only']],
-    search: 'h2o h20 triple stemcell stem cell moisturizer moisturiser gel skincare cream',
-  },
-  {
-    kind: 'product', id: 'triple-stemcell-miracle-intense-essence', code: 'mie', name: 'Miracle Intense Essence',
-    unit: ['unit', 'units'], price: 100_000, stock: 'ask', photo: false,
-    summary: 'A topical skincare essence in the Triple Stemcell range.',
-    facts: [['Range', 'Triple Stemcell'], ['Type', 'Skincare, for use on skin only']],
-    search: 'mie triple stemcell stem cell miracle intense essence serum skincare',
-  },
-];
+/** What the admin panel may save: optional boxes can be missing, empty or null. */
+type Maybe<T> = T | null | undefined;
+interface RawProduct {
+  name: string; id: string; image?: Maybe<string>; photo?: Maybe<boolean>; background?: Maybe<string>; shape?: Maybe<string>;
+  price?: Maybe<number | string>; stock?: Maybe<string>; summary?: Maybe<string>; facts?: Maybe<{ label: string; value: string }[]>;
+  unit?: Maybe<{ one?: Maybe<string>; many?: Maybe<string> }>; search?: Maybe<string>;
+}
+interface RawPackage {
+  code: string; tier: string; price: number | string; stock?: Maybe<string>; promo?: Maybe<boolean>; promoEnds?: Maybe<string>;
+  summary?: Maybe<string>; contents: { product: string; qty: number | string }[];
+}
 
-export const tiers: { id: TierId; name: string; heading: string; intro: string }[] = [
-  { id: 'bronze', name: 'Bronze', heading: 'Two ways to buy Bronze', intro: 'Both include one pack of Snowphyll Forte. Choose the second product you want.' },
-  { id: 'silver', name: 'Silver', heading: 'Two ways to buy Silver', intro: 'Both include four Crystal Cell packs. S1 adds Double Stemcell, S2 adds more Snowphyll Forte.' },
-  { id: 'gold', name: 'Gold', heading: 'Three ways to buy Gold', intro: 'G1 is the standard mix. G2 and G3 are promo packages that add iiQ Plus.' },
-  { id: 'jnr-platinum', name: 'Jnr. Platinum', heading: 'Which product do you want more of?', intro: 'J1 is mostly Crystal Cell. J2 reverses the counts and is mostly Double Stemcell.' },
-  { id: 'platinum', name: 'Platinum', heading: 'Two ways to buy Platinum', intro: 'Both include 30 Double Stemcell packs. P2 costs ₦393,000 more and adds skincare.' },
-];
+const text = (s: Maybe<string>) => (s ?? '').replace(/[<>"]/g, '').trim();
+const stock = (s: Maybe<string>): Stock => (s === 'in' || s === 'out' ? s : 'ask');
+const amount = (n: Maybe<number | string>) => (Number(n) > 0 ? Number(n) : null);
 
-const pkg = (
-  tier: TierId, code: string, price: number, contents: Package['contents'], summary: string, promo = false,
-): Package => ({
-  kind: 'package', id: `${tier}-${code.toLowerCase()}`, code, tier, price, contents, summary, promo,
-  promoEnds: null, stock: 'ask',
-  name: `${tiers.find((t) => t.id === tier)!.name} ${code}`,
-});
+export const products: Product[] = (productData.products as RawProduct[]).map((p) => ({
+  kind: 'product',
+  id: p.id,
+  name: text(p.name),
+  image: p.image ?? '',
+  photo: p.photo ?? true,
+  background: p.background || '#eff6ea',
+  shape: p.shape === 'wide' || p.shape === 'square' ? p.shape : 'tall',
+  unit: [p.unit?.one || 'pack', p.unit?.many || 'packs'],
+  price: amount(p.price),
+  stock: stock(p.stock),
+  summary: text(p.summary),
+  facts: (p.facts ?? []).map((f): [string, string] => [f.label, f.value]),
+  search: `${p.name} ${p.search ?? ''}`.toLowerCase(),
+}));
 
-export const packages: Package[] = [
-  pkg('bronze', 'B1', 159_850, { ds: 2, sf: 1 }, 'Two packs of Double Stemcell and one of Snowphyll Forte. Prefer Crystal Cell? Bronze B2 is the same price.'),
-  pkg('bronze', 'B2', 159_850, { cc: 2, sf: 1 }, 'Two packs of Crystal Cell and one of Snowphyll Forte. Prefer Double Stemcell? Bronze B1 is the same price.'),
-  pkg('silver', 'S1', 288_100, { ds: 1, cc: 4, sf: 1 }, 'Four packs of Crystal Cell, plus one each of Double Stemcell and Snowphyll Forte.'),
-  pkg('silver', 'S2', 288_100, { cc: 4, sf: 2 }, 'Four packs of Crystal Cell and two of Snowphyll Forte.'),
-  pkg('gold', 'G1', 1_387_600, { ds: 4, cc: 22, sf: 4 }, 'Choose this mix if you want Double Stemcell, Crystal Cell and Snowphyll Forte without iiQ Plus.'),
-  pkg('gold', 'G2', 1_590_100, { cc: 26, sf: 6, iiq: 2 }, 'Mostly Crystal Cell, with Snowphyll Forte and iiQ Plus. No Double Stemcell in this one.', true),
-  pkg('gold', 'G3', 1_590_100, { ds: 4, cc: 22, sf: 6, iiq: 2 }, 'The G2 mix with four Crystal Cell packs swapped for Double Stemcell.', true),
-  pkg('jnr-platinum', 'J1', 2_124_100, { ds: 6, cc: 32, sf: 6, iiq: 2 }, 'Mostly Crystal Cell: 32 packs, against six of Double Stemcell. J2 reverses those counts.', true),
-  pkg('jnr-platinum', 'J2', 2_124_100, { ds: 32, cc: 6, sf: 6, iiq: 2 }, 'Mostly Double Stemcell: 32 packs, against six of Crystal Cell. J1 reverses those counts.', true),
-  pkg('platinum', 'P1', 3_621_100, { ds: 30, cc: 20, sf: 8, iiq: 4 }, 'Thirty packs of Double Stemcell and twenty of Crystal Cell, with Snowphyll Forte and iiQ Plus.', true),
-  pkg('platinum', 'P2', 4_014_100, { ds: 30, cc: 32, sf: 12, iiq: 8, h2o: 1, mie: 3 }, 'All six products in one package, and the only one that includes the skincare range.', true),
-];
+const levels = levelData.levels as Tier[];
 
-export const codes = products.map((p) => p.code);
-export const byCode = Object.fromEntries(products.map((p) => [p.code, p])) as Record<ProductCode, Product>;
+/** Cheapest first; packages at the same price keep the order set in the admin panel. */
+export const packages: Package[] = (packageData.packages as RawPackage[]).map((p): Package => {
+  const contents: Record<string, number> = {};
+  for (const c of p.contents) contents[c.product] = (contents[c.product] ?? 0) + Number(c.qty);
+  return {
+    kind: 'package',
+    id: `${p.tier}-${p.code.toLowerCase()}`,
+    code: p.code,
+    tier: p.tier,
+    name: `${levels.find((t) => t.id === p.tier)?.name ?? ''} ${p.code}`.trim(),
+    price: Number(p.price),
+    stock: stock(p.stock),
+    promo: p.promo ?? false,
+    promoEnds: p.promoEnds || null,
+    contents,
+    summary: text(p.summary),
+  };
+}).sort((a, b) => a.price - b.price);
+
+/** Levels that have at least one package. */
+export const tiers = levels.filter((t) => packages.some((p) => p.tier === t.id));
+
+/** Plain-language list of mistakes that would break the shop. The build stops on any of these. */
+export function problems(ps = products, ks = packages, ts = levels) {
+  const out: string[] = [];
+  const twice = (xs: string[]) => [...new Set(xs.filter((x, i) => xs.indexOf(x) !== i))];
+  const slug = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  for (const x of [...ps, ...ts]) if (!slug.test(x.id ?? '')) out.push(`"${x.name}" needs a web address using only small letters, numbers and dashes.`);
+  for (const x of twice(ps.map((p) => p.id))) out.push(`Two products use the web address "${x}".`);
+  for (const x of twice(ts.map((t) => t.id))) out.push(`Two levels use the web address "${x}".`);
+  for (const x of twice(ks.map((k) => k.code.toLowerCase()))) out.push(`Two packages use the code "${x.toUpperCase()}".`);
+  if (!ps.length) out.push('Add at least one product.');
+  if (!ks.length) out.push('Add at least one package.');
+  for (const k of ks) {
+    if (!slug.test(k.code.toLowerCase())) out.push(`Package code "${k.code}" can only use letters, numbers and dashes.`);
+    if (!ts.some((t) => t.id === k.tier)) out.push(`Package ${k.code} is in a level that no longer exists.`);
+    if (!(k.price > 0)) out.push(`Package ${k.code} needs a price.`);
+    if (!Object.keys(k.contents).length) out.push(`Package ${k.code} is empty.`);
+    for (const [id, q] of Object.entries(k.contents)) {
+      if (!ps.some((p) => p.id === id)) out.push(`Package ${k.code} includes "${id}", which is not in the product list.`);
+      if (!(Number.isInteger(q) && q > 0)) out.push(`Package ${k.code} needs a whole number of "${id}".`);
+    }
+  }
+  return out;
+}
+
 const byId = new Map<string, Item>([...products, ...packages].map((i) => [i.id, i]));
 export const findItem = (id: string) => byId.get(id);
 export const findPackage = (code: string) => packages.find((p) => p.code.toLowerCase() === code.toLowerCase());
 
 export const naira = (n: number) => '₦' + n.toLocaleString('en-NG').replace(/\u00a0/g, ',');
-export const href = (i: Item) => (i.kind === 'product' ? `/products/${i.id}/` : `/packages/${i.id}/`);
+export const href = (i: Item) => to(i.kind === 'product' ? `/products/${i.id}/` : `/packages/${i.id}/`);
 export const count = (n: number, [one, many]: [string, string]) => `${n} ${n === 1 ? one : many}`;
 
 /** Contents in catalogue order: [product, quantity] pairs. */
 export const contentsOf = (p: Package): [Product, number][] =>
-  products.filter((x) => p.contents[x.code]).map((x) => [x, p.contents[x.code]!]);
+  products.filter((x) => p.contents[x.id]).map((x) => [x, p.contents[x.id]!]);
 export const unitsIn = (p: Package) => contentsOf(p).reduce((n, [, q]) => n + q, 0);
 export const contentsText = (p: Package) => contentsOf(p).map(([x, q]) => `${q} ${x.name}`).join(', ');
 
-export const packagesWith = (want: ProductCode[], max = Infinity) =>
+export const packagesWith = (want: string[], max = Infinity) =>
   packages.filter((p) => p.price <= max && want.every((c) => p.contents[c]));
 
 /**
@@ -150,6 +163,7 @@ export function saving(p: Package) {
 
 export const savingText = (p: Package) => {
   const s = saving(p);
+  if (s.amount <= 0) return '';
   return `${s.partial ? 'At least ' : ''}${naira(s.amount)} less than buying singly`;
 };
 

@@ -3,10 +3,10 @@ import Layout from '../layouts/Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { products } from '../data/catalogue';
 ---
-<Layout title="Phytoscience Products and Prices in Nigeria" description="Shop Double Stemcell, Crystal Cell, Snowphyll Forte, iiQ Plus and Triple Stemcell skincare one at a time. Prices in naira.">
+<Layout title="Phytoscience Products and Prices in Nigeria" description={`Shop ${new Intl.ListFormat('en').format(products.slice(0, 5).map((p) => p.name))} one at a time. Prices in naira.`}>
   <div class="wrap page">
     <h1>Shop products</h1>
-    <p>Six products, sold one at a time. Buying several? <a href="/packages/">Packages cost less.</a></p>
+    <p>Every product, sold one at a time. Buying several? <a href="/packages/">Packages cost less.</a></p>
     <div class="grid-p" style="margin-top:28px">{products.map((p, i) => <ProductCard product={p} eager={i < 4} />)}</div>
   </div>
 </Layout>

@@ -1,14 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import { type Product, naira, href, stockText } from '../data/catalogue';
-import { packImages } from '../lib/images';
+import { packImage } from '../lib/images';
 import { waLink, askAbout } from '../lib/order';
 interface Props { product: Product; sizes?: string; eager?: boolean }
 const { product: p, sizes = '(min-width: 900px) 360px, 45vw', eager = false } = Astro.props;
 ---
 <article class="pcard">
-  <a class={`stage s-${p.code}`} href={href(p)} tabindex="-1" aria-hidden="true">
-    <Image src={packImages[p.code]} alt="" widths={[200, 360, 560]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} style={`view-transition-name:pack-${p.code}`} />
+  <a class="stage" style={`background:${p.background}`} href={href(p)} tabindex="-1" aria-hidden="true">
+    <Image src={packImage(p)} alt="" widths={[200, 360, 560]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} style={`view-transition-name:pack-${p.id}`} />
   </a>
   <h3><a href={href(p)}>{p.name}</a></h3>
   <p class="price num">{p.price === null ? 'Price on request' : naira(p.price)}</p>

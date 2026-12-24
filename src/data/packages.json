@@ -1,0 +1,273 @@
+{
+  "packages": [
+    {
+      "code": "B1",
+      "tier": "bronze",
+      "price": 159850,
+      "stock": "ask",
+      "promo": false,
+      "promoEnds": null,
+      "summary": "Two packs of Double Stemcell and one of Snowphyll Forte. Prefer Crystal Cell? Bronze B2 is the same price.",
+      "contents": [
+        {
+          "product": "double-stemcell",
+          "qty": 2
+        },
+        {
+          "product": "snowphyll-forte",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "code": "B2",
+      "tier": "bronze",
+      "price": 159850,
+      "stock": "ask",
+      "promo": false,
+      "promoEnds": null,
+      "summary": "Two packs of Crystal Cell and one of Snowphyll Forte. Prefer Double Stemcell? Bronze B1 is the same price.",
+      "contents": [
+        {
+          "product": "crystal-cell",
+          "qty": 2
+        },
+        {
+          "product": "snowphyll-forte",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "tier": "silver",
+      "price": 288100,
+      "stock": "ask",
+      "promo": false,
+      "promoEnds": null,
+      "summary": "Four packs of Crystal Cell, plus one each of Double Stemcell and Snowphyll Forte.",
+      "contents": [
+        {
+          "product": "double-stemcell",
+          "qty": 1
+        },
+        {
+          "product": "crystal-cell",
+          "qty": 4
+        },
+        {
+          "product": "snowphyll-forte",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "code": "S2",
+      "tier": "silver",
+      "price": 288100,
+      "stock": "ask",
+      "promo": false,
+      "promoEnds": null,
+      "summary": "Four packs of Crystal Cell and two of Snowphyll Forte.",
+      "contents": [
+        {
+          "product": "crystal-cell",
+          "qty": 4
+        },
+        {
+          "product": "snowphyll-forte",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "code": "G1",
+      "tier": "gold",
+      "price": 1387600,
+      "stock": "ask",
+      "promo": false,
+      "promoEnds": null,
+      "summary": "Choose this mix if you want Double Stemcell, Crystal Cell and Snowphyll Forte without iiQ Plus.",
+      "contents": [
+        {
+          "product": "double-stemcell",
+          "qty": 4
+        },
+        {
+          "product": "crystal-cell",
+          "qty": 22
+        },
+        {
+          "product": "snowphyll-forte",
+          "qty": 4
+        }
+      ]
+    },
+    {
+      "code": "G2",
+      "tier": "gold",
+      "price": 1590100,
+      "stock": "ask",
+      "promo": true,
+      "promoEnds": null,
+      "summary": "Mostly Crystal Cell, with Snowphyll Forte and iiQ Plus. No Double Stemcell in this one.",
+      "contents": [
+        {
+          "product": "crystal-cell",
+          "qty": 26
+        },
+        {
+          "product": "snowphyll-forte",
+          "qty": 6
+        },
+        {
+          "product": "iiq-plus",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "code": "G3",
+      "tier": "gold",
+      "price": 1590100,
+      "stock": "ask",
+      "promo": true,
+      "promoEnds": null,
+      "summary": "The G2 mix with four Crystal Cell packs swapped for Double Stemcell.",
+      "contents": [
+        {
+          "product": "double-stemcell",
+          "qty": 4
+        },
+        {
+          "product": "crystal-cell",
+          "qty": 22
+        },
+        {
+          "product": "snowphyll-forte",
+          "qty": 6
+        },
+        {
+          "product": "iiq-plus",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "code": "J1",
+      "tier": "jnr-platinum",
+      "price": 2124100,
+      "stock": "ask",
+      "promo": true,
+      "promoEnds": null,
+      "summary": "Mostly Crystal Cell: 32 packs, against six of Double Stemcell. J2 reverses those counts.",
+      "contents": [
+        {
+          "product": "double-stemcell",
+          "qty": 6
+        },
+        {
+          "product": "crystal-cell",
+          "qty": 32
+        },
+        {
+          "product": "snowphyll-forte",
+          "qty": 6
+        },
+        {
+          "product": "iiq-plus",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "code": "J2",
+      "tier": "jnr-platinum",
+      "price": 2124100,
+      "stock": "ask",
+      "promo": true,
+      "promoEnds": null,
+      "summary": "Mostly Double Stemcell: 32 packs, against six of Crystal Cell. J1 reverses those counts.",
+      "contents": [
+        {
+          "product": "double-stemcell",
+          "qty": 32
+        },
+        {
+          "product": "crystal-cell",
+          "qty": 6
+        },
+        {
+          "product": "snowphyll-forte",
+          "qty": 6
+        },
+        {
+          "product": "iiq-plus",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "code": "P1",
+      "tier": "platinum",
+      "price": 3621100,
+      "stock": "ask",
+      "promo": true,
+      "promoEnds": null,
+      "summary": "Thirty packs of Double Stemcell and twenty of Crystal Cell, with Snowphyll Forte and iiQ Plus.",
+      "contents": [
+        {
+          "product": "double-stemcell",
+          "qty": 30
+        },
+        {
+          "product": "crystal-cell",
+          "qty": 20
+        },
+        {
+          "product": "snowphyll-forte",
+          "qty": 8
+        },
+        {
+          "product": "iiq-plus",
+          "qty": 4
+        }
+      ]
+    },
+    {
+      "code": "P2",
+      "tier": "platinum",
+      "price": 4014100,
+      "stock": "ask",
+      "promo": true,
+      "promoEnds": null,
+      "summary": "All six products in one package, and the only one that includes the skincare range.",
+      "contents": [
+        {
+          "product": "double-stemcell",
+          "qty": 30
+        },
+        {
+          "product": "crystal-cell",
+          "qty": 32
+        },
+        {
+          "product": "snowphyll-forte",
+          "qty": 12
+        },
+        {
+          "product": "iiq-plus",
+          "qty": 8
+        },
+        {
+          "product": "triple-stemcell-h2o-moisturizer",
+          "qty": 1
+        },
+        {
+          "product": "triple-stemcell-miracle-intense-essence",
+          "qty": 3
+        }
+      ]
+    }
+  ]
+}

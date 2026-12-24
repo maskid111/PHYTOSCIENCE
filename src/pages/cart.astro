@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
   <div class="wrap page"><h1>Your cart</h1><div id="cart" style="margin-top:18px"></div><noscript>Your cart needs JavaScript. You can also order by calling or messaging us.</noscript></div>
 </Layout>
 <script>
+  import { to } from '../lib/base.ts';
   import { naira, href, contentsText } from '../data/catalogue.ts';
   import { priceCart } from '../lib/order.ts';
   import { getCart, setQty } from '../scripts/cart.ts';
@@ -12,13 +13,13 @@ import Layout from '../layouts/Layout.astro';
   const step = (d: string) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
   function draw() {
     const { rows, subtotal, ok, units } = priceCart(getCart());
-    if (!rows.length) { root.innerHTML = '<div class="empty"><p class="lede">Nothing in here yet. Packages cost less than buying the same items singly.</p><a class="btn btn-main" href="/packages/">Compare packages</a><a class="link" href="/shop/">Shop individual products</a></div>'; return; }
+    if (!rows.length) { root.innerHTML = `<div class="empty"><p class="lede">Nothing in here yet. Packages cost less than buying the same items singly.</p><a class="btn btn-main" href="${to('/packages/')}">Compare packages</a><a class="link" href="${to('/shop/')}">Shop individual products</a></div>`; return; }
     root.innerHTML = `<div class="cols"><ul>${rows.map(({ item: i, qty, total, problem }) => `<li class="line">
-      <i class="t ${i.kind === 'product' ? 't-' + i.code : 'code'}">${i.kind === 'package' ? i.code : ''}</i>
+      <i class="t ${i.kind === 'product' ? 't-' + i.id : 'code'}">${i.kind === 'package' ? i.code : ''}</i>
       <div><h2><a href="${href(i)}">${i.name}</a></h2><p class="stock">${i.kind === 'package' ? contentsText(i) : i.summary}</p><p class="stock num">${i.price === null ? '' : naira(i.price) + ' each'}</p>${problem ? `<p class="err">${problem}. This is not in your total.</p>` : ''}</div>
       <div class="line-end">${problem ? '' : `<div class="qty"><button data-step="-1" aria-label="One less ${i.name}">${step('M5 12h14')}</button><input data-line="${i.id}" inputmode="numeric" min="1" value="${qty}" aria-label="Quantity of ${i.name}"/><button data-step="1" aria-label="One more ${i.name}">${step('M12 5v14M5 12h14')}</button></div>`}<button class="link" data-remove="${i.id}" aria-label="Remove ${i.name}">Remove</button>${problem ? '' : `<b class="num">${naira(total)}</b>`}</div></li>`).join('')}</ul>
       <div class="box"><p class="sum"><span>${units} item${units === 1 ? '' : 's'}</span><b class="num">${naira(subtotal)}</b></p><p class="sum"><span>Delivery</span><span>Confirmed on WhatsApp</span></p>
-      ${ok.length ? '<a class="btn btn-main" href="/checkout/">Continue to delivery details</a>' : ''}<a class="link" href="/shop/">Add something else</a></div></div>`;
+      ${ok.length ? `<a class="btn btn-main" href="${to('/checkout/')}">Continue to delivery details</a>` : ''}<a class="link" href="${to('/shop/')}">Add something else</a></div></div>`;
   }
   root.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.dataset.line) setQty(i.dataset.line, Math.max(1, parseInt(i.value) || 1)); });
   root.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-remove]'); if (b) setQty(b.dataset.remove!, 0); });

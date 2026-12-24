@@ -12,8 +12,9 @@ import { packages } from '../data/catalogue';
   </div>
 </Layout>
 <script>
-  import { findPackage, products, naira, count, unitsIn, saving, href, blocked, type Package } from '../data/catalogue.ts';
+  import { findPackage, packages, products, naira, count, unitsIn, saving, href, blocked, type Package } from '../data/catalogue.ts';
   const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-c]')];
+  const pair = packages.slice(0, 2);
   const out = document.getElementById('out')!;
   const share = document.getElementById('share')!;
   let codes = [...new Set((new URLSearchParams(location.search).get('codes') ?? '').split(','))].filter((c) => findPackage(c)).slice(0, 3);
@@ -23,17 +24,17 @@ import { packages } from '../data/catalogue';
     document.getElementById('hint')!.textContent = codes.length >= 3 ? 'That is three. Tap one to take it out.' : 'Choose up to three.';
     share.hidden = ps.length < 2; share.textContent = 'Copy link to this comparison';
     history.replaceState(null, '', location.pathname + (codes.length ? `?codes=${codes.join(',')}` : ''));
-    if (!ps.length) { out.innerHTML = '<div class="empty"><p class="lede">Not sure where to start? Bronze B1 and B2 cost the same but contain different products.</p><button class="btn btn-main" data-start>Compare B1 and B2</button></div>'; return; }
+    if (!ps.length) { out.innerHTML = `<div class="empty"><p class="lede">Not sure where to start? Put two packages side by side to see exactly what changes.</p><button class="btn btn-main" data-start>Compare ${pair.map((p) => p.code).join(' and ')}</button></div>`; return; }
     const row = (label: string, cell: (p: Package) => string) => `<tr class="lab"><th colspan="${ps.length}" scope="rowgroup">${label}</th></tr><tr>${ps.map((p) => `<td class="num">${cell(p)}</td>`).join('')}</tr>`;
     out.innerHTML = `<table class="ctable"><thead><tr>${ps.map((p) => `<th scope="col"><a href="${href(p)}">${p.name}</a></th>`).join('')}</tr></thead><tbody>
       ${row('Price', (p) => naira(p.price))}
-      ${products.filter((x) => ps.some((p) => p.contents[x.code])).map((x) => row(x.name, (p) => p.contents[x.code] ? count(p.contents[x.code]!, x.unit) : '<span class="none">None</span>')).join('')}
+      ${products.filter((x) => ps.some((p) => p.contents[x.id])).map((x) => row(x.name, (p) => p.contents[x.id] ? count(p.contents[x.id]!, x.unit) : '<span class="none">None</span>')).join('')}
       ${row('Total items', (p) => String(unitsIn(p)))}
-      ${row('Less than buying singly', (p) => (saving(p).partial ? 'At least ' : '') + naira(saving(p).amount))}
+      ${row('Less than buying singly', (p) => saving(p).amount > 0 ? (saving(p).partial ? 'At least ' : '') + naira(saving(p).amount) : '<span class="none">None</span>')}
       <tr>${ps.map((p) => `<td><button class="btn btn-main" ${blocked(p) ? 'disabled' : ''} data-add="${p.id}" aria-label="Add ${p.name} to cart">${blocked(p) ?? `Add ${p.code}`}</button></td>`).join('')}</tr></tbody></table>`;
   }
   chips.forEach((b) => b.addEventListener('click', () => { const c = b.dataset.c!; codes = codes.includes(c) ? codes.filter((x) => x !== c) : [...codes, c]; draw(); }));
-  out.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-start]')) { codes = ['b1', 'b2']; draw(); } });
+  out.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-start]')) { codes = pair.map((p) => p.code.toLowerCase()); draw(); } });
   share.addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); share.textContent = 'Link copied'; } catch { share.textContent = 'Copy the link from your address bar'; } });
   draw();
 </script>

@@ -4,9 +4,10 @@ import '../styles/global.css';
 import interUrl from '../fonts/inter.woff2?url';
 import serifUrl from '../fonts/young-serif.woff2?url';
 import emblem from '../assets/art/emblem.png';
-import { packImages } from '../lib/images';
-import { codes, tiers } from '../data/catalogue';
+import { packImage } from '../lib/images';
+import { products, packages, tiers } from '../data/catalogue';
 import { store } from '../config';
+import { to } from '../lib/base';
 import { waLink } from '../lib/order';
 import Icon from '../components/Icon.astro';
 
@@ -14,9 +15,9 @@ interface Props { title: string; description: string; wa?: string; noindex?: boo
 const { title, description, noindex = false, focus = false } = Astro.props;
 const wa = Astro.props.wa ?? "Hello, I'd like some help choosing from your store.";
 const url = new URL(Astro.url.pathname, Astro.site);
-const thumbs = (await Promise.all(codes.map(async (c) => {
-  const img = await getImage({ src: packImages[c], width: 132, format: 'webp', quality: 70 });
-  return `.t-${c}{background-image:url(${img.src})}`;
+const thumbs = (await Promise.all(products.map(async (p) => {
+  const img = await getImage({ src: packImage(p), width: 132, format: 'webp', quality: 70 });
+  return `.t-${p.id}{background-image:url("${img.src}")}`;
 }))).join('');
 const nav = [['Shop', '/shop/'], ['Packages', '/packages/'], ['About', '/about/'], ['Help', '/help/'], ['Track order', '/track-order/']];
 const here = Astro.url.pathname;
@@ -36,7 +37,7 @@ const here = Astro.url.pathname;
     <meta property="og:url" content={url} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={store.name} />
-    <meta property="og:image" content={new URL('/share.jpg', Astro.site)} />
+    <meta property="og:image" content={new URL(to('/share.jpg'), Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
@@ -102,7 +103,7 @@ const here = Astro.url.pathname;
         <button type="button" class="ico" data-close aria-label="Close search"><Icon name="close" /></button>
       </form>
       <ul id="results" class="results" aria-label="Results"></ul>
-      <p id="noresults" class="pad" hidden>Nothing matches that. Try a product such as Snowphyll, or a code such as B1.</p>
+      <p id="noresults" class="pad" hidden>Nothing matches that. Try a product such as {products[0].name}, or a code such as {packages[0].code}.</p>
     </dialog>
 
     <dialog id="added" class="sheet" aria-label="Added to cart">
