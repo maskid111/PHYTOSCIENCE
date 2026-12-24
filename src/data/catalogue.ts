@@ -17,6 +17,8 @@ export interface Product {
   /** Also the web address: /products/<id>/ */
   id: string;
   name: string;
+  /** Section of the shop, e.g. Nutrition. */
+  group: string;
   image: string;
   /** False while we show a drawing instead of a real photo. */
   photo: boolean;
@@ -55,7 +57,7 @@ export type Item = Product | Package;
 /** What the admin panel may save: optional boxes can be missing, empty or null. */
 type Maybe<T> = T | null | undefined;
 interface RawProduct {
-  name: string; id: string; image?: Maybe<string>; photo?: Maybe<boolean>; background?: Maybe<string>; shape?: Maybe<string>;
+  name: string; id: string; group?: Maybe<string>; image?: Maybe<string>; photo?: Maybe<boolean>; background?: Maybe<string>; shape?: Maybe<string>;
   price?: Maybe<number | string>; stock?: Maybe<string>; summary?: Maybe<string>; facts?: Maybe<{ label: string; value: string }[]>;
   unit?: Maybe<{ one?: Maybe<string>; many?: Maybe<string> }>; search?: Maybe<string>;
 }
@@ -72,6 +74,7 @@ export const products: Product[] = (productData.products as RawProduct[]).map((p
   kind: 'product',
   id: p.id,
   name: text(p.name),
+  group: text(p.group) || 'More products',
   image: p.image ?? '',
   photo: p.photo ?? true,
   background: p.background || '#eff6ea',
@@ -82,6 +85,11 @@ export const products: Product[] = (productData.products as RawProduct[]).map((p
   summary: text(p.summary),
   facts: (p.facts ?? []).map((f): [string, string] => [f.label, f.value]),
   search: `${p.name} ${p.search ?? ''}`.toLowerCase(),
+}));
+
+/** Shop sections in the order their first product appears. */
+export const groups = [...new Set(products.map((p) => p.group))].map((name) => ({
+  name, id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), items: products.filter((p) => p.group === name),
 }));
 
 const levels = levelData.levels as Tier[];

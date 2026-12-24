@@ -38,6 +38,7 @@ domain under Settings > Domains, then redeploy once so share links use it.
 | --- | --- |
 | Products, packages, levels, contact details | `src/data/*.json` (edited by the admin panel) |
 | Product pictures | `src/assets/packs/` |
+| Home page pictures (fruit photos are from Unsplash, free to use commercially) | `src/assets/home/` |
 | Boxes shown in the admin panel | `src/admin/config.ts` |
 | Rules that stop a broken save | `problems()` in `src/data/catalogue.ts` |
 | Wording of the order message | `src/lib/order.ts` |

@@ -3,6 +3,7 @@
     {
       "name": "Double Stemcell",
       "id": "double-stemcell",
+      "group": "Nutrition",
       "image": "/src/assets/packs/double-stemcell.png",
       "photo": true,
       "background": "#4b0d1a",
@@ -33,6 +34,7 @@
     {
       "name": "Crystal Cell",
       "id": "crystal-cell",
+      "group": "Nutrition",
       "image": "/src/assets/packs/crystal-cell.png",
       "photo": false,
       "background": "#d3482f",
@@ -59,6 +61,7 @@
     {
       "name": "Snowphyll Forte",
       "id": "snowphyll-forte",
+      "group": "Nutrition",
       "image": "/src/assets/packs/snowphyll-forte.png",
       "photo": true,
       "background": "#c4e6f4",
@@ -89,6 +92,7 @@
     {
       "name": "iiQ Plus",
       "id": "iiq-plus",
+      "group": "Nutrition",
       "image": "/src/assets/packs/iiq-plus.png",
       "photo": true,
       "background": "#dcd0fa",
@@ -115,6 +119,7 @@
     {
       "name": "H2O Moisturizer",
       "id": "triple-stemcell-h2o-moisturizer",
+      "group": "Skincare",
       "image": "/src/assets/packs/h2o-moisturizer.png",
       "photo": false,
       "background": "#f3d9d8",
@@ -141,6 +146,7 @@
     {
       "name": "Miracle Intense Essence",
       "id": "triple-stemcell-miracle-intense-essence",
+      "group": "Skincare",
       "image": "/src/assets/packs/miracle-intense-essence.png",
       "photo": false,
       "background": "#f3d9d8",

@@ -1,12 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { products } from '../data/catalogue';
+import { products, groups } from '../data/catalogue';
 ---
 <Layout title="Phytoscience Products and Prices in Nigeria" description={`Shop ${new Intl.ListFormat('en').format(products.slice(0, 5).map((p) => p.name))} one at a time. Prices in naira.`}>
   <div class="wrap page">
     <h1>Shop products</h1>
     <p>Every product, sold one at a time. Buying several? <a href="/packages/">Packages cost less.</a></p>
-    <div class="grid-p" style="margin-top:28px">{products.map((p, i) => <ProductCard product={p} eager={i < 4} />)}</div>
+    {groups.map((g, gi) => (
+      <section class="group" id={g.id}>
+        {groups.length > 1 && <h2>{g.name}</h2>}
+        <div class="grid-p">{g.items.map((p, i) => <ProductCard product={p} eager={gi === 0 && i < 4} />)}</div>
+      </section>
+    ))}
   </div>
 </Layout>

@@ -35,6 +35,7 @@ export const config = (logo: string): CmsConfig => ({
             fields: [
               { name: 'name', label: 'Name', widget: 'string' },
               address,
+              { name: 'group', label: 'Section of the shop', widget: 'select', options: ['Nutrition', 'Skincare', 'More products'], default: 'Nutrition' },
               { name: 'image', label: 'Picture', widget: 'image', required: false, hint: 'A clear front view. A PNG with no background looks best.' },
               { name: 'photo', label: 'This is a real photo', widget: 'boolean', default: true, required: false, hint: 'Turn off for a drawing. Customers are then told it is one.' },
               { name: 'shape', label: 'Pack shape', widget: 'select', default: 'tall', options: [{ value: 'tall', label: 'Tall' }, { value: 'square', label: 'Square' }, { value: 'wide', label: 'Wide' }] },

@@ -89,8 +89,9 @@ const checks = {
         await p.goto(base + (path === '/compare/' ? '/compare/?codes=p1,p2,j1' : path));
         const over = await p.evaluate(() => {
           const w = visualViewport.width;
-          return [...document.querySelectorAll('main *, header *, footer *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.right > w + 1 && !e.closest('.shelf,.scroll'); }).slice(0, 2).map((e) => e.outerHTML.slice(0, 90));
+          return [...document.querySelectorAll('main *, header *, footer *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.right > w + 1 && !e.closest('.shelf,.scroll,.way'); }).slice(0, 2).map((e) => e.outerHTML.slice(0, 90));
         });
+        assert.ok(await p.evaluate(() => { scrollTo(50, 0); const x = scrollX; scrollTo(0, 0); return x === 0; }), `${path} scrolls sideways at ${width}`);
         assert.deepEqual(over, [], `${path} at ${width}`);
         assert.equal(await p.locator('h1:visible').count(), 1, `${path} has one h1`);
         for (const h of await p.$$eval('a[href^="/"]', (a) => a.map((x) => x.getAttribute('href').split('?')[0]))) links.add(h);
