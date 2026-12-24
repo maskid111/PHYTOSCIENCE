@@ -22,17 +22,29 @@ async function open(opts = phone) {
   return p;
 }
 const checks = {
-  async 'slideshows move, stop when touched and respect reduced motion'() {
-    const now = (p) => p.evaluate(() => { const t = document.querySelector('.hello .slides-track'); return Math.round(t.scrollLeft / t.clientWidth); });
+  async 'slideshows play by themselves and stay where you put them'() {
     const desk = { viewport: { width: 1280, height: 900 } };
     const [p, calm, item] = await Promise.all([open(), open({ ...phone, reducedMotion: 'reduce' }), open(desk)]);
-    await Promise.all([p.goto(base + '/'), calm.goto(base + '/'), item.goto(base + '/products/iiq-plus/')]);
-    await p.waitForFunction(() => { const t = document.querySelector('.hello .slides-track'); return t.scrollLeft >= t.clientWidth - 2; });
-    await p.click('.hello [data-pause]');
-    const held = await now(p);
-    await p.waitForTimeout(5500);
-    assert.equal(await now(p), held, 'pause holds the picture');
-    assert.equal(await now(calm), 0, 'no auto-play with reduced motion');
+    await Promise.all([p.goto(base + '/'), calm.goto(base + '/shop/'), item.goto(base + '/products/iiq-plus/')]);
+    const name = () => p.locator('.now .on b').textContent();
+    const first = await name();
+    await p.waitForFunction((n) => document.querySelector('.now .on b').textContent !== n, first);
+    const second = await name();
+    // Hold to pause, as in WhatsApp Status.
+    await p.mouse.move(200, 400);
+    await p.mouse.down();
+    await p.waitForTimeout(6000);
+    assert.equal(await name(), second, 'holding pauses');
+    await p.mouse.move(60, 400, { steps: 4 });
+    await p.mouse.up();
+    await p.waitForFunction((n) => document.querySelector('.now .on b').textContent !== n, second, { timeout: 2000 });
+    assert.equal(new URL(p.url()).pathname, root + '/', 'a swipe does not open the product');
+    assert.equal(await p.locator('[data-pause]').count(), 0);
+    await calm.waitForFunction(() => [...document.querySelectorAll('.card-slides .slides-track')].some((t) => t.scrollLeft > 100));
+    // A passing touch must not switch a slideshow off.
+    await calm.goto(base + '/products/double-stemcell/');
+    await calm.locator('.slides-track').dispatchEvent('pointerdown');
+    await calm.waitForFunction(() => document.querySelector('.slides-thumbs [aria-current]').dataset.to !== '0', null, { timeout: 12000 });
     const at = () => item.locator('.slides-thumbs [aria-current]').getAttribute('data-to');
     await item.click('[data-to="5"]');
     await item.waitForFunction(() => document.querySelector('.slides-thumbs [aria-current]').dataset.to === '5');
@@ -117,7 +129,7 @@ const checks = {
         await p.goto(base + (path === '/compare/' ? '/compare/?codes=p1,p2,j1' : path));
         const over = await p.evaluate(() => {
           const w = visualViewport.width;
-          return [...document.querySelectorAll('main *, header *, footer *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.right > w + 1 && !e.closest('.slides-track,.scroll,.way'); }).slice(0, 2).map((e) => e.outerHTML.slice(0, 90));
+          return [...document.querySelectorAll('main *, header *, footer *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.right > w + 1 && !e.closest('.slides-track,.scroll,.way,.view'); }).slice(0, 2).map((e) => e.outerHTML.slice(0, 90));
         });
         assert.ok(await p.evaluate(() => { scrollTo(50, 0); const x = scrollX; scrollTo(0, 0); return x === 0; }), `${path} scrolls sideways at ${width}`);
         assert.deepEqual(over, [], `${path} at ${width}`);
@@ -131,7 +143,7 @@ const checks = {
 const only = process.env.ONLY;
 const run = Object.entries(checks).filter(([n]) => !only || n.includes(only));
 const results = await Promise.allSettled(run.map(([, f]) => f()));
-run.map(([n]) => n).forEach((n, i) => console.log(results[i].status === 'fulfilled' ? 'ok  ' : 'FAIL', n, results[i].reason?.message ?? ''));
+run.map(([n]) => n).forEach((n, i) => console.log(results[i].status === 'fulfilled' ? 'ok  ' : 'FAIL', n, results[i].reason?.stack ?? ''));
 if (errors.length) console.log('Page errors:', errors);
 await b.close();
 process.exit(errors.length || results.some((r) => r.status === 'rejected') ? 1 : 0);

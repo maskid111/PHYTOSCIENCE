@@ -10,7 +10,7 @@ const photos = gallery(p).slice(0, 5);
 ---
 <article class="pcard">
   {photos.length > 0
-    ? <Slides class="card-slides" label={`${p.name} pictures`} sizes={sizes} widths={[200, 360, 560]} eager={eager} slides={photos.map((src, i) => ({ src, alt: i ? '' : p.name, href: href(p) }))} />
+    ? <Slides turns class="card-slides" label={`${p.name} pictures`} sizes={sizes} widths={[200, 360, 560]} eager={eager} slides={photos.map((src, i) => ({ src, alt: i ? '' : p.name, href: href(p) }))} />
     : <a class="stage" style={`background:${p.background}`} href={href(p)} tabindex="-1" aria-hidden="true">
     <Image src={packImage(p)} alt="" widths={[200, 360, 560]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} style={`view-transition-name:pack-${p.id}`} />
   </a>}

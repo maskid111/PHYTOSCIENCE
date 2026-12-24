@@ -18,8 +18,9 @@ const thumbs = (await Promise.all(products.map(async (p) => {
   const img = await getImage({ src: packImage(p), width: 132, format: 'webp', quality: 70 });
   return `.t-${p.id}{background-image:url("${img.src}")}`;
 }))).join('');
-const nav = [['Shop', '/shop/'], ['Packages', '/packages/'], ['About', '/about/'], ['Help', '/help/'], ['Track order', '/track-order/']];
+const nav = [['Home', '/'], ['Shop', '/shop/'], ['Packages', '/packages/'], ['About', '/about/'], ['Help', '/help/']];
 const here = Astro.url.pathname;
+const current = (h: string) => ((h === '/' ? here === h : here.startsWith(h)) ? 'page' : undefined);
 ---
 <!doctype html>
 <html lang="en-NG">
@@ -55,7 +56,7 @@ const here = Astro.url.pathname;
           <span><b>Phytoscience</b><small>Stem Cell Therapy</small></span>
         </a>
         <nav class="nav" aria-label="Main">
-          {nav.map(([t, h]) => <a href={h} aria-current={here.startsWith(h) ? 'page' : undefined}>{t}</a>)}
+          {nav.map(([t, h]) => <a href={h} aria-current={current(h)}>{t}</a>)}
         </nav>
         <div class="tools">
           <button class="ico" data-open="search" aria-label="Search"><Icon name="search" /></button>
@@ -75,7 +76,7 @@ const here = Astro.url.pathname;
         </div>
         <div class="foot-cols">
           <nav aria-label="Shop"><h2>Shop</h2><a href="/shop/">All products</a><a href="/packages/">All packages</a>{tiers.map((t) => <a href={`/packages/${t.id}/`}>{t.name}</a>)}<a href="/compare/">Compare packages</a></nav>
-          <nav aria-label="Support"><h2>Support</h2><a href="/help/">Help</a><a href="/track-order/">Track order</a><a href="/delivery/">Delivery</a><a href="/returns/">Returns</a><a href="/contact/">Contact</a></nav>
+          <nav aria-label="Support"><h2>Support</h2><a href="/help/">Help</a><a href={waLink("Hello, I'd like to ask about my order.")} target="_blank" rel="noopener">Ask about an order</a><a href="/delivery/">Delivery</a><a href="/returns/">Returns</a><a href="/contact/">Contact</a></nav>
           <nav aria-label="Store"><h2>Store</h2><a href="/about/">About</a><a href="/product-information/">Product information</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
           <div><h2>Talk to us</h2><a href={waLink(wa)} target="_blank" rel="noopener">WhatsApp</a><a href={`tel:${store.phone}`}>{store.phoneDisplay}</a><a href={`mailto:${store.email}`}>{store.email}</a></div>
         </div>
@@ -87,7 +88,7 @@ const here = Astro.url.pathname;
     <dialog id="menu" class="sheet-full" aria-label="Menu">
       <div class="sheet-head"><b>Menu</b><button class="ico" data-close aria-label="Close menu"><Icon name="close" /></button></div>
       <nav class="menu-links" aria-label="Menu">
-        {nav.map(([t, h]) => <a href={h} aria-current={here.startsWith(h) ? 'page' : undefined}>{t}</a>)}
+        {nav.map(([t, h]) => <a href={h} aria-current={current(h)}>{t}</a>)}
       </nav>
       <div class="menu-foot">
         <a class="btn btn-wa" href={waLink(wa)} target="_blank" rel="noopener"><Icon name="whatsapp" size={22} />Chat on WhatsApp</a>
