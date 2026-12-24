@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { packages } from '../data/catalogue';
+---
+<Layout title="Compare Phytoscience Packages" description="Put up to three packages side by side." noindex>
+  <div class="wrap page">
+    <h1>Compare packages</h1>
+    <p id="hint">Choose up to three.</p>
+    <div class="scroll" role="group" aria-label="Packages to compare" style="margin-block:22px 26px">{packages.map((p) => <button class="chip" data-c={p.code.toLowerCase()} aria-pressed="false">{p.name}</button>)}</div>
+    <div id="out"></div>
+    <button class="btn btn-soft" id="share" hidden style="margin-top:24px">Copy link to this comparison</button>
+  </div>
+</Layout>
+<script>
+  import { findPackage, products, naira, count, unitsIn, saving, href, blocked, type Package } from '../data/catalogue.ts';
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-c]')];
+  const out = document.getElementById('out')!;
+  const share = document.getElementById('share')!;
+  let codes = [...new Set((new URLSearchParams(location.search).get('codes') ?? '').split(','))].filter((c) => findPackage(c)).slice(0, 3);
+  function draw() {
+    const ps = codes.map((c) => findPackage(c)!).sort((a, b) => a.price - b.price);
+    chips.forEach((b) => { const on = codes.includes(b.dataset.c!); b.setAttribute('aria-pressed', String(on)); b.disabled = !on && codes.length >= 3; b.style.opacity = b.disabled ? '.45' : ''; });
+    document.getElementById('hint')!.textContent = codes.length >= 3 ? 'That is three. Tap one to take it out.' : 'Choose up to three.';
+    share.hidden = ps.length < 2; share.textContent = 'Copy link to this comparison';
+    history.replaceState(null, '', location.pathname + (codes.length ? `?codes=${codes.join(',')}` : ''));
+    if (!ps.length) { out.innerHTML = '<div class="empty"><p class="lede">Not sure where to start? Bronze B1 and B2 cost the same but contain different products.</p><button class="btn btn-main" data-start>Compare B1 and B2</button></div>'; return; }
+    const row = (label: string, cell: (p: Package) => string) => `<tr class="lab"><th colspan="${ps.length}" scope="rowgroup">${label}</th></tr><tr>${ps.map((p) => `<td class="num">${cell(p)}</td>`).join('')}</tr>`;
+    out.innerHTML = `<table class="ctable"><thead><tr>${ps.map((p) => `<th scope="col"><a href="${href(p)}">${p.name}</a></th>`).join('')}</tr></thead><tbody>
+      ${row('Price', (p) => naira(p.price))}
+      ${products.filter((x) => ps.some((p) => p.contents[x.code])).map((x) => row(x.name, (p) => p.contents[x.code] ? count(p.contents[x.code]!, x.unit) : '<span class="none">None</span>')).join('')}
+      ${row('Total items', (p) => String(unitsIn(p)))}
+      ${row('Less than buying singly', (p) => (saving(p).partial ? 'At least ' : '') + naira(saving(p).amount))}
+      <tr>${ps.map((p) => `<td><button class="btn btn-main" ${blocked(p) ? 'disabled' : ''} data-add="${p.id}" aria-label="Add ${p.name} to cart">${blocked(p) ?? `Add ${p.code}`}</button></td>`).join('')}</tr></tbody></table>`;
+  }
+  chips.forEach((b) => b.addEventListener('click', () => { const c = b.dataset.c!; codes = codes.includes(c) ? codes.filter((x) => x !== c) : [...codes, c]; draw(); }));
+  out.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-start]')) { codes = ['b1', 'b2']; draw(); } });
+  share.addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); share.textContent = 'Link copied'; } catch { share.textContent = 'Copy the link from your address bar'; } });
+  draw();
+</script>

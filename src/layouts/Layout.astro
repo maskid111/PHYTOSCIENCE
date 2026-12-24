@@ -1,0 +1,118 @@
+---
+import { Image, getImage } from 'astro:assets';
+import '../styles/global.css';
+import interUrl from '../fonts/inter.woff2?url';
+import serifUrl from '../fonts/young-serif.woff2?url';
+import emblem from '../assets/art/emblem.png';
+import { packImages } from '../lib/images';
+import { codes, tiers } from '../data/catalogue';
+import { store } from '../config';
+import { waLink } from '../lib/order';
+import Icon from '../components/Icon.astro';
+
+interface Props { title: string; description: string; wa?: string; noindex?: boolean; focus?: boolean }
+const { title, description, noindex = false, focus = false } = Astro.props;
+const wa = Astro.props.wa ?? "Hello, I'd like some help choosing from your store.";
+const url = new URL(Astro.url.pathname, Astro.site);
+const thumbs = (await Promise.all(codes.map(async (c) => {
+  const img = await getImage({ src: packImages[c], width: 132, format: 'webp', quality: 70 });
+  return `.t-${c}{background-image:url(${img.src})}`;
+}))).join('');
+const nav = [['Shop', '/shop/'], ['Packages', '/packages/'], ['About', '/about/'], ['Help', '/help/'], ['Track order', '/track-order/']];
+const here = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {(noindex || !store.launched) && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={store.name} />
+    <meta property="og:image" content={new URL('/share.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifUrl} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={`@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}${thumbs}`}></style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap top-in">
+        <a class="brand" href="/" aria-label={`${store.name}, home`}>
+          <Image src={emblem} alt="" width={48} height={48} densities={[1, 2, 3]} loading="eager" />
+          <span><b>Phytoscience</b><small>Stem Cell Therapy</small></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {nav.map(([t, h]) => <a href={h} aria-current={here.startsWith(h) ? 'page' : undefined}>{t}</a>)}
+        </nav>
+        <div class="tools">
+          <button class="ico" data-open="search" aria-label="Search"><Icon name="search" /></button>
+          <a class="ico" href="/cart/" data-cart-label aria-label="Cart"><Icon name="bag" /><span class="badge num" data-cart-count hidden>0</span></a>
+          <button class="ico burger" data-open="menu" aria-label="Menu"><Icon name="menu" /></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-top">
+          <Image src={emblem} alt={store.name} width={104} height={104} densities={[1, 2]} />
+          <p>A Nigerian online shop for packaged Phytoscience nutrition and skincare products. We do not provide clinical stem cell procedures, diagnose conditions or prescribe treatment.</p>
+        </div>
+        <div class="foot-cols">
+          <nav aria-label="Shop"><h2>Shop</h2><a href="/shop/">All products</a><a href="/packages/">All packages</a>{tiers.map((t) => <a href={`/packages/${t.id}/`}>{t.name}</a>)}<a href="/compare/">Compare packages</a></nav>
+          <nav aria-label="Support"><h2>Support</h2><a href="/help/">Help</a><a href="/track-order/">Track order</a><a href="/delivery/">Delivery</a><a href="/returns/">Returns</a><a href="/contact/">Contact</a></nav>
+          <nav aria-label="Store"><h2>Store</h2><a href="/about/">About</a><a href="/product-information/">Product information</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+          <div><h2>Talk to us</h2><a href={waLink(wa)} target="_blank" rel="noopener">WhatsApp</a><a href={`tel:${store.phone}`}>{store.phoneDisplay}</a><a href={`mailto:${store.email}`}>{store.email}</a></div>
+        </div>
+      </div>
+    </footer>
+
+    {!focus && <a class="fab" href={waLink(wa)} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><Icon name="whatsapp" size={32} /></a>}
+
+    <dialog id="menu" class="sheet-full" aria-label="Menu">
+      <div class="sheet-head"><b>Menu</b><button class="ico" data-close aria-label="Close menu"><Icon name="close" /></button></div>
+      <nav class="menu-links" aria-label="Menu">
+        {nav.map(([t, h]) => <a href={h} aria-current={here.startsWith(h) ? 'page' : undefined}>{t}</a>)}
+      </nav>
+      <div class="menu-foot">
+        <a class="btn btn-wa" href={waLink(wa)} target="_blank" rel="noopener"><Icon name="whatsapp" size={22} />Chat on WhatsApp</a>
+        <a class="btn btn-soft" href={`tel:${store.phone}`}><Icon name="phone" size={20} />Call {store.phoneDisplay}</a>
+      </div>
+    </dialog>
+
+    <dialog id="search" class="sheet-full" aria-label="Search">
+      <form class="sheet-head" role="search">
+        <label class="sr" for="q">Search products and packages</label>
+        <input id="q" type="search" placeholder="Product name or package code" autocomplete="off" enterkeyhint="search" autofocus />
+        <button type="button" class="ico" data-close aria-label="Close search"><Icon name="close" /></button>
+      </form>
+      <ul id="results" class="results" aria-label="Results"></ul>
+      <p id="noresults" class="pad" hidden>Nothing matches that. Try a product such as Snowphyll, or a code such as B1.</p>
+    </dialog>
+
+    <dialog id="added" class="sheet" aria-label="Added to cart">
+      <div class="added-tick"><Icon name="check" size={28} /></div>
+      <h2 data-added-name></h2>
+      <p data-added-info class="mute"></p>
+      <p class="sum"><span data-added-count></span><b class="num" data-added-total></b></p>
+      <a class="btn btn-main" href="/cart/">View cart</a>
+      <button class="btn btn-soft" data-close>Keep shopping</button>
+    </dialog>
+    <script>import '../scripts/app.ts';</script>
+  </body>
+</html>

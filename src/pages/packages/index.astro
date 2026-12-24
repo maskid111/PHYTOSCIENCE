@@ -1,0 +1,65 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PackageCard from '../../components/PackageCard.astro';
+import { packages, products, naira } from '../../data/catalogue';
+const caps = [...new Set(packages.map((p) => p.price))].slice(0, -1);
+---
+<Layout title="Phytoscience Package Prices in Nigeria" description="See what's inside Bronze through Platinum packages. Compare quantities, prices and contents in one place." wa="Hello, I'm looking at your packages and I'd like some help choosing.">
+  <div class="wrap page">
+    <h1>Packages</h1>
+    <p>Every picture is one pack, so you can see exactly what you get.</p>
+    <div class="filters" style="margin-top:24px">
+      <div class="scroll" role="group" aria-label="Must include">{products.map((p) => <button class="chip" data-f={p.code} aria-pressed="false"><i class={`t t-${p.code}`}></i>{p.name}</button>)}</div>
+      <label class="field" style="max-width:360px"><span>Most you want to spend</span><select id="max"><option value="">No limit</option>{caps.map((c) => <option value={c}>{naira(c)}</option>)}</select></label>
+    </div>
+    <div class="count"><span id="count" aria-live="polite">{packages.length} packages</span><button class="link" id="reset" hidden>Clear filters</button></div>
+    <div class="grid-k" id="cards">{packages.map((p) => <PackageCard pack={p} compare />)}</div>
+    <p id="none" hidden class="lede">No package matches both your budget and those products. Raise the budget or clear a product.</p>
+  </div>
+  <div class="tray" id="tray" hidden><button class="btn btn-soft" id="untick">Clear</button><a class="btn btn-main" id="go" href="/compare/">Compare</a></div>
+</Layout>
+<script>
+  import { packagesWith, type ProductCode } from '../../data/catalogue.ts';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-f]')];
+  const max = $<HTMLSelectElement>('max');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-pack]')];
+  const on = (b: Element) => b.getAttribute('aria-pressed') === 'true';
+
+  const q = new URLSearchParams(location.search);
+  const has = (q.get('has') ?? '').split(',');
+  chips.forEach((b) => b.setAttribute('aria-pressed', String(has.includes(b.dataset.f!))));
+  if ([...max.options].some((o) => o.value === q.get('max'))) max.value = q.get('max')!;
+
+  function apply() {
+    const want = chips.filter(on).map((b) => b.dataset.f as ProductCode);
+    const ids = new Set(packagesWith(want, max.value ? Number(max.value) : Infinity).map((p) => p.id));
+    cards.forEach((c) => (c.hidden = !ids.has(c.dataset.pack!)));
+    $('count').textContent = `${ids.size} package${ids.size === 1 ? '' : 's'}`;
+    $('none').hidden = ids.size > 0;
+    $('reset').hidden = !want.length && !max.value;
+    const u = new URLSearchParams();
+    if (want.length) u.set('has', want.join(','));
+    if (max.value) u.set('max', max.value);
+    history.replaceState(null, '', location.pathname + (u.size ? '?' + u.toString().replaceAll('%2C', ',') : ''));
+  }
+  const animate = () => (document.startViewTransition ? document.startViewTransition(apply) : apply());
+  chips.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(!on(b))); animate(); }));
+  max.addEventListener('change', animate);
+  $('reset').addEventListener('click', () => { chips.forEach((b) => b.setAttribute('aria-pressed', 'false')); max.value = ''; animate(); });
+  apply();
+
+  const ticks = [...document.querySelectorAll<HTMLInputElement>('[data-compare]')];
+  function tray() {
+    const got = ticks.filter((t) => t.checked);
+    ticks.forEach((t) => (t.disabled = !t.checked && got.length >= 3));
+    $('tray').hidden = !got.length;
+    document.body.classList.toggle('docked', got.length > 0);
+    const go = $<HTMLAnchorElement>('go');
+    go.textContent = got.length < 2 ? 'Choose one or two more' : `Compare ${got.length} packages`;
+    if (got.length < 2) go.removeAttribute('href'); else go.href = `/compare/?codes=${got.map((t) => t.dataset.compare).join(',')}`;
+  }
+  ticks.forEach((t) => t.addEventListener('change', tray));
+  $('untick').addEventListener('click', () => { ticks.forEach((t) => (t.checked = false)); tray(); });
+  addEventListener('pageshow', tray);
+</script>

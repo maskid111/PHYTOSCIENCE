@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+<Layout title="Finish your order in WhatsApp" description="Press send in WhatsApp to place your order." noindex focus>
+  <div class="wrap page narrow">
+    <div id="done" hidden>
+      <h1>Press send in WhatsApp</h1>
+      <p class="lede">Your order is written and waiting in our chat. We only receive it once you press send.</p>
+      <div class="box" style="margin-block:26px"><p class="sum"><span>Order number</span><b class="num" id="ref"></b></p><p class="note">Keep this number. Quote it whenever you ask about your order.</p></div>
+      <div style="display:grid;gap:10px">
+        <a class="btn btn-wa" id="again" target="_blank" rel="noopener"><Icon name="whatsapp" size={22} />Open WhatsApp again</a>
+        <button class="btn btn-soft" id="copy">Copy the order message</button>
+        <button class="btn btn-soft" id="edit">Change this order</button>
+      </div>
+      <div class="prose"><h2>What happens next</h2><p>We confirm stock and the delivery fee to your address, then send the full total and how to pay. If anything is unavailable we'll ask before changing your order.</p></div>
+    </div>
+    <div id="nothing" class="empty"><h1>No order here</h1><p class="lede">Start with a package or a single product.</p><a class="btn btn-main" href="/packages/">Compare packages</a></div>
+  </div>
+</Layout>
+<script>
+  import { read, setCart } from '../scripts/cart.ts';
+  import { store } from '../config.ts';
+  import type { Line } from '../lib/order.ts';
+  const $ = (id: string) => document.getElementById(id)!;
+  const o = read<{ ref: string; url: string; lines: Line[] }>('sessionStorage', 'phyto-order');
+  if (o?.url?.startsWith(`https://wa.me/${store.whatsapp}?`)) {
+    $('done').hidden = false; $('nothing').hidden = true;
+    $('ref').textContent = o.ref; ($('again') as HTMLAnchorElement).href = o.url;
+    $('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(new URL(o.url).searchParams.get('text')!); $('copy').textContent = 'Message copied'; } catch { $('copy').textContent = 'Copying is blocked on this phone'; } });
+    $('edit').addEventListener('click', () => { setCart(o.lines); location.href = '/cart/'; });
+  }
+</script>

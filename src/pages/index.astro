@@ -1,0 +1,155 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import DeliveryCheck from '../components/DeliveryCheck.astro';
+import Faqs from '../components/Faqs.astro';
+import { products, packages } from '../data/catalogue';
+import { packImages } from '../lib/images';
+import { orderMessage } from '../lib/order';
+import { wallHtml } from '../lib/wall';
+const sample = orderMessage('PSC-261224-A7KD', [{ id: 'bronze-b1', qty: 1 }], { name: 'Your name', phone: 'Your phone number', email: '', state: 'Lagos', lga: 'Eti-Osa', town: 'Lekki', street: 'Your street address', landmark: '', note: '', offers: false }).replaceAll('*', '');
+---
+<Layout title="Shop Phytoscience Products & Packages in Nigeria" description="Compare nutrition and skincare products, explore package options and order on WhatsApp. Prices in naira, delivery fee confirmed before you pay.">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <h1>Which package has your favourites?</h1>
+        <p>Tap the products you like. We'll show you every package that includes them.</p>
+      </div>
+      <div class="picks" role="group" aria-label="Choose products">
+        {products.map((p, i) => (
+          <button class="pick" aria-pressed="false" data-pick={p.code} style={`--i:${i}`}>
+            <Image src={packImages[p.code]} alt="" widths={[130, 260, 400]} sizes="(min-width: 960px) 170px, 28vw" loading="eager" />
+            <span>{p.name}</span>
+          </button>
+        ))}
+      </div>
+      <div class="answer">
+        <p id="answer" aria-live="polite">11 packages, from ₦159,850 to ₦4,014,100.</p>
+        <a class="btn btn-lime" id="answer-link" href="/packages/">Compare packages</a>
+        <a class="link" href="/shop/">Shop individual products</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec budget" id="budget">
+    <div class="wrap bud">
+      <div>
+        <div class="sec-head"><h2>Start with your budget</h2><p>Slide to your budget and see how many packs it gets you.</p></div>
+        <p class="bud-price" id="bud-price">₦159,850</p>
+        <input type="range" id="bud" min="0" max="6" step="1" value="0" aria-label="Your budget" />
+        <div class="ends num"><span>₦159,850</span><span>₦4,014,100</span></div>
+        <a class="link" id="bud-fit" href="/packages/?max=159850">See both packages within this budget</a>
+      </div>
+      <div class="bud-show">
+        <div class="tabs" id="bud-tabs" role="group" aria-label="Packages at this price"></div>
+        <div class="bud-wall" id="bud-wall" set:html={wallHtml(packages[0])} />
+        <p class="bud-text" id="bud-text">{packages[0].summary}</p>
+        <div class="acts"><a class="btn btn-soft" id="bud-view" href="/packages/bronze-b1/">View B1</a><button class="btn btn-main" id="bud-add" data-add="bronze-b1">Add to cart</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap"><div class="sec-head"><h2>Find a favourite</h2><p>Buy a single product, or open it to see every package that includes it.</p></div></div>
+    <div class="shelf" tabindex="0" role="region" aria-label="Products">{products.map((p) => <ProductCard product={p} sizes="(min-width: 960px) 330px, 74vw" />)}</div>
+  </section>
+
+  <section class="sec steps">
+    <div class="wrap steps-in">
+      <div>
+        <div class="sec-head"><h2>Order on WhatsApp, without the typing</h2></div>
+        <ol>
+          <li><h3>Fill your cart</h3><p>Add packages, single products or both.</p></li>
+          <li><h3>Tell us where to deliver</h3><p>Your name, phone number and address. No account needed.</p></li>
+          <li><h3>Press send</h3><p>WhatsApp opens with your full order already written. We reply with stock, the delivery fee and how to pay.</p></li>
+        </ol>
+      </div>
+      <div class="bubble" aria-label="Example order message">{sample}</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Ask before you order</h2></div>
+      <div class="asks">
+        <DeliveryCheck />
+        <form class="ask" id="choose">
+          <h3>Need help choosing?</h3>
+          <p class="mute">Pick the two packages you're considering. We'll explain the quantities and the price difference.</p>
+          <div class="two">
+            {['First', 'Second'].map((t, i) => <label class="field"><span>{t} package</span><select name={`p${i}`}>{packages.map((p, j) => <option selected={i === j}>{p.name}</option>)}</select></label>)}
+          </div>
+          <button class="btn btn-wa">Ask about these two</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap narrow"><div class="sec-head"><h2>Good to know</h2></div><Faqs /></div></section>
+</Layout>
+<script>
+  import { packages, packagesWith, byCode, naira, href, blocked, type ProductCode, type Package } from '../data/catalogue.ts';
+  import { waLink } from '../lib/order.ts';
+  import { wallHtml } from '../lib/wall.ts';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+  const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+  const names = new Intl.ListFormat('en', { type: 'conjunction' });
+  function answer() {
+    const want = picks.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.pick as ProductCode);
+    const fit = packagesWith(want);
+    const n = fit.length;
+    const link = $<HTMLAnchorElement>('answer-link');
+    if (!want.length) {
+      $('answer').textContent = `${packages.length} packages, from ${naira(packages[0].price)} to ${naira(packages.at(-1)!.price)}.`;
+      link.textContent = 'Compare packages'; link.href = '/packages/';
+      return;
+    }
+    const list = names.format(want.map((c) => byCode[c].name));
+    $('answer').textContent = n === 1
+      ? `Only ${fit[0].name} includes ${want.length > 3 ? 'all of these' : list}: ${naira(fit[0].price)}.`
+      : `${n} packages include ${want.length > 3 ? 'all of these' : list}, from ${naira(fit[0].price)}.`;
+    link.textContent = n === 1 ? `See ${fit[0].name}` : `See ${n === packages.length ? 'all ' : ''}${n} packages`;
+    link.href = n === 1 ? href(fit[0]) : `/packages/?has=${want.join(',')}`;
+  }
+  picks.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); answer(); }));
+  answer();
+
+  const prices = [...new Set(packages.map((p) => p.price))];
+  const range = $<HTMLInputElement>('bud');
+  function show(p: Package) {
+    const wall = $('bud-wall');
+    wall.innerHTML = wallHtml(p); wall.classList.add('pop');
+    $('bud-text').textContent = p.summary;
+    const view = $<HTMLAnchorElement>('bud-view'); view.href = href(p); view.textContent = `View ${p.code}`;
+    const add = $<HTMLButtonElement>('bud-add'); const why = blocked(p);
+    add.dataset.add = p.id; add.disabled = !!why; add.textContent = why ?? 'Add to cart';
+    $('bud-tabs').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === p.id)));
+  }
+  function budget() {
+    const price = prices[Number(range.value)];
+    const here = packages.filter((p) => p.price === price);
+    const fit = packagesWith([], price).length;
+    range.style.setProperty('--p', `${(Number(range.value) / (prices.length - 1)) * 100}%`);
+    range.setAttribute('aria-valuetext', `${naira(price)}, ${here.map((p) => p.name).join(' or ')}`);
+    $('bud-price').textContent = naira(price);
+    const a = $<HTMLAnchorElement>('bud-fit'); a.textContent = `See ${fit === 2 ? 'both' : `all ${fit}`} packages within this budget`; a.href = `/packages/?max=${price}`;
+    $('bud-tabs').innerHTML = here.map((p) => `<button class="chip" data-id="${p.id}">${p.name}</button>`).join('');
+    show(here[0]);
+  }
+  range.addEventListener('input', budget);
+  $('bud-tabs').addEventListener('click', (e) => {
+    const id = (e.target as HTMLElement).closest('button')?.dataset.id;
+    if (id) show(packages.find((p) => p.id === id)!);
+  });
+  budget();
+
+  $<HTMLFormElement>('choose').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(e.target as HTMLFormElement);
+    const [a, b] = [d.get('p0'), d.get('p1')];
+    window.open(waLink(a === b ? `Hello, I'm considering ${a}. Can you explain what it includes and confirm availability?` : `Hello, I'm comparing ${a} and ${b}. Can you explain the difference and confirm availability?`), '_blank', 'noopener');
+  });
+</script>

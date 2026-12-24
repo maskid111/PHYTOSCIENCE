@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { store } from '../config';
+import { waLink } from '../lib/order';
+
+---
+<Layout title="Returns, Cancellations and Refunds" description="How to cancel an order or report a damaged, incorrect, expired or unsealed product.">
+  <div class="wrap page narrow">
+    <h1>Returns and refunds</h1>
+    <p>To cancel, return or ask for a refund, contact us with your order number and the item involved.</p>
+    <div class="prose"><h2>If something arrived wrong</h2><p>If a product arrived damaged, incorrect, expired or unsealed, set it aside and do not use it. Keep the pack and send us a photo to help us investigate.</p><h2>What we will tell you</h2><p>We will explain the available remedy, any collection arrangements and when to expect an update. Your statutory rights remain protected.</p></div><div style="display:grid;gap:10px;margin-top:26px"><a class="btn btn-wa" href={waLink("Hello, I have a question about an order.")} target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-soft" href={`tel:${store.phone}`}>Call {store.phoneDisplay}</a><a class="btn btn-soft" href={`mailto:${store.email}`}>Email {store.email}</a></div>
+  </div>
+</Layout>

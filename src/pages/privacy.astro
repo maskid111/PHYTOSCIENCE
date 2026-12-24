@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { store } from '../config';
+
+---
+<Layout title="Privacy Notice" description="What we collect when you order, who receives it and your rights.">
+  <div class="wrap page narrow">
+    <h1>Privacy notice</h1>
+    <p>We use your contact and address details to process your order, arrange delivery and provide support.</p>
+    <div class="prose"><h2>What we collect</h2><p>Your name, phone number, delivery address, order and any note you add. Email is optional. Please do not send medical details.</p><h2>Where it goes</h2><p>This website has no customer accounts and does not store your details on a server. They are placed in a WhatsApp message on your own phone, and we receive them only when you press send. WhatsApp handles that message under its own privacy policy. We share your name, phone number and address with the courier who delivers your order.</p><h2>What stays on your device</h2><p>Your cart and last order number are kept in your browser. The details you type are kept only until you close the tab.</p><h2>Offers</h2><p>We send offers only if you tick the box at checkout. Tell us on WhatsApp at any time to stop.</p><h2>Your rights</h2><p>Under the Nigeria Data Protection Act 2023 you can ask to see, correct or delete the information we hold about you, and you can complain to the Nigeria Data Protection Commission. Write to <a href={`mailto:${store.email}`}>{store.email}</a>.</p></div>
+  </div>
+</Layout>

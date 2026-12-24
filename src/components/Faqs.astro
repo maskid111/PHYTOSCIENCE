@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+const faqs = [
+  ['Can I buy one product without buying a package?', 'Yes. Open Shop, choose the product and add it to your cart. H2O Moisturizer is the exception: ask us for its price on WhatsApp.'],
+  ['Why are two packages the same price?', 'They contain different products. Bronze B1 includes Double Stemcell, while B2 includes Crystal Cell. Both also include Snowphyll Forte. Your exact choice is written in your order message.'],
+  ['How do I pay?', 'Not on this website. Your order goes to us on WhatsApp. We confirm stock and the delivery fee, then tell you the full total and how to pay.'],
+  ['Does buying a package register me as a member?', "A retail purchase does not enrol you. If an offer is limited to members, we'll explain the requirements separately before you pay."],
+  ['Can I use these products with my medication?', 'We can share the ingredients and directions on the pack. Please show the label to your doctor or pharmacist for advice about your medicines or individual needs.'],
+  ['How do I check the product I received?', 'Compare the product name, pack size and seal with your order, then check the batch and expiry details. If the seal is broken or the product is different, set it aside and message us with your order number.'],
+];
+---
+<div class="faqs">{faqs.map(([q, a]) => <details name="faq"><summary>{q}<Icon name="down" size={20} /></summary><p>{a}</p></details>)}</div>

@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { states } from '../lib/states';
+---
+<Layout title="Delivery details" description="Tell us where to deliver." noindex>
+  <div class="wrap">
+    <a class="crumb" href="/cart/"><Icon name="back" size={20} />Cart</a>
+    <h1>Delivery details</h1>
+    <div id="empty" class="empty" hidden><p class="lede">Your cart is empty, so there is nothing to order yet.</p><a class="btn btn-main" href="/packages/">Compare packages</a></div>
+    <div class="cols" id="body" style="padding-block:26px 72px">
+      <form class="form" id="form" novalidate>
+        <fieldset>
+          <legend>Who is it for?</legend>
+          <label class="field"><span>Full name</span><input name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name" /><span class="err" id="e-name"></span></label>
+          <label class="field"><span>Phone number <small>for the courier</small></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" aria-describedby="e-phone" /><span class="err" id="e-phone"></span></label>
+          <label class="field"><span>Email <small>optional, for your receipt</small></span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" aria-describedby="e-email" /><span class="err" id="e-email"></span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Where should we deliver?</legend>
+          <label class="field"><span>State</span><select name="state" autocomplete="address-level1" required aria-describedby="e-state"><option value="">Choose your state</option>{states.map((s) => <option>{s}</option>)}</select><span class="err" id="e-state"></span></label>
+          <div class="two">
+            <label class="field"><span>Local government</span><input name="lga" required maxlength="60" aria-describedby="e-lga" /><span class="err" id="e-lga"></span></label>
+            <label class="field"><span>Town or area</span><input name="town" autocomplete="address-level2" required maxlength="60" aria-describedby="e-town" /><span class="err" id="e-town"></span></label>
+          </div>
+          <label class="field"><span>Street address</span><input name="street" autocomplete="street-address" required maxlength="160" aria-describedby="e-street" /><span class="err" id="e-street"></span></label>
+          <label class="field"><span>Nearest landmark <small>optional</small></span><input name="landmark" maxlength="120" /></label>
+          <label class="field"><span>Note for us <small>optional, please leave out medical details</small></span><textarea name="note" rows="3" maxlength="300"></textarea></label>
+        </fieldset>
+        <div style="display:grid;gap:14px">
+          <details class="preview"><summary>Read your message first</summary><p class="bubble" id="msg"></p></details>
+          <button class="btn btn-wa wide"><Icon name="whatsapp" size={22} /><span>Send order on WhatsApp</span></button>
+          <p class="note">We use your contact and address details to process your order, arrange delivery and provide support. <a href="/privacy/">Read our privacy notice</a> to see who receives them. By ordering you accept our <a href="/terms/">terms</a> and <a href="/returns/">returns policy</a>.</p>
+          <label class="tick"><input type="checkbox" name="offers" /><span>Send me occasional offers on WhatsApp too. This is optional.</span></label>
+        </div>
+      </form>
+      <aside class="box" id="sum" aria-label="Order summary"></aside>
+    </div>
+  </div>
+</Layout>
+<script>
+  import { naira, contentsText } from '../data/catalogue.ts';
+  import { priceCart, orderMessage, orderRef, nigerianPhone, waLink, type Customer } from '../lib/order.ts';
+  import { getCart, setCart, read, write } from '../scripts/cart.ts';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('form');
+  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const ref = orderRef();
+  const saved = read<Customer>('sessionStorage', 'phyto-details');
+  if (saved) for (const [k, v] of Object.entries(saved)) { const f = field(k); if (f && typeof v === 'string') f.value = v; }
+
+  const details = (): Customer => {
+    const d = new FormData(form);
+    const g = (k: string) => String(d.get(k) ?? '').trim();
+    return { name: g('name'), phone: g('phone'), email: g('email'), state: g('state'), lga: g('lga'), town: g('town'), street: g('street'), landmark: g('landmark'), note: g('note'), offers: d.has('offers') };
+  };
+  const wrong: Record<string, (c: Customer) => string> = {
+    name: (c) => (c.name.length > 1 ? '' : 'Enter the name of the person receiving the order.'),
+    phone: (c) => (nigerianPhone(c.phone) ? '' : 'Enter a Nigerian mobile number, like 0803 123 4567.'),
+    email: (c) => (!c.email || /^\S+@\S+\.\S+$/.test(c.email) ? '' : 'Check the email address, or leave it empty.'),
+    state: (c) => (c.state ? '' : 'Choose a state.'),
+    lga: (c) => (c.lga ? '' : 'Enter the local government.'),
+    town: (c) => (c.town ? '' : 'Enter the town or area.'),
+    street: (c) => (c.street.length > 3 ? '' : 'Enter the house number and street.'),
+  };
+  function check(k: string) {
+    const m = wrong[k](details());
+    $('e-' + k).textContent = m;
+    if (m) field(k).setAttribute('aria-invalid', 'true'); else field(k).removeAttribute('aria-invalid');
+    return !m;
+  }
+  function draw() {
+    const { ok, subtotal } = priceCart(getCart());
+    $('empty').hidden = ok.length > 0; $('body').hidden = !ok.length;
+    $('sum').innerHTML = `<h2>Your order</h2>${ok.map(({ item: i, qty, total }) => `<div class="sum"><span>${i.name} x ${qty}${i.kind === 'package' ? `<br><small class="mute">${contentsText(i)}</small>` : ''}</span><span class="num">${naira(total)}</span></div>`).join('')}<p class="sum"><span>Items total</span><b class="num">${naira(subtotal)}</b></p><p class="note">Delivery is not included. We confirm the fee on WhatsApp before you pay.</p><a class="link" href="/cart/">Edit cart</a>`;
+    preview();
+  }
+  function preview() { $('msg').textContent = orderMessage(ref, getCart(), details()).replaceAll('*', ''); }
+  form.addEventListener('input', (e) => {
+    const n = (e.target as HTMLInputElement).name;
+    if (field(n)?.getAttribute('aria-invalid')) check(n);
+    write('sessionStorage', 'phyto-details', { ...details(), offers: false }); preview();
+  });
+  form.addEventListener('focusout', (e) => { const f = e.target as HTMLInputElement; if (wrong[f.name] && f.value) check(f.name); });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = Object.keys(wrong).filter((k) => !check(k));
+    if (bad.length) { field(bad[0]).focus(); return; }
+    const lines = getCart();
+    if (!priceCart(lines).ok.length) { draw(); return; }
+    const url = waLink(orderMessage(ref, lines, details()));
+    write('sessionStorage', 'phyto-order', { ref, url, lines });
+    write('localStorage', 'phyto-ref', ref);
+    const w = window.open(url, '_blank');
+    if (w) w.opener = null;
+    if (read('sessionStorage', 'phyto-order')) { setCart([]); location.href = '/order-sent/'; }
+    else if (!w) location.href = url;
+  });
+  document.addEventListener('cart', draw);
+  draw();
+</script>

@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { store } from '../config';
+import { waLink } from '../lib/order';
+
+---
+<Layout title="About the store" description="Phytoscience Stem Cell Therapy is a Nigerian online shop for packaged Phytoscience nutrition and skincare products.">
+  <div class="wrap page narrow">
+    <h1>About the store</h1>
+    <p>Phytoscience Stem Cell Therapy is a Nigerian online shop for Phytoscience nutrition and skincare products.</p>
+    <div class="prose"><p>We make it easy to read the label, compare what is in each package and see the price before you order. If you need help, tell us which products you want and where you need delivery.</p><h2>What we do not do</h2><p>This shop sells packaged products. We do not provide clinical stem cell procedures, diagnose conditions or prescribe treatment. A doctor or pharmacist should answer questions about your health.</p><h2>How we sell</h2><p>You choose on the website, and a person finishes the order with you on WhatsApp. They confirm stock, the delivery fee and the full total before you pay anything.</p></div><div style="display:grid;gap:10px;margin-top:26px"><a class="btn btn-wa" href={waLink("Hello, I have a question about an order.")} target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-soft" href={`tel:${store.phone}`}>Call {store.phoneDisplay}</a><a class="btn btn-soft" href={`mailto:${store.email}`}>Email {store.email}</a></div>
+  </div>
+</Layout>

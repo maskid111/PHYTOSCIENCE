@@ -1,0 +1,23 @@
+---
+import { states } from '../lib/states';
+interface Props { about?: string }
+const { about = '' } = Astro.props;
+---
+<form class="ask" data-delivery data-about={about}>
+  <h3>Check delivery to your area</h3>
+  <p class="mute">Tell us where you are and we'll reply with the fee and estimated arrival.</p>
+  <div class="two">
+    <label class="field"><span>State</span><select name="state" required><option value="">Choose</option>{states.map((s) => <option>{s}</option>)}</select></label>
+    <label class="field"><span>Area or town</span><input name="area" required autocomplete="address-level2" maxlength="60" /></label>
+  </div>
+  <button class="btn btn-wa">Ask for the delivery fee</button>
+</form>
+<script>
+  import { waLink } from '../lib/order.ts';
+  document.querySelectorAll<HTMLFormElement>('[data-delivery]').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(f);
+    const about = f.dataset.about ? ` for ${f.dataset.about}` : '';
+    window.open(waLink(`Hello, what is the delivery fee${about} to ${d.get('area')}, ${d.get('state')}, and how long will it take?`), '_blank', 'noopener');
+  }));
+</script>

@@ -1,0 +1,19 @@
+---
+import { type Package, naira, href, contentsOf, count, savingText } from '../data/catalogue';
+import { wallHtml } from '../lib/wall';
+interface Props { pack: Package; compare?: boolean }
+const { pack: p, compare = false } = Astro.props;
+---
+<article class="kcard" data-pack={p.id} data-price={p.price} data-has={Object.keys(p.contents).join(' ')}>
+  <a class="kwall" href={href(p)} tabindex="-1" aria-hidden="true" set:html={wallHtml(p)} />
+  <div class="kbody">
+    <div class="khead"><h3><a href={href(p)}>{p.name}</a></h3>{p.promo && <span class="tag">Promo</span>}</div>
+    <p class="price num">{naira(p.price)}</p>
+    <p class="save num">{savingText(p)}</p>
+    <ul class="mix">{contentsOf(p).map(([x, q]) => <li><b class="num">{count(q, x.unit)}</b> {x.name}</li>)}</ul>
+    <div class="kact">
+      <button class="btn btn-main" data-add={p.id} aria-label={`Add ${p.name} to cart`}>Add to cart</button>
+      {compare && <label class="cmp"><input type="checkbox" data-compare={p.code.toLowerCase()} /><span>Compare<span class="sr"> {p.name}</span></span></label>}
+    </div>
+  </div>
+</article>

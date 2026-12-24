@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Track your order" description="Ask for an update on your order with your order number." noindex>
+  <div class="wrap page narrow">
+    <h1>Track your order</h1>
+    <p>Enter your order number and we'll reply on WhatsApp with where it is.</p>
+    <form class="ask" id="track" style="margin-top:26px">
+      <label class="field"><span>Order number</span><input name="ref" required maxlength="24" placeholder="PSC-261224-A7KD" autocapitalize="characters" autocomplete="off" /></label>
+      <button class="btn btn-wa">Ask for an update</button>
+    </form>
+    <p class="note" style="margin-top:18px">Can't find the number? It is at the top of the order message in your WhatsApp chat with us.</p>
+  </div>
+</Layout>
+<script>
+  import { waLink } from '../lib/order.ts';
+  import { read } from '../scripts/cart.ts';
+  const f = document.getElementById('track') as HTMLFormElement;
+  const i = f.elements.namedItem('ref') as HTMLInputElement;
+  i.value = read<string>('localStorage', 'phyto-ref') ?? '';
+  f.addEventListener('submit', (e) => { e.preventDefault(); window.open(waLink(`Hello, please can I have an update on order ${i.value.trim().toUpperCase()}?`), '_blank', 'noopener'); });
+</script>

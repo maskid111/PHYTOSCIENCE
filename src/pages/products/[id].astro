@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import DeliveryCheck from '../../components/DeliveryCheck.astro';
+import { products, packagesWith, naira, href, count, stockText, contentsText, type Product } from '../../data/catalogue';
+import { packImages } from '../../lib/images';
+import { waLink, askAbout } from '../../lib/order';
+import { store } from '../../config';
+export const getStaticPaths = () => products.map((p) => ({ params: { id: p.id }, props: { p } }));
+const { p } = Astro.props as { p: Product };
+const inside = packagesWith([p.code]);
+const label = `Hello, please send me clear photos of the ${p.name} label. I'd like to read the ingredients, directions, warnings and storage details.`;
+const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.summary, brand: { '@type': 'Brand', name: 'Phytoscience' }, ...(p.price && { offers: { '@type': 'Offer', price: p.price, priceCurrency: 'NGN' } }) };
+---
+<Layout title={`${p.name} ${p.price ? 'Price' : ''} & Package Options in Nigeria`.replace('  ', ' ')} description={`${p.summary} ${p.price ? `${naira(p.price)} each.` : ''} Compare the Phytoscience packages that include ${p.name}.`} wa={askAbout(p)}>
+  {store.launched && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  <div class="wrap">
+    <a class="crumb" href="/shop/"><Icon name="back" size={20} />All products</a>
+    <div class="detail">
+      <div class={`media stage s-${p.code}`}>
+        <Image src={packImages[p.code]} alt={p.photo ? `${p.name} pack, front` : `Drawing of the ${p.name} pack`} widths={[360, 640, 900]} sizes="(min-width: 960px) 500px, 80vw" loading="eager" fetchpriority="high" style={`view-transition-name:pack-${p.code}`} />
+      </div>
+      <div class="info">
+        <h1>{p.name}</h1>
+        <p class="price num">{p.price === null ? 'Price on request' : naira(p.price)}</p>
+        <p class="lead">{p.summary}</p>
+        <div data-main-buy>
+          {p.price === null
+            ? <a class="btn btn-wa wide" href={waLink(askAbout(p))} target="_blank" rel="noopener"><Icon name="whatsapp" size={22} />Ask for price</a>
+            : <div class="buy">
+                <div class="qty"><button data-step="-1" aria-label="One less"><Icon name="minus" size={20} /></button><input id="qty" inputmode="numeric" value="1" min="1" aria-label="Quantity" /><button data-step="1" aria-label="One more"><Icon name="plus" size={20} /></button></div>
+                <button class="btn btn-main" data-add={p.id} data-qty="#qty">Add to cart</button>
+              </div>}
+        </div>
+        <p class="note">{stockText(p)}, along with the delivery fee, before you pay.</p>
+        <dl class="facts">{p.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}<div><dt>Sold as</dt><dd>{count(1, p.unit)}</dd></div></dl>
+        {!p.photo && <p class="note">This is a drawing of the pack. Ask us on WhatsApp for a photo of the real one.</p>}
+        <div class="ask">
+          <h3>See the label</h3>
+          <p class="mute">Check the ingredients, allergens, directions, warnings and storage before you order.</p>
+          <a class="btn btn-soft" style="background:#fff" href={waLink(label)} target="_blank" rel="noopener">Ask for label photos</a>
+        </div>
+      </div>
+    </div>
+    <section style="padding-bottom:56px">
+      <div class="sec-head"><h2>{inside.length === 1 ? 'One package includes it' : `${inside.length} packages include it`}</h2></div>
+      <div class="rows">{inside.map((k) => <a href={href(k)}><i class="code">{k.code}</i><span><b>{count(k.contents[p.code]!, p.unit)} in {k.name}</b><small>{contentsText(k)}</small></span><span class="num">{naira(k.price)}</span></a>)}</div>
+    </section>
+    <div class="narrow" style="padding-bottom:72px"><DeliveryCheck about={p.name} /></div>
+  </div>
+  {p.price !== null && <div class="buybar" data-buybar inert><div><b class="num">{naira(p.price)}</b><span>{p.name}</span></div><button class="btn btn-main" data-add={p.id} data-qty="#qty">Add to cart</button></div>}
+</Layout>

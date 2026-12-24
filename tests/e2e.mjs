@@ -1,0 +1,102 @@
+// Whole-journey check against a running preview: npm run build && npm run preview, then npm run test:e2e
+// Needs Playwright. If it is installed globally, set PLAYWRIGHT_FROM=/
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM ?? import.meta.url)('playwright');
+const base = process.env.BASE ?? 'http://localhost:4321';
+const b = await chromium.launch();
+const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
+const errors = [];
+const wait = 8000;
+async function open(opts = phone) {
+  const c = await b.newContext(opts);
+  await c.route('https://wa.me/**', (r) => r.fulfill({ body: 'whatsapp', contentType: 'text/html' }));
+  const p = await c.newPage();
+  p.setDefaultTimeout(wait);
+  p.on('pageerror', (e) => errors.push(`${p.url()} ${e}`));
+  return p;
+}
+const checks = {
+  async 'order S1 + B2 reaches WhatsApp in full'() {
+    const p = await open();
+    await p.goto(base + '/packages/silver-s1/');
+    await p.click('[data-main-buy] [data-add]');
+    await p.click('#added [data-close]');
+    await p.goto(base + '/packages/bronze-b2/');
+    await p.click('[data-main-buy] [data-add]');
+    await p.click('#added a');
+    await p.waitForURL('**/cart/');
+    await p.getByText('₦447,950').first().waitFor();
+    await p.reload();
+    await p.getByText('₦447,950').first().waitFor();
+    await p.click('[aria-label="One more Bronze B2"]');
+    await p.getByText('₦607,800').first().waitFor();
+    await p.click('[aria-label="One less Bronze B2"]');
+    await p.click('text=Continue to delivery details');
+    await p.click('text=Send order on WhatsApp');
+    assert.equal(await p.locator('[aria-invalid=true]').count(), 6, 'required fields flagged');
+    for (const [k, v] of Object.entries({ name: 'Ada Obi', phone: '0803 123 4567', lga: 'Eti-Osa', town: 'Lekki', street: '4 Admiralty Way' })) await p.fill(`[name=${k}]`, v);
+    await p.selectOption('[name=state]', 'Lagos');
+    assert.equal(await p.isChecked('[name=offers]'), false, 'offers start unticked');
+    const [w] = await Promise.all([p.context().waitForEvent('page'), p.click('text=Send order on WhatsApp')]);
+    await w.waitForURL('https://wa.me/**');
+    const u = new URL(w.url());
+    const text = u.searchParams.get('text');
+    assert.equal(u.pathname, '/2347064810563');
+    for (const s of ['Silver S1* x 1: ₦288,100', 'Bronze B2* x 1: ₦159,850', '₦447,950', 'To pack: 1 Double Stemcell, 6 Crystal Cell, 2 Snowphyll Forte', 'Ada Obi', '+2348031234567', '4 Admiralty Way', 'Lekki, Eti-Osa LGA', 'Lagos']) assert.ok(text.includes(s), s);
+    await p.waitForURL('**/order-sent/');
+    assert.ok(text.includes(await p.textContent('#ref')), 'same order number shown');
+    await p.click('text=Change this order');
+    await p.getByText('₦447,950').first().waitFor();
+  },
+  async 'filters, compare and search'() {
+    const p = await open();
+    await p.goto(base + '/packages/?has=iiq&max=2124100');
+    assert.equal(await p.locator('[data-pack]:visible').count(), 4);
+    await p.click('#reset');
+    await p.waitForFunction(() => document.querySelectorAll('[data-pack]:not([hidden])').length === 11);
+    await p.goto(base + '/compare/?codes=j1,j2');
+    assert.match((await p.textContent('.ctable')).replace(/\s+/g, ' '), /Double Stemcell ?6 packs32 packs.*Crystal Cell ?32 packs6 packs/);
+    for (const [q, want] of [['double stem cell', '/products/double-stemcell/'], ['IIQ', '/products/iiq-plus/'], ['snowphyll', '/products/snowphyll-forte/'], ['b1', '/packages/bronze-b1/']]) {
+      await p.click('[data-open=search]');
+      await p.fill('#q', q);
+      assert.equal(await p.locator('#results a').first().getAttribute('href'), want, q);
+      await p.click('#search [data-close]');
+    }
+  },
+  async 'H2O cannot be added, even from a saved cart'() {
+    const p = await open();
+    await p.goto(base + '/products/triple-stemcell-h2o-moisturizer/');
+    assert.equal(await p.locator('main [data-add]').count(), 0);
+    await p.evaluate(() => localStorage.setItem('phyto-cart', '[{"id":"triple-stemcell-h2o-moisturizer","qty":1}]'));
+    await p.goto(base + '/cart/');
+    await p.getByText('Price on request').waitFor();
+    assert.equal(await p.locator('a[href="/checkout/"]').count(), 0);
+  },
+  async 'every page fits 320, 390, 768 and 1280 wide, and links resolve'() {
+    const pages = readdirSync('dist', { recursive: true }).map(String).filter((f) => f.endsWith('index.html')).map((f) => '/' + f.replace('index.html', ''));
+    const links = new Set();
+    await Promise.all([320, 390, 768, 1280].map(async (width) => {
+      const p = await open({ viewport: { width, height: 800 }, isMobile: width < 700, hasTouch: width < 700 });
+      await p.goto(base + '/');
+      await p.evaluate(() => localStorage.setItem('phyto-cart', '[{"id":"platinum-p2","qty":2},{"id":"iiq-plus","qty":1}]'));
+      for (const path of pages) {
+        await p.goto(base + (path === '/compare/' ? '/compare/?codes=p1,p2,j1' : path));
+        const over = await p.evaluate(() => {
+          const w = visualViewport.width;
+          return [...document.querySelectorAll('main *, header *, footer *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.right > w + 1 && !e.closest('.shelf,.scroll'); }).slice(0, 2).map((e) => e.outerHTML.slice(0, 90));
+        });
+        assert.deepEqual(over, [], `${path} at ${width}`);
+        assert.equal(await p.locator('h1:visible').count(), 1, `${path} has one h1`);
+        for (const h of await p.$$eval('a[href^="/"]', (a) => a.map((x) => x.getAttribute('href').split('?')[0]))) links.add(h);
+      }
+    }));
+    for (const l of links) assert.equal((await fetch(base + l)).status, 200, l);
+  },
+};
+const results = await Promise.allSettled(Object.values(checks).map((f) => f()));
+Object.keys(checks).forEach((n, i) => console.log(results[i].status === 'fulfilled' ? 'ok  ' : 'FAIL', n, results[i].reason?.message ?? ''));
+if (errors.length) console.log('Page errors:', errors);
+await b.close();
+process.exit(errors.length || results.some((r) => r.status === 'rejected') ? 1 : 0);

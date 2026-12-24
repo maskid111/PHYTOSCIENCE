@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { store } from '../config';
+import { waLink } from '../lib/order';
+import Faqs from '../components/Faqs.astro';
+---
+<Layout title="Help and Common Questions" description="Answers about ordering, packages, payment and checking your Phytoscience products.">
+  <div class="wrap page narrow">
+    <h1>Help</h1>
+    <p>Quick answers first. If yours isn't here, message us.</p>
+    <div style="margin-top:26px"><Faqs /></div><div style="display:grid;gap:10px;margin-top:26px"><a class="btn btn-wa" href={waLink("Hello, I have a question about an order.")} target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-soft" href={`tel:${store.phone}`}>Call {store.phoneDisplay}</a><a class="btn btn-soft" href={`mailto:${store.email}`}>Email {store.email}</a></div>
+  </div>
+</Layout>
