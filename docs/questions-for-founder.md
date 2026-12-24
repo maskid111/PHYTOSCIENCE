@@ -3,7 +3,7 @@
 ## Needed before launch
 
 1. **Bronze B2 PSP.** The Bronze flyer shows 106.5 PSP for B1 but 160.5 for B2, at the same price. The brief lists 106.5 for both. Which is right? (PSP is not shown on the website.)
-2. **Prices.** Are all 11 package prices and the five single prices (₦60,000 and ₦100,000) current?
+2. **Prices.** Are all 11 package prices and the five single prices (₦60,000 and ₦100,000) current? taiyephytoscience.com sells iiQ Plus and Miracle Intense Essence at ₦95,000 each, against your ₦100,000.
 3. **Who can buy.** Can anyone buy every package, or are some for members only?
 4. **Promos.** Do G2, G3, J1, J2, P1 and P2 have end dates?
 5. **H2O Moisturizer.** What is its single price? It is "Ask for price" for now.
@@ -25,3 +25,5 @@
 15. **Hosting.** Who controls phytostemcellhealth.com.ng, and where should the site be hosted?
 16. **Staff dashboard.** The brief asks for stock, invoices and staff logins. With WhatsApp checkout the site works without them. Do you want that as a second phase?
 17. **Visitor statistics.** Do you want Google Analytics or Meta Pixel? If so, please share the account.
+18. **More products.** taiyephytoscience.com also sells NuForte, Actual Plus+ and NuLite. Should we add them?
+19. **Link between the shops.** Is taiyephytoscience.com yours or a partner's? If it is yours, may we reuse its photos and delivery terms?
