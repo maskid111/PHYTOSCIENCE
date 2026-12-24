@@ -25,8 +25,8 @@ const about: Record<string, string> = {
 };
 const madeWith = products.flatMap((p) => { const f = p.facts.find(([k]) => k === 'Features'); return f ? [{ p, what: f[1] }] : []; });
 ---
-<Layout title="Shop Phytoscience Products & Packages in Nigeria" description="Compare nutrition and skincare products, explore package options and order on WhatsApp. Prices in naira, delivery fee confirmed before you pay.">
-  <section class:list={['scenes', scenes[0]?.light && 'light']} data-scenes style={scenes[0] && `--a:${scenes[0].a};--b:${scenes[0].b}`}>
+<Layout title="Shop Phytoscience Products & Packages in Nigeria" description="Compare nutrition and skincare products, explore package options and order on WhatsApp. Prices in naira, delivery fee confirmed before you pay." scene={scenes[0]}>
+  <section class="scenes" data-scenes>
     <div class="wrap scenes-in">
       {scenes.length > 1 && <div class="bars" aria-hidden="true">{scenes.map(() => <i><b></b></i>)}</div>}
       <div class="scenes-copy">

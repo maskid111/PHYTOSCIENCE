@@ -30,6 +30,12 @@ const checks = {
     const first = await name();
     await p.waitForFunction((n) => document.querySelector('.now .on b').textContent !== n, first);
     const second = await name();
+    // The header wears the scene's colour, stays readable, and turns white further down.
+    const look = () => p.evaluate(() => { const n = (c) => c.match(/[\d.]+/g).slice(0, 3).map(Number); const h = getComputedStyle(document.querySelector('.top')); const lum = (c) => { const [r, g, b] = n(c).map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }; const [x, y] = [lum(h.backgroundColor), lum(h.color)]; return { bg: h.backgroundColor, contrast: (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) }; });
+    await p.waitForTimeout(900);
+    const top = await look();
+    assert.notEqual(top.bg, 'rgb(255, 255, 255)');
+    assert.ok(top.contrast > 4.5, `header contrast ${top.contrast}`);
     // Hold to pause, as in WhatsApp Status.
     await p.mouse.move(200, 400);
     await p.mouse.down();
@@ -40,6 +46,8 @@ const checks = {
     await p.waitForFunction((n) => document.querySelector('.now .on b').textContent !== n, second, { timeout: 2000 });
     assert.equal(new URL(p.url()).pathname, root + '/', 'a swipe does not open the product');
     assert.equal(await p.locator('[data-pause]').count(), 0);
+    await p.evaluate(() => scrollTo(0, 1500));
+    await p.waitForFunction(() => getComputedStyle(document.querySelector('.top')).backgroundColor === 'rgb(255, 255, 255)');
     await calm.waitForFunction(() => [...document.querySelectorAll('.card-slides .slides-track')].some((t) => t.scrollLeft > 100));
     // A passing touch must not switch a slideshow off.
     await calm.goto(base + '/products/double-stemcell/');

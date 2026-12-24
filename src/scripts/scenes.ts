@@ -3,6 +3,14 @@
  * next product takes over. Hold to pause, swipe to move on, tap to open the product.
  */
 const root = document.querySelector<HTMLElement>('[data-scenes]');
+const header = document.querySelector<HTMLElement>('.top')!;
+const theme = document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!;
+/** The phone's own browser bar follows the header. */
+const tint = () => { theme.content = document.body.classList.contains('past') ? '#ffffff' : document.body.style.getPropertyValue('--a').trim(); };
+if (root && document.body.classList.contains('scened')) {
+  // Once the opening has scrolled away, the header goes back to white.
+  new IntersectionObserver(([e]) => { document.body.classList.toggle('past', !e.isIntersecting); tint(); }, { rootMargin: `-${header.offsetHeight}px 0px 0px` }).observe(root);
+}
 if (root && root.querySelectorAll('.shot').length > 1) {
   const shots = [...root.querySelectorAll<HTMLElement>('.shot')];
   const bars = [...root.querySelectorAll<HTMLElement>('.bars b')];
@@ -34,9 +42,10 @@ if (root && root.querySelectorAll('.shot').length > 1) {
     if (mine !== latest) return;
     at = to;
     [shots, names].forEach((set) => set.forEach((el, k) => { el.classList.toggle('on', k === to); el.inert = k !== to; }));
-    root!.style.setProperty('--a', shots[to].dataset.a!);
-    root!.style.setProperty('--b', shots[to].dataset.b!);
-    root!.classList.toggle('light', 'light' in shots[to].dataset);
+    document.body.style.setProperty('--a', shots[to].dataset.a!);
+    document.body.style.setProperty('--b', shots[to].dataset.b!);
+    document.body.classList.toggle('light', 'light' in shots[to].dataset);
+    tint();
     run();
   }
   let x = 0;

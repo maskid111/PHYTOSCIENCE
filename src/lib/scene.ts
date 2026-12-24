@@ -13,5 +13,6 @@ export async function edges(p: Product) {
   };
   const [a, b] = [await mean(0), await mean(height - strip)];
   const light = (a[0] * 0.299 + a[1] * 0.587 + a[2] * 0.114) > 125;
-  return { a: `rgb(${a.join(' ')})`, b: `rgb(${b.join(' ')})`, light };
+  const hex = (c: number[]) => `#${c.map((n) => n.toString(16).padStart(2, '0')).join('')}`;
+  return { a: hex(a), b: hex(b), light };
 }
