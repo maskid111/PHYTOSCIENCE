@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+/** One sideways line of cards. Swipe on a phone; arrows appear on a computer when there is more to see. */
+interface Props { label: string; class?: string }
+const { label, class: cls } = Astro.props;
+---
+<div class:list={['row-x', cls]} data-row>
+  <div class="row-track" role="group" tabindex="0" aria-label={`${label}, swipe to see more`}><slot /></div>
+  <button class="slides-nav prev" data-by="-1" aria-label={`Previous, ${label}`} hidden><Icon name="back" size={22} /></button>
+  <button class="slides-nav next" data-by="1" aria-label={`Next, ${label}`} hidden><Icon name="chevron" size={22} /></button>
+</div>
+<script>
+  for (const row of document.querySelectorAll<HTMLElement>('[data-row]')) {
+    const track = row.querySelector<HTMLElement>('.row-track')!;
+    const [prev, next] = row.querySelectorAll<HTMLButtonElement>('[data-by]');
+    const ends = () => {
+      prev.hidden = track.scrollLeft < 8;
+      next.hidden = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+    };
+    row.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-by]');
+      if (b) track.scrollBy({ left: Number(b.dataset.by) * track.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+    track.addEventListener('scroll', ends, { passive: true });
+    new ResizeObserver(ends).observe(track);
+  }
+</script>

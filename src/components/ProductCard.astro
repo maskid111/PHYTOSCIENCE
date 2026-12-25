@@ -4,12 +4,16 @@ import { type Product, naira, href, stockText } from '../data/catalogue';
 import { packImage, gallery } from '../lib/images';
 import Slides from './Slides.astro';
 import { waLink, askAbout } from '../lib/order';
-interface Props { product: Product; sizes?: string; eager?: boolean }
-const { product: p, sizes = '(min-width: 900px) 360px, 45vw', eager = false } = Astro.props;
+interface Props { product: Product; sizes?: string; eager?: boolean;
+  /** One picture instead of a slideshow, for cards that already sit in a swiping row. */
+  still?: boolean }
+const { product: p, sizes = '(min-width: 900px) 360px, 45vw', eager = false, still = false } = Astro.props;
 const photos = gallery(p).slice(0, 5);
 ---
 <article class="pcard">
-  {photos.length > 0
+  {still && photos.length > 0
+    ? <a class="pic" href={href(p)} tabindex="-1" aria-hidden="true"><Image src={photos[0]} alt="" widths={[200, 360, 560]} sizes={sizes} quality={68} /></a>
+    : photos.length > 0
     ? <Slides turns class="card-slides" label={`${p.name} pictures`} sizes={sizes} widths={[200, 360, 560]} eager={eager} slides={photos.map((src, i) => ({ src, alt: i ? '' : p.name, href: href(p) }))} />
     : <a class="stage" style={`background:${p.background}`} href={href(p)} tabindex="-1" aria-hidden="true">
     <Image src={packImage(p)} alt="" widths={[200, 360, 560]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} style={`view-transition-name:pack-${p.id}`} />

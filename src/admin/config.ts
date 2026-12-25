@@ -37,7 +37,7 @@ export const config = (logo: string): CmsConfig => ({
               address,
               { name: 'group', label: 'Section of the shop', widget: 'select', options: ['Nutrition', 'Skincare', 'More products'], default: 'Nutrition' },
               { name: 'image', label: 'Main picture', widget: 'image', required: false, hint: 'A clear front view, used for small pictures and packages. A PNG with no background looks best.' },
-              { name: 'gallery', label: 'Slideshow photos', widget: 'image', multiple: true, required: false, hint: 'Square photos work best. The first one opens the home page, and the fourth is used in the picture block below it.' },
+              { name: 'gallery', label: 'Slideshow photos', widget: 'image', multiple: true, required: false, hint: 'Square photos work best. The first one opens the home page. The second and fourth appear further down it.' },
               { name: 'photo', label: 'This is a real photo', widget: 'boolean', default: true, required: false, hint: 'Turn off for a drawing. Customers are then told it is one.' },
               { name: 'shape', label: 'Pack shape', widget: 'select', default: 'tall', options: [{ value: 'tall', label: 'Tall' }, { value: 'square', label: 'Square' }, { value: 'wide', label: 'Wide' }] },
               { name: 'background', label: 'Colour behind the picture', widget: 'color', default: '#eff6ea', required: false },

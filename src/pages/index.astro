@@ -1,20 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import Row from '../components/Row.astro';
 import ProductCard from '../components/ProductCard.astro';
 import DeliveryCheck from '../components/DeliveryCheck.astro';
 import Icon from '../components/Icon.astro';
-import Faqs from '../components/Faqs.astro';
-import { products, packages, naira, href } from '../data/catalogue';
+import { products, packages, tiers, naira, href } from '../data/catalogue';
 import home from '../data/home.json';
 import { edges } from '../lib/scene';
-import { packImage, gallery } from '../lib/images';
+import { packImage, packagePhoto, gallery } from '../lib/images';
 import { groups } from '../data/catalogue';
-import apples from '../assets/home/apples.jpg';
-import grapes from '../assets/home/grapes.jpg';
-import tomatoes from '../assets/home/tomatoes.jpg';
-import { orderMessage } from '../lib/order';
-const sample = orderMessage('PSC-261224-A7KD', [{ id: packages[0].id, qty: 1 }], { name: 'Your name', phone: 'Your phone number', email: '', state: 'Lagos', lga: 'Eti-Osa', town: 'Lekki', street: 'Your street address', landmark: '', note: '', offers: false }).replaceAll('*', '');
 /** Products with photos open the page, each in the colours of its own first photo. */
 const shot = products.filter((p) => gallery(p).length);
 /** The order chosen in the admin panel, then anything not listed there. */
@@ -23,12 +18,12 @@ const scenes = await Promise.all([...new Set([...chosen, ...shot])].slice(0, 6).
 const guides = products.filter((p) => p.howTo.steps.length);
 /** Three more photos for the picture block further down, starting with one from each section. */
 const firsts = groups.flatMap((g) => g.items.find((p) => shot.includes(p)) ?? []);
-const inHand = [...new Set([...firsts, ...shot])].slice(0, 3).map((p) => ({ p, src: gallery(p)[3] ?? gallery(p).at(-1)! }));
-const about: Record<string, string> = {
-  Nutrition: 'Drink mixes and blends with fruit and plant extracts.',
-  Skincare: 'The Triple Stemcell range, for use on your skin.',
-};
-const madeWith = products.flatMap((p) => { const f = p.facts.find(([k]) => k === 'Features'); return f ? [{ p, what: f[1] }] : []; });
+const inHand = [...new Set([...firsts, ...shot])].slice(0, 3).map((p) => ({ p, src: gallery(p)[1] ?? gallery(p)[0] }));
+/** One picture per level, from its cheapest package that has a photo. */
+const levels = tiers.map((t) => {
+  const all = packages.filter((k) => k.tier === t.id);
+  return { t, all, photo: all.map(packagePhoto).find(Boolean) };
+});
 ---
 <Layout title="Shop Phytoscience Products & Packages in Nigeria" description="Compare nutrition and skincare products, explore package options and order on WhatsApp. Prices in naira, delivery fee confirmed before you pay." scene={scenes[0]}>
   <section class="scenes" data-scenes>
@@ -51,65 +46,23 @@ const madeWith = products.flatMap((p) => { const f = p.facts.find(([k]) => k ===
   </section>
 
   <section class="sec">
-    <div class="wrap intro">
-      {inHand.length > 0 && <div class="hands">{inHand.map(({ p, src }) => <a href={href(p)}><Image src={src} alt={p.name} widths={[240, 400, 700]} sizes="(min-width: 960px) 520px, 92vw" quality={68} /></a>)}</div>}
-      <div>
-        <h2>{home.aboutHeading}</h2>
-        <p class="lead">{home.aboutText}</p>
-        <ul>
-          <li><Icon name="check" size={22} />Prices in naira, right on the page</li>
-          <li><Icon name="check" size={22} />You pay only after we confirm stock and the delivery fee</li>
-        </ul>
-        <p class="mute">We're a shop, not a clinic. We don't offer stem cell procedures or medical treatment.</p>
-        <a class="link" href="/about/">More about us</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="ways wrap" aria-label="Ways to shop">
-    {groups.slice(0, 2).map((g, i) => {
-      const photo = g.items.map((p) => gallery(p)[0]).find(Boolean);
-      const look = scenes.find((s) => s.src === photo);
-      return (
-        <a class:list={['way', `way-${i}`, photo && 'way-photo']} style={look && `background:${look.a};color:${look.light ? '#052f24' : '#fff'}`} href={`/shop/#${g.id}`}>
-          <span><b>{g.name}</b><small>{about[g.name] ?? `${g.items.length} products`}</small><u>Shop {g.name.toLowerCase()}</u></span>
-          <i>{photo
-            ? <Image src={photo} alt="" widths={[360, 640, 960]} sizes="(min-width: 960px) 620px, 60vw" />
-            : g.items.slice(0, 2).map((p) => <Image src={packImage(p)} alt="" widths={[180, 340, 520]} sizes="(min-width: 960px) 260px, 34vw" />)}</i>
-        </a>
-      );
-    })}
-    <a class="way way-2" href="/packages/">
-      <span><b>Packages</b><small>{packages.length} ready-made mixes, from {naira(packages[0].price)}.</small><u>See packages</u></span>
-      <i class="heap">{products.slice(0, 6).map((p) => <Image src={packImage(p)} alt="" widths={[120, 240, 360]} sizes="(min-width: 960px) 150px, 24vw" />)}</i>
-    </a>
-  </section>
-
-  <section class="sec">
-    <div class="wrap"><div class="sec-head"><h2>Our products</h2><p>Swipe through the pictures, or tap one to read more.</p></div></div>
-    <div class="wrap"><div class="grid-p">{products.map((p) => <ProductCard product={p} />)}</div></div>
-  </section>
-
-  {guides.length > 0 && <section class="sec use">
     <div class="wrap">
-      <div class="sec-head"><h2>How to use each product</h2><p>Tap your product for simple steps.</p></div>
-      <div class="use-in">{guides.map((p) => <a href={`/how-to-use/#${p.id}`}><Image src={gallery(p)[3] ?? gallery(p)[0] ?? packImage(p)} alt="" widths={[180, 360, 560]} sizes="(min-width: 960px) 190px, 44vw" quality={68} /><b>{p.name}</b></a>)}</div>
+      <div class="sec-head side"><h2>Our products</h2><a class="link" href="/shop/">See all</a></div>
+      <Row label="Our products" class="row-p">{products.map((p) => <ProductCard product={p} still sizes="(min-width: 960px) 280px, 42vw" />)}</Row>
     </div>
-  </section>}
+  </section>
 
-  {madeWith.length > 0 && <section class="sec fruit">
-    <div class="wrap fruit-in">
-      <div class="fruit-pics">
-        <Image src={apples} alt="Ripe apples on the tree" widths={[360, 640, 900]} sizes="(min-width: 960px) 300px, 55vw" />
-        <Image src={grapes} alt="Dark grapes held in two hands" widths={[300, 520, 760]} sizes="(min-width: 960px) 260px, 40vw" />
-        <Image src={tomatoes} alt="Fresh tomatoes on the vine" widths={[300, 520, 760]} sizes="(min-width: 960px) 260px, 40vw" />
-      </div>
-      <div>
-        <div class="sec-head"><h2>What's inside the packs</h2><p>These are the main ingredients named on each pack. The full list is on the label.</p></div>
-        <div class="rows">{madeWith.map(({ p, what }) => <a href={href(p)}><i class={`t t-${p.id}`}></i><span><b>{p.name}</b><small>{what}</small></span><Icon name="chevron" size={20} /></a>)}</div>
-      </div>
+  <section class="sec packs">
+    <div class="wrap">
+      <div class="sec-head side"><h2>Packages</h2><a class="link" href="/packages/">See all {packages.length}</a></div>
+      <Row label="Packages" class="row-k">{levels.map(({ t, all, photo }) => (
+        <a class="level" href={all.length > 1 ? `/packages/${t.id}/` : href(all[0])}>
+          {photo && <Image src={photo} alt="" widths={[260, 420, 640]} sizes="(min-width: 960px) 320px, 66vw" quality={68} />}
+          <span><b>{t.name}</b><small class="num">{all.length > 1 ? `${all.length} choices, from ` : ''}{naira(all[0].price)}</small></span>
+        </a>
+      ))}</Row>
     </div>
-  </section>}
+  </section>
 
   <section class="mixer">
     <div class="wrap mixer-in">
@@ -132,23 +85,43 @@ const madeWith = products.flatMap((p) => { const f = p.facts.find(([k]) => k ===
     </div>
   </section>
 
-  <section class="sec steps">
-    <div class="wrap steps-in">
+  {guides.length > 0 && <section class="sec">
+    <div class="wrap">
+      <div class="sec-head side"><h2>How to use each product</h2><a class="link" href="/how-to-use/">See all</a></div>
+      <Row label="How to use each product" class="row-u">{guides.map((p) => <a class="use" href={`/how-to-use/#${p.id}`}><Image src={gallery(p)[3] ?? gallery(p)[0] ?? packImage(p)} alt="" widths={[180, 360, 560]} sizes="(min-width: 960px) 190px, 42vw" quality={68} /><b>{p.name}</b></a>)}</Row>
+    </div>
+  </section>}
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap intro">
+      {inHand.length > 0 && <div class="hands">{inHand.map(({ p, src }) => <a href={href(p)}><Image src={src} alt={p.name} widths={[240, 400, 700]} sizes="(min-width: 960px) 520px, 30vw" quality={68} /></a>)}</div>}
       <div>
-        <div class="sec-head"><h2>Order on WhatsApp, without the typing</h2></div>
-        <ol>
-          <li><h3>Fill your cart</h3><p>Add packages, single products or both.</p></li>
-          <li><h3>Tell us where to deliver</h3><p>Your name, phone number and address. No account needed.</p></li>
-          <li><h3>Press send</h3><p>WhatsApp opens with your full order already written. We reply with stock, the delivery fee and how to pay.</p></li>
-        </ol>
+        <h2>{home.aboutHeading}</h2>
+        <p class="lead">{home.aboutText}</p>
+        <ul>
+          <li><Icon name="check" size={22} />Prices in naira, right on the page</li>
+          <li><Icon name="check" size={22} />You pay only after we confirm stock and the delivery fee</li>
+        </ul>
+        <p class="mute">We're a shop, not a clinic. We don't offer stem cell procedures or medical treatment.</p>
+        <a class="link" href="/about/">More about us</a>
       </div>
-      <div class="bubble" aria-label="Example order message">{sample}</div>
+    </div>
+  </section>
+
+  <section class="sec steps">
+    <div class="wrap">
+      <div class="sec-head"><h2>Order on WhatsApp, without the typing</h2></div>
+      <ol>
+        <li><h3>Fill your cart</h3><p>Add packages, single products or both.</p></li>
+        <li><h3>Tell us where to deliver</h3><p>Your name, phone number and address. No account needed.</p></li>
+        <li><h3>Press send</h3><p>WhatsApp opens with your full order already written. We reply with stock, the delivery fee and how to pay.</p></li>
+      </ol>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><h2>Ask before you order</h2></div>
+      <div class="sec-head"><h2>Ask before you order</h2><p>For quick answers, see our <a href="/help/">frequently asked questions</a>.</p></div>
       <div class="asks">
         <DeliveryCheck />
         <form class="ask" id="choose">
@@ -163,7 +136,6 @@ const madeWith = products.flatMap((p) => { const f = p.facts.find(([k]) => k ===
     </div>
   </section>
 
-  <section class="sec" style="padding-top:0"><div class="wrap narrow"><div class="sec-head"><h2>Good to know</h2></div><Faqs /></div></section>
 </Layout>
 <script>
   import { packages, packagesWith, findItem, naira, href } from '../data/catalogue.ts';

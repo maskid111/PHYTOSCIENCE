@@ -61,6 +61,14 @@ const checks = {
     await item.waitForFunction(() => document.querySelector('.slides-thumbs [aria-current]').dataset.to === '6');
     await item.waitForTimeout(5000);
     assert.equal(await at(), '6', 'choosing a picture stops auto-play');
+    // The home page rows: arrows on a computer, and nothing left of the old example order.
+    const front = await open(desk);
+    await front.goto(base + '/');
+    assert.equal(await front.locator('.bubble').count(), 0);
+    await front.hover('.row-p');
+    assert.ok(await front.locator('.row-p .prev').isHidden());
+    await front.click('.row-p .next');
+    await front.waitForFunction(() => document.querySelector('.row-p .row-track').scrollLeft > 200 && document.querySelector('.row-p .next').hidden);
     const shop = await open(desk);
     await shop.goto(base + '/shop/');
     await shop.hover('.card-slides >> nth=0');
@@ -137,7 +145,7 @@ const checks = {
         await p.goto(base + (path === '/compare/' ? '/compare/?codes=p1,p2,j1' : path));
         const over = await p.evaluate(() => {
           const w = visualViewport.width;
-          return [...document.querySelectorAll('main *, header *, footer *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.right > w + 1 && !e.closest('.slides-track,.scroll,.way,.view'); }).slice(0, 2).map((e) => e.outerHTML.slice(0, 90));
+          return [...document.querySelectorAll('main *, header *, footer *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.right > w + 1 && !e.closest('.slides-track,.row-track,.scroll,.view'); }).slice(0, 2).map((e) => e.outerHTML.slice(0, 90));
         });
         assert.ok(await p.evaluate(() => { scrollTo(50, 0); const x = scrollX; scrollTo(0, 0); return x === 0; }), `${path} scrolls sideways at ${width}`);
         assert.deepEqual(over, [], `${path} at ${width}`);
