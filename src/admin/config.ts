@@ -37,7 +37,7 @@ export const config = (logo: string): CmsConfig => ({
               address,
               { name: 'group', label: 'Section of the shop', widget: 'select', options: ['Nutrition', 'Skincare', 'More products'], default: 'Nutrition' },
               { name: 'image', label: 'Main picture', widget: 'image', required: false, hint: 'A clear front view, used for small pictures and packages. A PNG with no background looks best.' },
-              { name: 'gallery', label: 'Slideshow photos', widget: 'image', multiple: true, required: false, hint: 'Square photos work best. The first two are also used on the home page.' },
+              { name: 'gallery', label: 'Slideshow photos', widget: 'image', multiple: true, required: false, hint: 'Square photos work best. The first one opens the home page, and the fourth is used in the picture block below it.' },
               { name: 'photo', label: 'This is a real photo', widget: 'boolean', default: true, required: false, hint: 'Turn off for a drawing. Customers are then told it is one.' },
               { name: 'shape', label: 'Pack shape', widget: 'select', default: 'tall', options: [{ value: 'tall', label: 'Tall' }, { value: 'square', label: 'Square' }, { value: 'wide', label: 'Wide' }] },
               { name: 'background', label: 'Colour behind the picture', widget: 'color', default: '#eff6ea', required: false },
@@ -89,6 +89,15 @@ export const config = (logo: string): CmsConfig => ({
               { name: 'intro', label: 'Short introduction', widget: 'text' },
             ],
           }],
+        },
+        {
+          name: 'home', label: 'Home page words', icon: 'home', file: 'src/data/home.json',
+          fields: [
+            { name: 'headline', label: 'Big headline', widget: 'text', hint: 'Two short lines look best. Press Enter to start the second line.' },
+            { name: 'intro', label: 'Line under the headline', widget: 'text' },
+            { name: 'aboutHeading', label: 'Second heading', widget: 'string', hint: 'Next to the three photos further down.' },
+            { name: 'aboutText', label: 'Text under the second heading', widget: 'text' },
+          ],
         },
         {
           name: 'store', label: 'Contact details', icon: 'call', file: 'src/data/store.json',

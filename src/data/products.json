@@ -45,8 +45,17 @@
       "id": "crystal-cell",
       "group": "Nutrition",
       "image": "/src/assets/packs/crystal-cell.png",
-      "gallery": [],
-      "photo": false,
+      "gallery": [
+        "/src/assets/packs/crystal-cell-1.jpg",
+        "/src/assets/packs/crystal-cell-2.jpg",
+        "/src/assets/packs/crystal-cell-3.jpg",
+        "/src/assets/packs/crystal-cell-4.jpg",
+        "/src/assets/packs/crystal-cell-5.jpg",
+        "/src/assets/packs/crystal-cell-6.jpg",
+        "/src/assets/packs/crystal-cell-7.jpg",
+        "/src/assets/packs/crystal-cell-8.jpg"
+      ],
+      "photo": true,
       "background": "#d3482f",
       "shape": "tall",
       "price": 60000,
@@ -151,8 +160,17 @@
       "id": "triple-stemcell-h2o-moisturizer",
       "group": "Skincare",
       "image": "/src/assets/packs/h2o-moisturizer.png",
-      "gallery": [],
-      "photo": false,
+      "gallery": [
+        "/src/assets/packs/h2o-moisturizer-1.jpg",
+        "/src/assets/packs/h2o-moisturizer-2.jpg",
+        "/src/assets/packs/h2o-moisturizer-3.jpg",
+        "/src/assets/packs/h2o-moisturizer-4.jpg",
+        "/src/assets/packs/h2o-moisturizer-5.jpg",
+        "/src/assets/packs/h2o-moisturizer-6.jpg",
+        "/src/assets/packs/h2o-moisturizer-7.jpg",
+        "/src/assets/packs/h2o-moisturizer-8.jpg"
+      ],
+      "photo": true,
       "background": "#f3d9d8",
       "shape": "square",
       "price": null,
@@ -179,8 +197,17 @@
       "id": "triple-stemcell-miracle-intense-essence",
       "group": "Skincare",
       "image": "/src/assets/packs/miracle-intense-essence.png",
-      "gallery": [],
-      "photo": false,
+      "gallery": [
+        "/src/assets/packs/miracle-intense-essence-1.jpg",
+        "/src/assets/packs/miracle-intense-essence-2.jpg",
+        "/src/assets/packs/miracle-intense-essence-3.jpg",
+        "/src/assets/packs/miracle-intense-essence-4.jpg",
+        "/src/assets/packs/miracle-intense-essence-5.jpg",
+        "/src/assets/packs/miracle-intense-essence-6.jpg",
+        "/src/assets/packs/miracle-intense-essence-7.jpg",
+        "/src/assets/packs/miracle-intense-essence-8.jpg"
+      ],
+      "photo": true,
       "background": "#f3d9d8",
       "shape": "tall",
       "price": 100000,
@@ -190,6 +217,10 @@
         {
           "label": "Range",
           "value": "Triple Stemcell"
+        },
+        {
+          "label": "Size",
+          "value": "100 ml (3.3 fl oz)"
         },
         {
           "label": "Type",
