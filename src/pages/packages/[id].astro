@@ -5,7 +5,8 @@ import PackageCard from '../../components/PackageCard.astro';
 import DeliveryCheck from '../../components/DeliveryCheck.astro';
 import { packages, tiers, naira, href, count, contentsOf, contentsText, unitsIn, savingText, stockText, type Package } from '../../data/catalogue';
 import Slides from '../../components/Slides.astro';
-import { gallery } from '../../lib/images';
+import { Image } from 'astro:assets';
+import { gallery, packagePhoto } from '../../lib/images';
 import { wallHtml } from '../../lib/wall';
 import { waLink, askAbout } from '../../lib/order';
 export const getStaticPaths = () => [
@@ -19,6 +20,7 @@ const others = inTier.filter((x) => x !== p);
 /** Each product inside, taking turns: best photo of each first, then the next of each. */
 const inPack = p ? contentsOf(p).map(([x]) => ({ x, photos: gallery(x).slice(0, 3) })) : [];
 const photos = [0, 1, 2].flatMap((n) => inPack.flatMap(({ x, photos }) => (photos[n] ? [{ src: photos[n], alt: `${x.name}, included in ${p!.name}`, href: href(x) }] : [])));
+const photo = p && packagePhoto(p);
 const codesText = inTier.map((x) => x.code).join(inTier.length > 2 ? ', ' : ' and ');
 ---
 {t ? (
@@ -37,7 +39,9 @@ const codesText = inTier.map((x) => x.code).join(inTier.length > 2 ? ', ' : ' an
     <div class="wrap">
       <a class="crumb" href="/packages/"><Icon name="back" size={20} />All packages</a>
       <div class="detail">
-        <div class="media big-wall pop" set:html={wallHtml(p!)} />
+        {photo
+          ? <div class="media kpic big"><Image src={photo} alt={`The products in ${p!.name}: ${contentsOf(p!).map(([x]) => x.name).join(', ')}`} widths={[390, 640, 900, 1280]} sizes="(min-width: 960px) 600px, 92vw" quality={72} loading="eager" fetchpriority="high" /><p class="note">The picture shows which products are inside. The full amounts are listed on this page.</p></div>
+          : <div class="media big-wall pop" set:html={wallHtml(p!)} />}
         <div class="info">
           <div class="khead"><h1>{p!.name}</h1>{p!.promo && <span class="tag">Promo</span>}</div>
           <div><p class="price num">{naira(p!.price)}</p><p class="save num">{savingText(p!)}</p></div>

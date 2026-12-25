@@ -38,7 +38,17 @@
         "one": "pack",
         "many": "packs"
       },
-      "search": "double stem cell doublestemcell apple grape ds"
+      "search": "double stem cell doublestemcell apple grape ds",
+      "howTo": {
+        "steps": [
+          "Check that the pack is sealed and in date.",
+          "Open one sachet at a time, only when you are ready to take it.",
+          "Take the amount printed on the pack, and no more.",
+          "Keep the other sachets closed until you need them."
+        ],
+        "amount": "",
+        "care": "Read the ingredients first if you have any allergies."
+      }
     },
     {
       "name": "Crystal Cell",
@@ -75,7 +85,17 @@
         "one": "pack",
         "many": "packs"
       },
-      "search": "crystalcell crystal cell tomato cc"
+      "search": "crystalcell crystal cell tomato cc",
+      "howTo": {
+        "steps": [
+          "Check that the pack is sealed and in date.",
+          "Take one sachet out of the pouch and open it when you are ready.",
+          "Take the amount printed on the pack, and no more.",
+          "Leave the other sachets closed, inside the pouch."
+        ],
+        "amount": "",
+        "care": "Read the ingredients first if you have any allergies."
+      }
     },
     {
       "name": "Snowphyll Forte",
@@ -116,7 +136,17 @@
         "one": "pack",
         "many": "packs"
       },
-      "search": "snowphyll snow phyll snowphyl chlorophyll algae sf"
+      "search": "snowphyll snow phyll snowphyl chlorophyll algae sf",
+      "howTo": {
+        "steps": [
+          "Check that the pack is sealed and in date.",
+          "Open a sachet when you are ready to drink it. It is a drink mix.",
+          "Mix it the way the pack shows, then drink it.",
+          "Keep the other sachets closed until you need them."
+        ],
+        "amount": "",
+        "care": "Read the ingredients first if you have any allergies."
+      }
     },
     {
       "name": "iiQ Plus",
@@ -153,7 +183,17 @@
         "one": "box",
         "many": "boxes"
       },
-      "search": "iiq iq plus iiqplus juice lutein goji"
+      "search": "iiq iq plus iiqplus juice lutein goji",
+      "howTo": {
+        "steps": [
+          "Check that the pack is sealed and in date.",
+          "Take one pouch out of the box. It is a mixed fruit juice drink.",
+          "Open the top of the pouch when you are ready to drink it.",
+          "Take the amount printed on the pack, and no more."
+        ],
+        "amount": "",
+        "care": "Read the ingredients first if you have any allergies."
+      }
     },
     {
       "name": "H2O Moisturizer",
@@ -187,10 +227,20 @@
         }
       ],
       "unit": {
-        "one": "unit",
-        "many": "units"
+        "one": "bottle",
+        "many": "bottles"
       },
-      "search": "h2o h20 triple stemcell stem cell moisturizer moisturiser gel skincare cream"
+      "search": "h2o h20 triple stemcell stem cell moisturizer moisturiser gel skincare cream",
+      "howTo": {
+        "steps": [
+          "Try a little on your inner arm first and wait a day.",
+          "Start with clean hands and clean, dry skin.",
+          "Smooth the gel gently over your skin.",
+          "Close the bottle after each use."
+        ],
+        "amount": "",
+        "care": "For skin only. Keep it out of your eyes, and stop using it if your skin feels sore or turns red."
+      }
     },
     {
       "name": "Miracle Intense Essence",
@@ -228,10 +278,20 @@
         }
       ],
       "unit": {
-        "one": "unit",
-        "many": "units"
+        "one": "bottle",
+        "many": "bottles"
       },
-      "search": "mie triple stemcell stem cell miracle intense essence serum skincare"
+      "search": "mie triple stemcell stem cell miracle intense essence serum skincare",
+      "howTo": {
+        "steps": [
+          "Try a little on your inner arm first and wait a day.",
+          "Start with clean hands and clean, dry skin.",
+          "Lift off the clear cap, press the pump, and smooth the essence gently over your skin.",
+          "Put the cap back on after each use."
+        ],
+        "amount": "",
+        "care": "For skin only. Keep it out of your eyes, and stop using it if your skin feels sore or turns red."
+      }
     }
   ]
 }

@@ -49,6 +49,14 @@ export const config = (logo: string): CmsConfig => ({
                 hint: 'Anything printed on the pack: pack size, ingredients, how to use, NAFDAC number.',
                 fields: [{ name: 'label', label: 'Title', widget: 'string' }, { name: 'value', label: 'Text', widget: 'text' }],
               },
+              {
+                name: 'howTo', label: 'How to use', widget: 'object', required: false, collapsed: true,
+                fields: [
+                  { name: 'steps', label: 'Steps', label_singular: 'Step', widget: 'list', required: false, field: { name: 'step', label: 'Step', widget: 'string' }, hint: 'One short step each. Copy the directions on the pack.' },
+                  { name: 'amount', label: 'How much, and when', widget: 'text', required: false, hint: 'Copy this from the pack. While it is empty, customers are told to follow the pack or ask you.' },
+                  { name: 'care', label: 'Take care', widget: 'text', required: false, hint: 'A warning printed on the pack.' },
+                ],
+              },
               { name: 'unit', label: 'Sold as', widget: 'object', fields: [{ name: 'one', label: 'One', widget: 'string', default: 'pack' }, { name: 'many', label: 'More than one', widget: 'string', default: 'packs' }] },
               { name: 'search', label: 'Other search words', widget: 'string', required: false, hint: 'Other spellings customers may type.' },
             ],
@@ -62,6 +70,7 @@ export const config = (logo: string): CmsConfig => ({
             fields: [
               { name: 'code', label: 'Code', widget: 'string', pattern: ['^[A-Za-z0-9-]+$', 'Letters, numbers and dashes only, like B1'], hint: 'Like B1. Each package needs its own.' },
               { name: 'tier', label: 'Level', widget: 'relation', collection: 'shop', file: 'levels', value_field: 'levels.*.id', display_fields: ['levels.*.name'], search_fields: ['levels.*.name'] },
+              { name: 'image', label: 'Picture', widget: 'image', required: false, hint: 'A wide photo of the products inside. Leave out prices, so it stays right when they change. Leave empty to show a drawing.' },
               { name: 'price', label: 'Price (₦)', widget: 'number', value_type: 'int', min: 1, hint: 'Numbers only.' },
               stock,
               { name: 'promo', label: 'Show a Promo label', widget: 'boolean', default: false, required: false },
@@ -91,10 +100,11 @@ export const config = (logo: string): CmsConfig => ({
           }],
         },
         {
-          name: 'home', label: 'Home page words', icon: 'home', file: 'src/data/home.json',
+          name: 'home', label: 'Home page', icon: 'home', file: 'src/data/home.json',
           fields: [
             { name: 'headline', label: 'Big headline', widget: 'text', hint: 'Two short lines look best. Press Enter to start the second line.' },
             { name: 'intro', label: 'Line under the headline', widget: 'text' },
+            { name: 'slider', label: 'Order of the opening slideshow', widget: 'relation', multiple: true, required: false, collection: 'shop', file: 'products', value_field: 'products.*.id', display_fields: ['products.*.name'], search_fields: ['products.*.name'], hint: 'Up to six products. The first one opens the page.' },
             { name: 'aboutHeading', label: 'Second heading', widget: 'string', hint: 'Next to the three photos further down.' },
             { name: 'aboutText', label: 'Text under the second heading', widget: 'text' },
           ],

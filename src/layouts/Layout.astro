@@ -20,7 +20,7 @@ const thumbs = (await Promise.all(products.map(async (p) => {
   const img = await getImage({ src: packImage(p), width: 132, format: 'webp', quality: 70 });
   return `.t-${p.id}{background-image:url("${img.src}")}`;
 }))).join('');
-const nav = [['Home', '/'], ['Shop', '/shop/'], ['Packages', '/packages/'], ['About', '/about/'], ['Help', '/help/']];
+const nav = [['Home', '/'], ['Shop', '/shop/'], ['Packages', '/packages/'], ['How to use', '/how-to-use/'], ['About', '/about/'], ['Help', '/help/']];
 const here = Astro.url.pathname;
 const current = (h: string) => ((h === '/' ? here === h : here.startsWith(h)) ? 'page' : undefined);
 ---
@@ -78,7 +78,7 @@ const current = (h: string) => ((h === '/' ? here === h : here.startsWith(h)) ? 
         </div>
         <div class="foot-cols">
           <nav aria-label="Shop"><h2>Shop</h2><a href="/shop/">All products</a><a href="/packages/">All packages</a>{tiers.map((t) => <a href={`/packages/${t.id}/`}>{t.name}</a>)}<a href="/compare/">Compare packages</a></nav>
-          <nav aria-label="Support"><h2>Support</h2><a href="/help/">Help</a><a href={waLink("Hello, I'd like to ask about my order.")} target="_blank" rel="noopener">Ask about an order</a><a href="/delivery/">Delivery</a><a href="/returns/">Returns</a><a href="/contact/">Contact</a></nav>
+          <nav aria-label="Support"><h2>Support</h2><a href="/help/">Help</a><a href="/how-to-use/">How to use</a><a href={waLink("Hello, I'd like to ask about my order.")} target="_blank" rel="noopener">Ask about an order</a><a href="/delivery/">Delivery</a><a href="/returns/">Returns</a><a href="/contact/">Contact</a></nav>
           <nav aria-label="Store"><h2>Store</h2><a href="/about/">About</a><a href="/product-information/">Product information</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
           <div><h2>Talk to us</h2><a href={waLink(wa)} target="_blank" rel="noopener">WhatsApp</a><a href={`tel:${store.phone}`}>{store.phoneDisplay}</a><a href={`mailto:${store.email}`}>{store.email}</a></div>
         </div>

@@ -34,6 +34,8 @@ export interface Product {
   summary: string;
   /** Only facts printed on the pack or supplied by the business. */
   facts: [label: string, value: string][];
+  /** `amount` stays empty until the business confirms it from the pack. Never guess it. */
+  howTo: { steps: string[]; amount: string; care: string };
   search: string;
 }
 
@@ -50,6 +52,8 @@ export interface Package {
   promoEnds: string | null;
   /** Product id to quantity. */
   contents: Record<string, number>;
+  /** Photo of what is inside. Empty = a drawing made from the product pictures. */
+  image: string;
   summary: string;
 }
 
@@ -62,10 +66,11 @@ interface RawProduct {
   name: string; id: string; group?: Maybe<string>; image?: Maybe<string>; gallery?: Maybe<string[]>; photo?: Maybe<boolean>; background?: Maybe<string>; shape?: Maybe<string>;
   price?: Maybe<number | string>; stock?: Maybe<string>; summary?: Maybe<string>; facts?: Maybe<{ label: string; value: string }[]>;
   unit?: Maybe<{ one?: Maybe<string>; many?: Maybe<string> }>; search?: Maybe<string>;
+  howTo?: Maybe<{ steps?: Maybe<string[]>; amount?: Maybe<string>; care?: Maybe<string> }>;
 }
 interface RawPackage {
   code: string; tier: string; price: number | string; stock?: Maybe<string>; promo?: Maybe<boolean>; promoEnds?: Maybe<string>;
-  summary?: Maybe<string>; contents: { product: string; qty: number | string }[];
+  image?: Maybe<string>; summary?: Maybe<string>; contents: { product: string; qty: number | string }[];
 }
 
 const text = (s: Maybe<string>) => (s ?? '').replace(/[<>"]/g, '').trim();
@@ -87,6 +92,7 @@ export const products: Product[] = (productData.products as RawProduct[]).map((p
   stock: stock(p.stock),
   summary: text(p.summary),
   facts: (p.facts ?? []).map((f): [string, string] => [f.label, f.value]),
+  howTo: { steps: (p.howTo?.steps ?? []).map(text).filter(Boolean), amount: text(p.howTo?.amount), care: text(p.howTo?.care) },
   search: `${p.name} ${p.search ?? ''}`.toLowerCase(),
 }));
 
@@ -112,6 +118,7 @@ export const packages: Package[] = (packageData.packages as RawPackage[]).map((p
     promo: p.promo ?? false,
     promoEnds: p.promoEnds || null,
     contents,
+    image: p.image ?? '',
     summary: text(p.summary),
   };
 }).sort((a, b) => a.price - b.price);

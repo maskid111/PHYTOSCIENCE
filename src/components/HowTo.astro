@@ -1,0 +1,16 @@
+---
+import type { Product } from '../data/catalogue';
+import { waLink } from '../lib/order';
+interface Props { product: Product }
+const { product: p } = Astro.props;
+const ask = `Hello, please send me the directions printed on the ${p.name} pack: how much to use, and how often.`;
+---
+<div class="howto">
+  <ol>{p.howTo.steps.map((s) => <li>{s}</li>)}</ol>
+  <div class="howto-amount">
+    <b>How much, and when</b>
+    <p>{p.howTo.amount || 'Follow the amount printed on your pack. Not sure? We can send you a photo of the directions.'}</p>
+    {!p.howTo.amount && <a class="link" href={waLink(ask)} target="_blank" rel="noopener">Ask for the directions<span class="sr"> for {p.name}</span></a>}
+  </div>
+  {p.howTo.care && <p class="note">{p.howTo.care}</p>}
+</div>

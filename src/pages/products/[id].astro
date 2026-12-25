@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import DeliveryCheck from '../../components/DeliveryCheck.astro';
 import { products, packagesWith, naira, href, count, stockText, contentsText, type Product } from '../../data/catalogue';
+import HowTo from '../../components/HowTo.astro';
 import Slides from '../../components/Slides.astro';
 import { packImage, gallery } from '../../lib/images';
 import { waLink, askAbout } from '../../lib/order';
@@ -47,6 +48,11 @@ const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name,
         </div>
       </div>
     </div>
+    {p.howTo.steps.length > 0 && <section class="use-one">
+      <div class="sec-head"><h2>How to use {p.name}</h2></div>
+      <HowTo product={p} />
+      <a class="link" href="/how-to-use/">See every product</a>
+    </section>}
     {inside.length > 0 && <section style="padding-bottom:56px">
       <div class="sec-head"><h2>{inside.length === 1 ? 'One package includes it' : `${inside.length} packages include it`}</h2></div>
       <div class="rows">{inside.map((k) => <a href={href(k)}><i class="code">{k.code}</i><span><b>{count(k.contents[p.id]!, p.unit)} in {k.name}</b><small>{contentsText(k)}</small></span><span class="num">{naira(k.price)}</span></a>)}</div>

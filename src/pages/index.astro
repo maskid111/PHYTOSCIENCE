@@ -7,7 +7,7 @@ import Icon from '../components/Icon.astro';
 import Faqs from '../components/Faqs.astro';
 import { products, packages, naira, href } from '../data/catalogue';
 import home from '../data/home.json';
-import { edges, contrasting } from '../lib/scene';
+import { edges } from '../lib/scene';
 import { packImage, gallery } from '../lib/images';
 import { groups } from '../data/catalogue';
 import apples from '../assets/home/apples.jpg';
@@ -17,7 +17,10 @@ import { orderMessage } from '../lib/order';
 const sample = orderMessage('PSC-261224-A7KD', [{ id: packages[0].id, qty: 1 }], { name: 'Your name', phone: 'Your phone number', email: '', state: 'Lagos', lga: 'Eti-Osa', town: 'Lekki', street: 'Your street address', landmark: '', note: '', offers: false }).replaceAll('*', '');
 /** Products with photos open the page, each in the colours of its own first photo. */
 const shot = products.filter((p) => gallery(p).length);
-const scenes = contrasting(await Promise.all(shot.slice(0, 6).map(async (p) => ({ p, src: gallery(p)[0], ...(await edges(p)) }))));
+/** The order chosen in the admin panel, then anything not listed there. */
+const chosen = ((home as { slider?: string[] | null }).slider ?? []).flatMap((id) => shot.find((p) => p.id === id) ?? []);
+const scenes = await Promise.all([...new Set([...chosen, ...shot])].slice(0, 6).map(async (p) => ({ p, src: gallery(p)[0], ...(await edges(p)) })));
+const guides = products.filter((p) => p.howTo.steps.length);
 /** Three more photos for the picture block further down, starting with one from each section. */
 const firsts = groups.flatMap((g) => g.items.find((p) => shot.includes(p)) ?? []);
 const inHand = [...new Set([...firsts, ...shot])].slice(0, 3).map((p) => ({ p, src: gallery(p)[3] ?? gallery(p).at(-1)! }));
@@ -86,6 +89,13 @@ const madeWith = products.flatMap((p) => { const f = p.facts.find(([k]) => k ===
     <div class="wrap"><div class="sec-head"><h2>Our products</h2><p>Swipe through the pictures, or tap one to read more.</p></div></div>
     <div class="wrap"><div class="grid-p">{products.map((p) => <ProductCard product={p} />)}</div></div>
   </section>
+
+  {guides.length > 0 && <section class="sec use">
+    <div class="wrap">
+      <div class="sec-head"><h2>How to use each product</h2><p>Tap your product for simple steps.</p></div>
+      <div class="use-in">{guides.map((p) => <a href={`/how-to-use/#${p.id}`}><Image src={gallery(p)[3] ?? gallery(p)[0] ?? packImage(p)} alt="" widths={[180, 360, 560]} sizes="(min-width: 960px) 190px, 44vw" quality={68} /><b>{p.name}</b></a>)}</div>
+    </div>
+  </section>}
 
   {madeWith.length > 0 && <section class="sec fruit">
     <div class="wrap fruit-in">

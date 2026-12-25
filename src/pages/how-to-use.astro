@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import HowTo from '../components/HowTo.astro';
+import { products, href } from '../data/catalogue';
+import { gallery, packImage } from '../lib/images';
+const guides = products.filter((p) => p.howTo.steps.length);
+---
+<Layout title="How to Use Each Product" description="Simple steps for using each Phytoscience drink, sachet and Triple Stemcell skincare product." wa="Hello, I have a question about how to use a product.">
+  <div class="wrap page">
+    <h1>How to use each product</h1>
+    <p class="lede">Find your product, then follow the steps. The directions on your own pack always come first.</p>
+    <nav class="jump" aria-label="Choose a product">{guides.map((p) => <a href={`#${p.id}`}><i class={`t t-${p.id}`}></i>{p.name}</a>)}</nav>
+    {guides.map((p) => (
+      <section class="guide" id={p.id}>
+        <a class="guide-pic" href={href(p)} tabindex="-1" aria-hidden="true"><Image src={gallery(p)[1] ?? gallery(p)[0] ?? packImage(p)} alt="" widths={[360, 560, 740, 960]} sizes="(min-width: 960px) 440px, 92vw" quality={68} /></a>
+        <div>
+          <h2>{p.name}</h2>
+          <HowTo product={p} />
+          <a class="link" href={href(p)}>See {p.name}</a>
+        </div>
+      </section>
+    ))}
+    <div class="ask health"><h2>Check with a professional first if</h2><p>You are pregnant or breastfeeding, have a health condition, take medicine, or are buying for a child. Show the label to a doctor or pharmacist. These products are not medicines and do not replace treatment.</p></div>
+  </div>
+</Layout>

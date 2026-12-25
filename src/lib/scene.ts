@@ -15,18 +15,5 @@ export async function edges(p: Product) {
   const [a, b] = [await mean(0), await mean(height - strip)];
   const light = (a[0] * 0.299 + a[1] * 0.587 + a[2] * 0.114) > 125;
   const hex = (c: number[]) => `#${c.map((n) => n.toString(16).padStart(2, '0')).join('')}`;
-  return { a: hex(a), b: hex(b), light, rgb: a };
-}
-
-/** Puts each scene after the one it differs from most, so neighbours never look alike. */
-export function contrasting<T extends { rgb: number[] }>(scenes: T[]) {
-  const left = [...scenes];
-  const out = left.splice(0, 1);
-  const gap = (x: number[], y: number[]) => Math.hypot(...x.map((v, i) => v - y[i]));
-  while (left.length) {
-    const last = out.at(-1)!.rgb;
-    left.sort((x, y) => gap(y.rgb, last) - gap(x.rgb, last));
-    out.push(left.shift()!);
-  }
-  return out;
+  return { a: hex(a), b: hex(b), light };
 }

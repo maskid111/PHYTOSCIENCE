@@ -7,7 +7,7 @@ const caps = [...new Set(packages.map((p) => p.price))].slice(0, -1);
 <Layout title="Phytoscience Package Prices in Nigeria" description={`See what's inside ${tiers.map((t) => t.name).join(', ')} packages. Compare quantities, prices and contents in one place.`} wa="Hello, I'm looking at your packages and I'd like some help choosing.">
   <div class="wrap page">
     <h1>Packages</h1>
-    <p>Every picture is one pack, so you can see exactly what you get.</p>
+    <p>Pick a ready-made mix. The exact amount of each product is on every card.</p>
     <div class="filters" style="margin-top:24px">
       <div class="scroll" role="group" aria-label="Must include">{products.map((p) => <button class="chip" data-f={p.id} aria-pressed="false"><i class={`t t-${p.id}`}></i>{p.name}</button>)}</div>
       <label class="field" style="max-width:360px"><span>Most you want to spend</span><select id="max"><option value="">No limit</option>{caps.map((c) => <option value={c}>{naira(c)}</option>)}</select></label>
