@@ -35,8 +35,8 @@ const madeWith = products.flatMap((p) => { const f = p.facts.find(([k]) => k ===
     <div class="wrap scenes-in">
       {scenes.length > 1 && <div class="bars" aria-hidden="true">{scenes.map(() => <i><b></b></i>)}</div>}
       <div class="scenes-copy">
-        <h1>{home.headline.trim().split('\n').map((line, i) => <>{i > 0 && <br />} {line}</>)}</h1>
-        <p>{home.intro}</p>
+        <h1 class:list={[scenes.length > 0 && 'sr']}>Phytoscience nutrition and skincare in Nigeria</h1>
+        {scenes.map(({ p }, i) => <div class:list={['say', i === 0 && 'on']} inert={i > 0}><h2>{p.slide.heading}</h2><p>{p.slide.text}</p></div>)}
       </div>
       <div class="view">
         {scenes.map(({ p, src, a, b, light }, i) => (

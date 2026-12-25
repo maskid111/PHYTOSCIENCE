@@ -50,6 +50,13 @@ export const config = (logo: string): CmsConfig => ({
                 fields: [{ name: 'label', label: 'Title', widget: 'string' }, { name: 'value', label: 'Text', widget: 'text' }],
               },
               {
+                name: 'slide', label: 'Words on the home page slide', widget: 'object', required: false, collapsed: true,
+                fields: [
+                  { name: 'heading', label: 'Heading', widget: 'string', required: false, hint: 'Up to seven words looks best.' },
+                  { name: 'text', label: 'Text under it', widget: 'text', required: false, hint: 'One or two short sentences. The slide stays longer when there is more to read.' },
+                ],
+              },
+              {
                 name: 'howTo', label: 'How to use', widget: 'object', required: false, collapsed: true,
                 fields: [
                   { name: 'steps', label: 'Steps', label_singular: 'Step', widget: 'list', required: false, field: { name: 'step', label: 'Step', widget: 'string' }, hint: 'One short step each. Copy the directions on the pack.' },
@@ -102,11 +109,9 @@ export const config = (logo: string): CmsConfig => ({
         {
           name: 'home', label: 'Home page', icon: 'home', file: 'src/data/home.json',
           fields: [
-            { name: 'headline', label: 'Big headline', widget: 'text', hint: 'Two short lines look best. Press Enter to start the second line.' },
-            { name: 'intro', label: 'Line under the headline', widget: 'text' },
-            { name: 'slider', label: 'Order of the opening slideshow', widget: 'relation', multiple: true, required: false, collection: 'shop', file: 'products', value_field: 'products.*.id', display_fields: ['products.*.name'], search_fields: ['products.*.name'], hint: 'Up to six products. The first one opens the page.' },
-            { name: 'aboutHeading', label: 'Second heading', widget: 'string', hint: 'Next to the three photos further down.' },
-            { name: 'aboutText', label: 'Text under the second heading', widget: 'text' },
+            { name: 'slider', label: 'Order of the opening slideshow', widget: 'relation', multiple: true, required: false, collection: 'shop', file: 'products', value_field: 'products.*.id', display_fields: ['products.*.name'], search_fields: ['products.*.name'], hint: 'Up to six products. The first one opens the page. To change the words on a slide, open that product.' },
+            { name: 'aboutHeading', label: 'Heading under the slideshow', widget: 'string', hint: 'Next to the three photos further down.' },
+            { name: 'aboutText', label: 'Text under that heading', widget: 'text' },
           ],
         },
         {

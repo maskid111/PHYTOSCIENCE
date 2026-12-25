@@ -15,6 +15,9 @@ if (root && root.querySelectorAll('.shot').length > 1) {
   const shots = [...root.querySelectorAll<HTMLElement>('.shot')];
   const bars = [...root.querySelectorAll<HTMLElement>('.bars b')];
   const names = [...root.querySelectorAll<HTMLElement>('.now a')];
+  const says = [...root.querySelectorAll<HTMLElement>('.say')];
+  /** Time to notice the new slide, then read its words at an easy 4 a second. */
+  const stay = says.map((el) => Math.max(6000, 1500 + el.innerText.trim().split(/\s+/).length * 250));
   let at = 0;
   let fill: Animation | undefined;
   let held = false;
@@ -30,7 +33,7 @@ if (root && root.querySelectorAll('.shot').length > 1) {
   function run() {
     bars.forEach((b, i) => { b.style.transform = `scaleX(${i < at ? 1 : 0})`; });
     fill?.cancel();
-    fill = bars[at].animate({ transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 5000, fill: 'forwards' });
+    fill = bars[at].animate({ transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: stay[at], fill: 'forwards' });
     fill.onfinish = () => go(at + 1);
     pace();
     load((at + 1) % shots.length);
@@ -41,7 +44,7 @@ if (root && root.querySelectorAll('.shot').length > 1) {
     await load(to);
     if (mine !== latest) return;
     at = to;
-    [shots, names].forEach((set) => set.forEach((el, k) => { el.classList.toggle('on', k === to); el.inert = k !== to; }));
+    [shots, names, says].forEach((set) => set.forEach((el, k) => { el.classList.toggle('on', k === to); el.inert = k !== to; }));
     document.body.style.setProperty('--a', shots[to].dataset.a!);
     document.body.style.setProperty('--b', shots[to].dataset.b!);
     document.body.classList.toggle('light', 'light' in shots[to].dataset);

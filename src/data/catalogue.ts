@@ -36,6 +36,8 @@ export interface Product {
   facts: [label: string, value: string][];
   /** `amount` stays empty until the business confirms it from the pack. Never guess it. */
   howTo: { steps: string[]; amount: string; care: string };
+  /** Words beside the product in the home page opening. */
+  slide: { heading: string; text: string };
   search: string;
 }
 
@@ -67,6 +69,7 @@ interface RawProduct {
   price?: Maybe<number | string>; stock?: Maybe<string>; summary?: Maybe<string>; facts?: Maybe<{ label: string; value: string }[]>;
   unit?: Maybe<{ one?: Maybe<string>; many?: Maybe<string> }>; search?: Maybe<string>;
   howTo?: Maybe<{ steps?: Maybe<string[]>; amount?: Maybe<string>; care?: Maybe<string> }>;
+  slide?: Maybe<{ heading?: Maybe<string>; text?: Maybe<string> }>;
 }
 interface RawPackage {
   code: string; tier: string; price: number | string; stock?: Maybe<string>; promo?: Maybe<boolean>; promoEnds?: Maybe<string>;
@@ -93,6 +96,7 @@ export const products: Product[] = (productData.products as RawProduct[]).map((p
   summary: text(p.summary),
   facts: (p.facts ?? []).map((f): [string, string] => [f.label, f.value]),
   howTo: { steps: (p.howTo?.steps ?? []).map(text).filter(Boolean), amount: text(p.howTo?.amount), care: text(p.howTo?.care) },
+  slide: { heading: text(p.slide?.heading) || text(p.name), text: text(p.slide?.text) || text(p.summary) },
   search: `${p.name} ${p.search ?? ''}`.toLowerCase(),
 }));
 

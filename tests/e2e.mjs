@@ -28,7 +28,7 @@ const checks = {
     await Promise.all([p.goto(base + '/'), calm.goto(base + '/shop/'), item.goto(base + '/products/iiq-plus/')]);
     const name = () => p.locator('.now .on b').textContent();
     const first = await name();
-    await p.waitForFunction((n) => document.querySelector('.now .on b').textContent !== n, first);
+    await p.waitForFunction((n) => document.querySelector('.now .on b').textContent !== n, first, { timeout: 14000 }); // The first slide has the most to read.
     const second = await name();
     // The header wears the scene's colour, stays readable, and turns white further down.
     const look = () => p.evaluate(() => { const n = (c) => c.match(/[\d.]+/g).slice(0, 3).map(Number); const h = getComputedStyle(document.querySelector('.top')); const lum = (c) => { const [r, g, b] = n(c).map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }; const [x, y] = [lum(h.backgroundColor), lum(h.color)]; return { bg: h.backgroundColor, contrast: (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) }; });
@@ -39,7 +39,7 @@ const checks = {
     // Hold to pause, as in WhatsApp Status.
     await p.mouse.move(200, 400);
     await p.mouse.down();
-    await p.waitForTimeout(6000);
+    await p.waitForTimeout(8000);
     assert.equal(await name(), second, 'holding pauses');
     await p.mouse.move(60, 400, { steps: 4 });
     await p.mouse.up();

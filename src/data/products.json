@@ -48,6 +48,10 @@
         ],
         "amount": "",
         "care": "Read the ingredients first if you have any allergies."
+      },
+      "slide": {
+        "heading": "Discover the power of plant-based nutrition",
+        "text": "Are you looking for an addition to your wellness routine? Double Stemcell features plant stem cell extracts from Swiss green apples and Burgundy grapes, complemented by blueberry and acai."
       }
     },
     {
@@ -95,6 +99,10 @@
         ],
         "amount": "",
         "care": "Read the ingredients first if you have any allergies."
+      },
+      "slide": {
+        "heading": "Let your wellness routine shine",
+        "text": "Crystal Cell features tomato-derived phytoene and phytofluene, alongside plant extracts and antioxidant-rich berries."
       }
     },
     {
@@ -146,6 +154,10 @@
         ],
         "amount": "",
         "care": "Read the ingredients first if you have any allergies."
+      },
+      "slide": {
+        "heading": "A fresh perspective on everyday wellness",
+        "text": "Inspired by nature, Snowphyll Forte combines snow algae, chlorophyll and wheatgrass in a distinctive nutritional formula."
       }
     },
     {
@@ -193,6 +205,10 @@
         ],
         "amount": "",
         "care": "Read the ingredients first if you have any allergies."
+      },
+      "slide": {
+        "heading": "Nourish your focus on mind and eye wellness",
+        "text": "This juice beverage features lutein, zeaxanthin and wolfberry, alongside other selected ingredients."
       }
     },
     {
@@ -240,6 +256,10 @@
         ],
         "amount": "",
         "care": "For skin only. Keep it out of your eyes, and stop using it if your skin feels sore or turns red."
+      },
+      "slide": {
+        "heading": "Hydration that feels like a refresh",
+        "text": "Treat your skin to a lightweight, water-inspired moisturizing gel, formulated with selected plant stem cell extracts."
       }
     },
     {
@@ -286,11 +306,15 @@
         "steps": [
           "Try a little on your inner arm first and wait a day.",
           "Start with clean hands and clean, dry skin.",
-          "Lift off the clear cap, press the pump, and smooth the essence gently over your skin.",
+          "Lift off the clear cap and spray the essence onto your skin.",
           "Put the cap back on after each use."
         ],
         "amount": "",
         "care": "For skin only. Keep it out of your eyes, and stop using it if your skin feels sore or turns red."
+      },
+      "slide": {
+        "heading": "Reveal a fresher-looking you",
+        "text": "Give your skincare routine fresh appeal with this spray-on essence, featuring three plant stem cell extracts, DermCom and hyaluronic acid."
       }
     }
   ]
