@@ -254,7 +254,7 @@ input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--green); 
 .howto li::before { content: counter(s); font: 400 1.5rem/1 var(--serif); color: var(--green-2); }
 .howto-amount { background: var(--mist); border-radius: 18px; padding: 16px 18px; } .howto-amount .link { margin-bottom: -8px; }
 .use-one { padding-bottom: 56px; max-width: 44rem; } .use-one > .link { margin-top: 10px; }
-.jump { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block: 28px 12px; }
+.jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-block: 28px 12px; }
 .jump a { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 10px; min-height: 64px; padding: 8px 12px 8px 8px; border-radius: 16px; background: var(--mist); font-weight: 600; font-size: .9375rem; line-height: 1.25; text-decoration: none; } .jump .t { width: 44px; height: 44px; }
 .guide { display: grid; gap: 22px; padding-block: 36px; border-bottom: 1px solid var(--line); scroll-margin-top: 76px; } .guide h2 { margin-bottom: 18px; } .guide-pic img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 24px; }
 .health { margin-top: 40px; } .health h2 { font-size: 1.5rem; }
@@ -366,7 +366,7 @@ input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--green); 
 .foot-cols a { display: flex; align-items: center; min-height: 44px; text-decoration: none; overflow-wrap: anywhere; } .foot a:hover { color: var(--lime); }
 .foot :focus-visible { outline-color: var(--lime); }
 
-@media (max-width: 359px) { :root { --gut: 16px; } .brand small { display: none; } .pick { grid-template-rows: 66px auto; } .mix b { min-width: 4.2em; } .grid-p { gap: 28px 10px; } }
+@media (max-width: 359px) { :root { --gut: 16px; } .jump a { grid-template-columns: 30px minmax(0, 1fr); gap: 8px; padding-inline: 8px; font-size: .875rem; } .jump .t { width: 30px; } .brand small { display: none; } .pick { grid-template-rows: 66px auto; } .mix b { min-width: 4.2em; } .grid-p { gap: 28px 10px; } }
 @media (min-width: 640px) {
   .scenes-act { display: flex; } .scenes-act .btn { padding-inline: 30px; }
   .grid-k { grid-template-columns: 1fr 1fr; } .grid-p { grid-template-columns: repeat(3, 1fr); gap: 44px 22px; }

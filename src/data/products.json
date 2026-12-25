@@ -212,57 +212,6 @@
       }
     },
     {
-      "name": "H2O Moisturizer",
-      "id": "triple-stemcell-h2o-moisturizer",
-      "group": "Skincare",
-      "image": "/src/assets/packs/h2o-moisturizer.png",
-      "gallery": [
-        "/src/assets/packs/h2o-moisturizer-1.jpg",
-        "/src/assets/packs/h2o-moisturizer-2.jpg",
-        "/src/assets/packs/h2o-moisturizer-3.jpg",
-        "/src/assets/packs/h2o-moisturizer-4.jpg",
-        "/src/assets/packs/h2o-moisturizer-5.jpg",
-        "/src/assets/packs/h2o-moisturizer-6.jpg",
-        "/src/assets/packs/h2o-moisturizer-7.jpg",
-        "/src/assets/packs/h2o-moisturizer-8.jpg"
-      ],
-      "photo": true,
-      "background": "#f3d9d8",
-      "shape": "square",
-      "price": null,
-      "stock": "ask",
-      "summary": "A moisturising gel in the Triple Stemcell skincare range.",
-      "facts": [
-        {
-          "label": "Range",
-          "value": "Triple Stemcell"
-        },
-        {
-          "label": "Type",
-          "value": "Skincare, for use on skin only"
-        }
-      ],
-      "unit": {
-        "one": "bottle",
-        "many": "bottles"
-      },
-      "search": "h2o h20 triple stemcell stem cell moisturizer moisturiser gel skincare cream",
-      "howTo": {
-        "steps": [
-          "Try a little on your inner arm first and wait a day.",
-          "Start with clean hands and clean, dry skin.",
-          "Smooth the gel gently over your skin.",
-          "Close the bottle after each use."
-        ],
-        "amount": "",
-        "care": "For skin only. Keep it out of your eyes, and stop using it if your skin feels sore or turns red."
-      },
-      "slide": {
-        "heading": "Hydration that feels like a refresh",
-        "text": "Treat your skin to a lightweight, water-inspired moisturizing gel, formulated with selected plant stem cell extracts."
-      }
-    },
-    {
       "name": "Miracle Intense Essence",
       "id": "triple-stemcell-miracle-intense-essence",
       "group": "Skincare",
@@ -315,6 +264,57 @@
       "slide": {
         "heading": "Reveal a fresher-looking you",
         "text": "Give your skincare routine fresh appeal with this spray-on essence, featuring three plant stem cell extracts, DermCom and hyaluronic acid."
+      }
+    },
+    {
+      "name": "H2O Moisturizer",
+      "id": "triple-stemcell-h2o-moisturizer",
+      "group": "Skincare",
+      "image": "/src/assets/packs/h2o-moisturizer.png",
+      "gallery": [
+        "/src/assets/packs/h2o-moisturizer-1.jpg",
+        "/src/assets/packs/h2o-moisturizer-2.jpg",
+        "/src/assets/packs/h2o-moisturizer-3.jpg",
+        "/src/assets/packs/h2o-moisturizer-4.jpg",
+        "/src/assets/packs/h2o-moisturizer-5.jpg",
+        "/src/assets/packs/h2o-moisturizer-6.jpg",
+        "/src/assets/packs/h2o-moisturizer-7.jpg",
+        "/src/assets/packs/h2o-moisturizer-8.jpg"
+      ],
+      "photo": true,
+      "background": "#f3d9d8",
+      "shape": "square",
+      "price": null,
+      "stock": "ask",
+      "summary": "A moisturising gel in the Triple Stemcell skincare range.",
+      "facts": [
+        {
+          "label": "Range",
+          "value": "Triple Stemcell"
+        },
+        {
+          "label": "Type",
+          "value": "Skincare, for use on skin only"
+        }
+      ],
+      "unit": {
+        "one": "bottle",
+        "many": "bottles"
+      },
+      "search": "h2o h20 triple stemcell stem cell moisturizer moisturiser gel skincare cream",
+      "howTo": {
+        "steps": [
+          "Try a little on your inner arm first and wait a day.",
+          "Start with clean hands and clean, dry skin.",
+          "Smooth the gel gently over your skin.",
+          "Close the bottle after each use."
+        ],
+        "amount": "",
+        "care": "For skin only. Keep it out of your eyes, and stop using it if your skin feels sore or turns red."
+      },
+      "slide": {
+        "heading": "Hydration that feels like a refresh",
+        "text": "Treat your skin to a lightweight, water-inspired moisturizing gel, formulated with selected plant stem cell extracts."
       }
     }
   ]
