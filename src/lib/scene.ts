@@ -1,10 +1,10 @@
 import sharp from 'sharp';
 import { join } from 'node:path';
-import type { Product } from '../data/catalogue';
 
 /** The colours in the top and bottom corners of a photo, clear of the product, so the page can carry on from where it ends. */
-export async function edges(p: Product) {
-  const file = sharp(join(process.cwd(), decodeURIComponent(p.gallery[0])));
+export async function edges(photo: string) {
+  // A cut-out picture stands on the brand green.
+  const file = sharp(join(process.cwd(), decodeURIComponent(photo))).flatten({ background: '#063e2e' });
   const { width = 1, height = 1 } = await file.metadata();
   const strip = Math.max(1, Math.round(height * 0.05));
   const mean = async (top: number) => {

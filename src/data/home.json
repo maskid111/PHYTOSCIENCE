@@ -1,4 +1,9 @@
 {
+  "welcome": {
+    "image": "/src/assets/packs/all-products.png",
+    "heading": "Everything Phytoscience, in one place",
+    "text": "Plant-based nutrition and Triple Stemcell skincare, delivered in Nigeria. Buy one product, or save with a package."
+  },
   "aboutHeading": "Fruit, plants and a little glow",
   "aboutText": "Phytoscience drink mixes and Triple Stemcell skincare. Buy one at a time, or save with a ready-made package.",
   "slider": [

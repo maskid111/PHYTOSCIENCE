@@ -48,7 +48,7 @@ customer accounts or order history:
 
 | What | File |
 | --- | --- |
-| Products and how to use them, packages, levels, home page words and slideshow order, contact details | `src/data/*.json` (edited by the admin panel) |
+| Products and how to use them, packages, levels, home page slides and words, contact details | `src/data/*.json` (edited by the admin panel) |
 | Product and package pictures | `src/assets/packs/` |
 | Boxes shown in the admin panel | `src/admin/config.ts` |
 | Rules that stop a broken save | `problems()` in `src/data/catalogue.ts` |

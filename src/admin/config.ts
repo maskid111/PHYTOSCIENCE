@@ -37,7 +37,7 @@ export const config = (logo: string): CmsConfig => ({
               address,
               { name: 'group', label: 'Section of the shop', widget: 'select', options: ['Nutrition', 'Skincare', 'More products'], default: 'Nutrition' },
               { name: 'image', label: 'Main picture', widget: 'image', required: false, hint: 'A clear front view, used for small pictures and packages. A PNG with no background looks best.' },
-              { name: 'gallery', label: 'Slideshow photos', widget: 'image', multiple: true, required: false, hint: 'Square photos work best. The first one opens the home page. The second and fourth appear further down it.' },
+              { name: 'gallery', label: 'Slideshow photos', widget: 'image', multiple: true, required: false, hint: 'Square photos work best. The first one is the home page slide. The second and fourth appear further down it.' },
               { name: 'photo', label: 'This is a real photo', widget: 'boolean', default: true, required: false, hint: 'Turn off for a drawing. Customers are then told it is one.' },
               { name: 'shape', label: 'Pack shape', widget: 'select', default: 'tall', options: [{ value: 'tall', label: 'Tall' }, { value: 'square', label: 'Square' }, { value: 'wide', label: 'Wide' }] },
               { name: 'background', label: 'Colour behind the picture', widget: 'color', default: '#eff6ea', required: false },
@@ -109,7 +109,15 @@ export const config = (logo: string): CmsConfig => ({
         {
           name: 'home', label: 'Home page', icon: 'home', file: 'src/data/home.json',
           fields: [
-            { name: 'slider', label: 'Order of the opening slideshow', widget: 'relation', multiple: true, required: false, collection: 'shop', file: 'products', value_field: 'products.*.id', display_fields: ['products.*.name'], search_fields: ['products.*.name'], hint: 'Up to six products. The first one opens the page. To change the words on a slide, open that product.' },
+            {
+              name: 'welcome', label: 'First slide', widget: 'object', collapsed: false, required: false,
+              fields: [
+                { name: 'image', label: 'Picture of all the products', widget: 'image', required: false, hint: 'A wide picture. One with no background sits on the brand green. Remove it to open with a product instead.' },
+                { name: 'heading', label: 'Heading', widget: 'string', required: false, hint: 'Up to seven words looks best.' },
+                { name: 'text', label: 'Text under it', widget: 'text', required: false, hint: 'One or two short sentences.' },
+              ],
+            },
+            { name: 'slider', label: 'Order of the slides after it', widget: 'relation', multiple: true, required: false, collection: 'shop', file: 'products', value_field: 'products.*.id', display_fields: ['products.*.name'], search_fields: ['products.*.name'], hint: 'Up to six products. To change the words on a slide, open that product.' },
             { name: 'aboutHeading', label: 'Heading under the slideshow', widget: 'string', hint: 'Next to the three photos further down.' },
             { name: 'aboutText', label: 'Text under that heading', widget: 'text' },
           ],

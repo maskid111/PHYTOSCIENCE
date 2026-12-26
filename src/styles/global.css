@@ -125,6 +125,7 @@ dialog[open]::backdrop { opacity: 1; }
 .shot { position: absolute; left: 50%; top: 55%; width: min(96vw, 134cqh); aspect-ratio: 1; translate: -50% -50%; opacity: 0; transition: opacity .28s; mask-image: linear-gradient(#0000, #000 20% 80%, #0000), linear-gradient(90deg, #0000, #000 7% 93%, #0000); mask-composite: intersect; }
 /* Tall packs get a smaller frame, so they never sit behind the words. */
 .shot.tall { top: 50%; width: min(100vw, 102cqh); mask-image: linear-gradient(#0000, #000 5% 84%, #0000), linear-gradient(90deg, #0000, #000 20% 80%, #0000); }
+.shot.group { top: 50%; aspect-ratio: var(--r); width: min(100vw, 112cqh * var(--r)); mask-image: linear-gradient(#0000, #000 12% 86%, #0000), linear-gradient(90deg, #0000, #000 4% 96%, #0000); } .group img { object-fit: cover; }
 .shot img { width: 100%; height: 100%; transform: scale(1.07); transition: transform 6s cubic-bezier(.2, .6, .3, 1); } /* One product leaves before the next arrives, so they never show through each other. */
 .shot.on { opacity: 1; transition: opacity .55s .28s; } .shot.on img { transform: none; }
 .scenes-act { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .scenes-act .btn { padding-inline: 8px; }
@@ -382,7 +383,7 @@ input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--green); 
   .nav a { display: grid; place-items: center; height: 44px; padding: 0 14px; border-radius: 12px; font-weight: 560; text-decoration: none; color: var(--green); } .nav a:hover, .nav [aria-current] { background: var(--mist); } .scened .nav a:hover { background: color-mix(in srgb, currentColor 14%, #0000); }
   .sheet-full { inset: 0; margin: 0 auto; max-width: 720px; height: fit-content; max-height: 90dvh; border-radius: 0 0 26px 26px; }
   .scenes-in { grid-template: 1fr auto auto auto 1fr / 1fr 1.05fr; column-gap: 40px; min-height: min(calc(100svh - 80px), 680px); padding-block: 24px; }
-  .bars { grid-area: 1 / 1; align-self: start; width: 240px; } .scenes-copy { grid-area: 2 / 1; padding: 0; } .view { grid-area: 1 / 2 / 6 / 3; } .shot, .shot.tall { top: 50%; width: min(56vw, 112cqh); }
+  .bars { grid-area: 1 / 1; align-self: start; width: 240px; } .scenes-copy { grid-area: 2 / 1; padding: 0; } .view { grid-area: 1 / 2 / 6 / 3; } .shot, .shot.tall { top: 50%; width: min(56vw, 112cqh); } .shot.group { width: min(56vw, 104cqh * var(--r)); }
   .scenes h2 { font-size: clamp(3rem, 4.4vw, 4.2rem); } .scenes-copy p { font-size: 1.1875rem; margin-top: 22px; } .scenes-act { grid-area: 3 / 1; margin-top: 32px; } .now { grid-area: 4 / 1; margin-top: 18px; } .now a { justify-content: start; gap: 18px; }
   .intro { grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: center; }
 .hands { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .hands a { overflow: hidden; border-radius: 20px; } .hands a:first-child { grid-column: 1 / -1; border-radius: 26px; } .hands img { width: 100%; }

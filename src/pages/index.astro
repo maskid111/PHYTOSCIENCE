@@ -6,15 +6,29 @@ import ProductCard from '../components/ProductCard.astro';
 import DeliveryCheck from '../components/DeliveryCheck.astro';
 import Icon from '../components/Icon.astro';
 import { products, packages, tiers, naira, href } from '../data/catalogue';
-import home from '../data/home.json';
+import saved from '../data/home.json';
 import { edges } from '../lib/scene';
-import { packImage, packagePhoto, gallery } from '../lib/images';
+import { find, packImage, packagePhoto, gallery } from '../lib/images';
 import { groups } from '../data/catalogue';
+/** What the admin panel may save: optional boxes can be missing or empty. */
+const home = saved as { aboutHeading: string; aboutText: string; slider?: string[] | null; welcome?: { image?: string | null; heading?: string | null; text?: string | null } | null };
 /** Products with photos open the page, each in the colours of its own first photo. */
 const shot = products.filter((p) => gallery(p).length);
 /** The order chosen in the admin panel, then anything not listed there. */
-const chosen = ((home as { slider?: string[] | null }).slider ?? []).flatMap((id) => shot.find((p) => p.id === id) ?? []);
-const scenes = await Promise.all([...new Set([...chosen, ...shot])].slice(0, 6).map(async (p) => ({ p, src: gallery(p)[0], ...(await edges(p)) })));
+const chosen = (home.slider ?? []).flatMap((id) => shot.find((p) => p.id === id) ?? []);
+const each = await Promise.all([...new Set([...chosen, ...shot])].slice(0, 6).map(async (p) => ({
+  src: gallery(p)[0], ...(await edges(p.gallery[0])), shape: p.shape === 'wide' ? '' : 'tall', to: href(p), words: p.slide, name: p.name, price: p.price ? naira(p.price) : 'Price on request',
+})));
+/** The first slide shows every product together, until its picture is removed in the admin panel. */
+const together = home.welcome?.image ? find(home.welcome.image) : undefined;
+const cheapest = Math.min(...products.flatMap((p) => p.price ?? []));
+const scenes = [
+  ...(together ? [{
+    src: together, ...(await edges(home.welcome!.image!)), shape: 'group', to: '/shop/', name: 'All products', price: Number.isFinite(cheapest) ? `From ${naira(cheapest)}` : '',
+    words: { heading: home.welcome!.heading || 'All our products', text: home.welcome!.text ?? '' },
+  }] : []),
+  ...each,
+];
 const guides = products.filter((p) => p.howTo.steps.length);
 /** Three more photos for the picture block further down, starting with one from each section. */
 const firsts = groups.flatMap((g) => g.items.find((p) => shot.includes(p)) ?? []);
@@ -31,17 +45,17 @@ const levels = tiers.map((t) => {
       {scenes.length > 1 && <div class="bars" aria-hidden="true">{scenes.map(() => <i><b></b></i>)}</div>}
       <div class="scenes-copy">
         <h1 class:list={[scenes.length > 0 && 'sr']}>Phytoscience nutrition and skincare in Nigeria</h1>
-        {scenes.map(({ p }, i) => <div class:list={['say', i === 0 && 'on']} inert={i > 0}><h2>{p.slide.heading}</h2><p>{p.slide.text}</p></div>)}
+        {scenes.map(({ words }, i) => <div class:list={['say', i === 0 && 'on']} inert={i > 0}><h2>{words.heading}</h2><p>{words.text}</p></div>)}
       </div>
       <div class="view">
-        {scenes.map(({ p, src, a, b, light }, i) => (
-          <a class:list={['shot', p.shape !== 'wide' && 'tall', i === 0 && 'on']} href={href(p)} hidden={i > 0} inert={i > 0} data-a={a} data-b={b} data-light={light ? '' : undefined} tabindex="-1">
-            <Image src={src} alt={p.name} widths={[390, 560, 780, 1100]} sizes="(min-width: 960px) 640px, 100vw" quality={68} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'low' : 'high'} />
+        {scenes.map(({ src, a, b, light, shape, to, name }, i) => (
+          <a class:list={['shot', shape, i === 0 && 'on']} style={shape === 'group' && `--r:${(src.width / src.height).toFixed(3)}`} href={to} hidden={i > 0} inert={i > 0} data-a={a} data-b={b} data-light={light ? '' : undefined} tabindex="-1">
+            <Image src={src} alt={name} widths={[390, 560, 780, 1100]} sizes="(min-width: 960px) 640px, 100vw" quality={68} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'low' : 'high'} />
           </a>
         ))}
       </div>
       <div class="scenes-act"><a class="btn btn-white" href="/shop/">Shop products</a><a class="btn btn-line" href="/packages/">See packages</a></div>
-      <div class="now">{scenes.map(({ p }, i) => <a class:list={[i === 0 && 'on']} inert={i > 0} href={href(p)}><span><b>{p.name}</b><small class="num">{p.price ? naira(p.price) : 'Price on request'}</small></span><Icon name="chevron" size={20} /></a>)}</div>
+      <div class="now">{scenes.map(({ to, name, price }, i) => <a class:list={[i === 0 && 'on']} inert={i > 0} href={to}><span><b>{name}</b><small class="num">{price}</small></span><Icon name="chevron" size={20} /></a>)}</div>
     </div>
   </section>
 
