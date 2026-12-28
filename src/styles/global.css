@@ -248,6 +248,13 @@ input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--green); 
 @media (min-width: 640px) { .row-p, .row-u { --col: 28%; } .row-k { --col: 40%; } }
 @media (min-width: 960px) { .row-track { margin: 0; padding: 0; gap: 22px; scroll-padding: 0; } .row-p { --col: calc((100% - 66px) / 4); } .row-k { --col: calc((100% - 88px) / 5); } .row-u { --col: calc((100% - 110px) / 6); } .steps ol { grid-template-columns: repeat(3, 1fr); gap: 48px; } .steps li { align-content: start; } }
 
+/* Testimonials */
+.tcard { margin: 0; display: grid; grid-template-rows: 1fr auto; gap: 20px; background: var(--mist); border-radius: 24px; padding: 22px 20px; } .tcard blockquote { margin: 0; display: grid; gap: 10px; align-content: start; line-height: 1.55; overflow-wrap: anywhere; }
+.tcard figcaption { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; } .tcard :is(img, i) { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; } .tcard i { display: grid; place-items: center; background: var(--green); color: #fff; font: 400 1.4rem var(--serif); } .tcard :is(b, small) { display: block; line-height: 1.35; } .tcard small { color: var(--mute); font-size: .9rem; }
+.row-t { --col: 84%; } .tgrid { display: grid; gap: 16px; margin-top: 30px; } .tell { margin-top: 32px; max-width: 36rem; } .tell h2 { font-size: 1.5rem; } .tleave { margin-top: 20px; }
+@media (min-width: 640px) { .row-t { --col: 46%; } .tgrid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .row-t { --col: calc((100% - 44px) / 3); } .tgrid { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
+
 /* How to use */
 .howto { display: grid; gap: 20px; }
 .howto ol { counter-reset: s; display: grid; gap: 14px; }

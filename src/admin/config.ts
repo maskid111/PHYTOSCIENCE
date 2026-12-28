@@ -123,6 +123,20 @@ export const config = (logo: string): CmsConfig => ({
           ],
         },
         {
+          name: 'testimonials', label: 'Testimonials', icon: 'reviews', file: 'src/data/testimonials.json',
+          fields: [{
+            name: 'testimonials', label: 'Testimonials', label_singular: 'Testimonial', widget: 'list', collapsed: true, required: false, summary: '{{fields.name}}',
+            hint: 'Real customers only, with their permission. Good topics: ordering, delivery, packaging, taste, how skincare feels. Leave out anything about treating or curing an illness.',
+            fields: [
+              { name: 'name', label: 'Name', widget: 'string', hint: 'As the customer wants it shown, like Amina T.' },
+              { name: 'place', label: 'Town', widget: 'string', required: false },
+              { name: 'text', label: 'Their words', widget: 'text' },
+              { name: 'product', label: 'Product they bought', widget: 'relation', required: false, collection: 'shop', file: 'products', value_field: 'products.*.id', display_fields: ['products.*.name'], search_fields: ['products.*.name'] },
+              { name: 'photo', label: 'Photo of the customer', widget: 'image', required: false, hint: 'Only their own photo, with permission. Leave empty to show their initial.' },
+            ],
+          }],
+        },
+        {
           name: 'store', label: 'Contact details', icon: 'call', file: 'src/data/store.json',
           fields: [
             { name: 'whatsapp', label: 'WhatsApp number for orders', widget: 'string', pattern: ['^[+0-9 ]{11,18}$', 'Enter a full phone number'] },

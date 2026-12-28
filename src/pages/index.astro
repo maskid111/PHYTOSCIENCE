@@ -5,6 +5,9 @@ import Row from '../components/Row.astro';
 import ProductCard from '../components/ProductCard.astro';
 import DeliveryCheck from '../components/DeliveryCheck.astro';
 import Icon from '../components/Icon.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import { testimonials, reviewMessage } from '../data/testimonials';
+import { waLink } from '../lib/order';
 import { products, packages, tiers, naira, href } from '../data/catalogue';
 import saved from '../data/home.json';
 import { edges } from '../lib/scene';
@@ -121,6 +124,14 @@ const levels = tiers.map((t) => {
       </div>
     </div>
   </section>
+
+  {testimonials.length > 0 && <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head side"><h2>What our customers say</h2><a class="link" href="/testimonials/">See all</a></div>
+      <Row label="Testimonials" class="row-t">{testimonials.slice(0, 8).map((t) => <TestimonialCard item={t} />)}</Row>
+      <a class="btn btn-soft tleave" href={waLink(reviewMessage)} target="_blank" rel="noopener">Leave a review</a>
+    </div>
+  </section>}
 
   <section class="sec steps">
     <div class="wrap">

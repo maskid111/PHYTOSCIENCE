@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import type { Testimonial } from '../data/testimonials';
+import { href } from '../data/catalogue';
+interface Props { item: Testimonial }
+const { item: t } = Astro.props;
+---
+<figure class="tcard">
+  <blockquote>{t.text.split(/\n\s*\n/).map((x) => <p>{x}</p>)}</blockquote>
+  <figcaption>
+    {t.photo ? <Image src={t.photo} alt="" width={52} height={52} densities={[1, 2]} /> : <i aria-hidden="true">{t.name[0].toUpperCase()}</i>}
+    <span><b>{t.name}</b>{t.place && <small>{t.place}</small>}{t.product && <small>Bought <a href={href(t.product)}>{t.product.name}</a></small>}</span>
+  </figcaption>
+</figure>
