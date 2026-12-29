@@ -3,6 +3,7 @@ import type { Product } from '../data/catalogue';
 import { waLink } from '../lib/order';
 interface Props { product: Product }
 const { product: p } = Astro.props;
+const question = `Hello, I have a question about how to use ${p.name}.`;
 const ask = `Hello, please send me the directions printed on the ${p.name} pack: how much to use, and how often.`;
 /** "Storage: keep it dry." becomes a bold "Storage" and the rest. */
 const split = (line: string) => { const m = line.match(/^([^:.]{2,42}): (.+)$/); return m ? { title: m[1], rest: m[2][0].toUpperCase() + m[2].slice(1) } : { title: '', rest: line }; };
@@ -15,7 +16,8 @@ const care = lines(p.howTo.care);
   <div class="howto-amount">
     <h3>How much, and when</h3>
     {amount.length
-      ? amount.map((s) => <p>{s.title && <b>{s.title}: </b>}{s.rest}</p>)
+      ? <>{amount.map((s) => <p>{s.title && <b>{s.title}: </b>}{s.rest}</p>)}
+        <a class="link" href={waLink(question)} target="_blank" rel="noopener">Have a question? Ask us on WhatsApp<span class="sr"> about {p.name}</span></a></>
       : <><p>Follow the amount printed on your pack. Not sure? We can send you a photo of the directions.</p>
         <a class="link" href={waLink(ask)} target="_blank" rel="noopener">Ask for the directions<span class="sr"> for {p.name}</span></a></>}
   </div>
