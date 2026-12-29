@@ -59,9 +59,9 @@ export const config = (logo: string): CmsConfig => ({
               {
                 name: 'howTo', label: 'How to use', widget: 'object', required: false, collapsed: true,
                 fields: [
-                  { name: 'steps', label: 'Steps', label_singular: 'Step', widget: 'list', required: false, field: { name: 'step', label: 'Step', widget: 'string' }, hint: 'One short step each. Copy the directions on the pack.' },
-                  { name: 'amount', label: 'How much, and when', widget: 'text', required: false, hint: 'Copy this from the pack. While it is empty, customers are told to follow the pack or ask you.' },
-                  { name: 'care', label: 'Take care', widget: 'text', required: false, hint: 'A warning printed on the pack.' },
+                  { name: 'steps', label: 'Steps', label_singular: 'Step', widget: 'list', required: false, field: { name: 'step', label: 'Step', widget: 'string' }, hint: 'One short step each. Start with a title and a colon to make it bold, like "Drink water: have a full glass."' },
+                  { name: 'amount', label: 'How much, and when', widget: 'text', required: false, hint: 'One point per line. While it is empty, customers are told to follow the pack or ask you.' },
+                  { name: 'care', label: 'Before you use it', widget: 'text', required: false, hint: 'Allergies, medicines and storage. One point per line.' },
                 ],
               },
               { name: 'unit', label: 'Sold as', widget: 'object', fields: [{ name: 'one', label: 'One', widget: 'string', default: 'pack' }, { name: 'many', label: 'More than one', widget: 'string', default: 'packs' }] },

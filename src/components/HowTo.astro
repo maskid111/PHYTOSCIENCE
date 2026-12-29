@@ -4,13 +4,20 @@ import { waLink } from '../lib/order';
 interface Props { product: Product }
 const { product: p } = Astro.props;
 const ask = `Hello, please send me the directions printed on the ${p.name} pack: how much to use, and how often.`;
+/** "Storage: keep it dry." becomes a bold "Storage" and the rest. */
+const split = (line: string) => { const m = line.match(/^([^:.]{2,42}): (.+)$/); return m ? { title: m[1], rest: m[2][0].toUpperCase() + m[2].slice(1) } : { title: '', rest: line }; };
+const lines = (s: string) => s.split('\n').map((l) => l.trim()).filter(Boolean).map(split);
+const amount = lines(p.howTo.amount);
+const care = lines(p.howTo.care);
 ---
 <div class="howto">
-  <ol>{p.howTo.steps.map((s) => <li>{s}</li>)}</ol>
+  <ol>{p.howTo.steps.map(split).map((s) => <li><span>{s.title && <b>{s.title}</b>}{s.rest}</span></li>)}</ol>
   <div class="howto-amount">
-    <b>How much, and when</b>
-    <p>{p.howTo.amount || 'Follow the amount printed on your pack. Not sure? We can send you a photo of the directions.'}</p>
-    {!p.howTo.amount && <a class="link" href={waLink(ask)} target="_blank" rel="noopener">Ask for the directions<span class="sr"> for {p.name}</span></a>}
+    <h3>How much, and when</h3>
+    {amount.length
+      ? amount.map((s) => <p>{s.title && <b>{s.title}: </b>}{s.rest}</p>)
+      : <><p>Follow the amount printed on your pack. Not sure? We can send you a photo of the directions.</p>
+        <a class="link" href={waLink(ask)} target="_blank" rel="noopener">Ask for the directions<span class="sr"> for {p.name}</span></a></>}
   </div>
-  {p.howTo.care && <p class="note">{p.howTo.care}</p>}
+  {care.length > 0 && <div class="howto-care"><h3>Before you use it</h3><ul>{care.map((s) => <li>{s.title && <b>{s.title}: </b>}{s.rest}</li>)}</ul></div>}
 </div>

@@ -41,13 +41,13 @@
       "search": "double stem cell doublestemcell apple grape ds",
       "howTo": {
         "steps": [
-          "Check that the pack is sealed and in date.",
-          "Open one sachet at a time, only when you are ready to take it.",
-          "Take the amount printed on the pack, and no more.",
-          "Keep the other sachets closed until you need them."
+          "Take it on an empty stomach: first thing in the morning, before breakfast.",
+          "Pour it under your tongue: open one 1,200 mg sachet and empty all the powder under your tongue.",
+          "Let it dissolve: wait until it melts completely. Do not chew it or swallow it straight away. You can also mix it into water or a drink.",
+          "Drink water: have a full glass once it has dissolved, and keep drinking water through the day."
         ],
-        "amount": "",
-        "care": "Read the ingredients first if you have any allergies."
+        "amount": "Every day: 1 sachet. A pack of 14 lasts two weeks.\nFirst two weeks: some product instructions suggest 2 sachets a day, one in the morning and one at night, on an empty stomach. After that, take 1 a day. Follow what your pack says.",
+        "care": "Ask a doctor first: if you are pregnant or breastfeeding, take prescription medicine, or have a health condition. Do not use it in place of prescribed treatment.\nAllergies: do not take it if you are allergic to apples, grapes or berries.\nDiabetes: the powder is mostly carbohydrate, so count each sachet in your daily carbohydrates.\nStorage: keep in a cool, dry place below 30°C, away from direct sunlight and out of children's reach."
       },
       "slide": {
         "heading": "Discover the power of plant-based nutrition",
@@ -77,6 +77,10 @@
       "summary": "A blend featuring tomato extract, packed in sachets inside a pouch.",
       "facts": [
         {
+          "label": "Pack size",
+          "value": "14 sachets of 1,250 mg"
+        },
+        {
           "label": "Features",
           "value": "Tomato extract"
         },
@@ -92,13 +96,13 @@
       "search": "crystalcell crystal cell tomato cc",
       "howTo": {
         "steps": [
-          "Check that the pack is sealed and in date.",
-          "Take one sachet out of the pouch and open it when you are ready.",
-          "Take the amount printed on the pack, and no more.",
-          "Leave the other sachets closed, inside the pouch."
+          "Take it on an empty stomach: first thing in the morning, before you eat or drink anything else.",
+          "Pour it under your tongue: open one 1,250 mg sachet and empty all the powder under your tongue.",
+          "Let it dissolve: wait until it melts completely. Do not chew it or swallow it straight away.",
+          "Drink water: have a full glass once it has dissolved, and keep drinking water through the day."
         ],
-        "amount": "",
-        "care": "Read the ingredients first if you have any allergies."
+        "amount": "Every day: 1 sachet. A pouch of 14 lasts two weeks.\nCheck your pouch: do not take more than it says, unless a health professional tells you to.",
+        "care": "Ask a doctor first: if you are pregnant or breastfeeding, take prescription medicine, or have a health condition. Do not use it in place of prescribed treatment.\nAllergies: do not take it if you are allergic to tomatoes, grapes, apples or berries.\nDiabetes: each sachet has about 1 g of sugar, so count it in your daily carbohydrates.\nSun: this is a food supplement. It does not replace sunscreen.\nStorage: keep in a cool, dry place, away from direct sunlight and out of children's reach."
       },
       "slide": {
         "heading": "Let your wellness routine shine",
@@ -147,13 +151,13 @@
       "search": "snowphyll snow phyll snowphyl chlorophyll algae sf",
       "howTo": {
         "steps": [
-          "Check that the pack is sealed and in date.",
-          "Open a sachet when you are ready to drink it. It is a drink mix.",
-          "Mix it the way the pack shows, then drink it.",
-          "Keep the other sachets closed until you need them."
+          "Pour your water: use cool or room-temperature water in a glass or bottle. Avoid hot water.",
+          "Add the powder: empty one sachet into the water.",
+          "Mix and drink: stir or shake until it dissolves and turns bright green, then drink it right away.",
+          "Drink more water: keep drinking water through the day."
         ],
-        "amount": "",
-        "care": "Read the ingredients first if you have any allergies."
+        "amount": "When: any time of day. Many people prefer the morning, or between meals.\nHow much: follow the amount printed on your pack, or ask a health professional.",
+        "care": "Ask a doctor first: if you are pregnant, breastfeeding or under 18, take blood thinners, or have diabetes.\nAllergies: do not take it if you have a wheat allergy or coeliac disease. It contains wheatgrass.\nColour: it may turn your tongue or stools green for a while. This is normal.\nSun: chlorophyll can make some people more sensitive to sunlight. Protect your skin if you will be outside for long.\nStorage: keep in a cool, dry place, away from direct sunlight and out of children's reach."
       },
       "slide": {
         "heading": "A fresh perspective on everyday wellness",
@@ -183,6 +187,10 @@
       "summary": "A mixed fruit juice drink with lutein, zeaxanthin and goji berry.",
       "facts": [
         {
+          "label": "Pack size",
+          "value": "15 sachets of 20 ml"
+        },
+        {
           "label": "Features",
           "value": "Lutein, zeaxanthin and goji berry"
         },
@@ -198,13 +206,12 @@
       "search": "iiq iq plus iiqplus juice lutein goji",
       "howTo": {
         "steps": [
-          "Check that the pack is sealed and in date.",
-          "Take one pouch out of the box. It is a mixed fruit juice drink.",
-          "Open the top of the pouch when you are ready to drink it.",
-          "Take the amount printed on the pack, and no more."
+          "Eat first: take it after a meal, not on an empty stomach. The fat in food helps your body absorb lutein, zeaxanthin and astaxanthin.",
+          "Tear and drink: open one 20 ml sachet and drink it from the pouch, or pour it into a cup. No mixing needed.",
+          "Keep it regular: it is made to be taken daily, not once in a while."
         ],
-        "amount": "",
-        "care": "Read the ingredients first if you have any allergies."
+        "amount": "Every day: 1 to 2 sachets, after meals. A box of 15 lasts about one to two weeks.\nChildren over 3: ask a doctor or pharmacist for the right amount for their age and weight.",
+        "care": "Ask a doctor first: if you are pregnant or breastfeeding, take prescription medicine (especially blood thinners), or have a health condition.\nAllergies: do not take it if you are allergic to berries or fruit juice, including wolfberry (goji), blackcurrant, strawberry, bilberry or blueberry.\nYour eyes: it does not replace eye treatment or glasses. If your sight changes suddenly or your eye hurts, get medical help right away.\nStorage: keep in a cool, dry place, away from direct sunlight and out of children's reach."
       },
       "slide": {
         "heading": "Nourish your focus on mind and eye wellness",
@@ -253,13 +260,14 @@
       "search": "mie triple stemcell stem cell miracle intense essence serum skincare",
       "howTo": {
         "steps": [
-          "Try a little on your inner arm first and wait a day.",
-          "Start with clean hands and clean, dry skin.",
-          "Lift off the clear cap and spray the essence onto your skin.",
-          "Put the cap back on after each use."
+          "Cleanse: wash your face and neck, pat dry, and apply toner if you use one.",
+          "Shake and spray: shake the bottle gently, close your eyes, and spray your face and neck from about 20 cm away.",
+          "Pat it in: pat or massage gently until it is absorbed. Do not wipe it off.",
+          "Moisturise: follow with your moisturizer, such as H2O Moisturizer.",
+          "In the morning, add sunscreen: the spray does not protect you from the sun."
         ],
-        "amount": "",
-        "care": "For skin only. Keep it out of your eyes, and stop using it if your skin feels sore or turns red."
+        "amount": "Twice a day: morning and night, after cleansing.\nDuring the day: spray again whenever your face feels dry.",
+        "care": "For skin only: keep your eyes, nose and mouth closed while you spray. If it gets in your eyes, rinse them well with clean water.\nTest it first: if you have sensitive skin, try a little on your inner arm and wait 24 hours.\nAllergies: do not use it if you have a wheat allergy. It contains wheat extract.\nYour skin: do not spray it on broken, burnt or irritated skin. Stop if you get redness, itching or swelling.\nStorage: keep it tightly capped in a cool, dry place, away from direct sunlight and out of children's reach."
       },
       "slide": {
         "heading": "Reveal a fresher-looking you",

@@ -34,7 +34,7 @@ export interface Product {
   summary: string;
   /** Only facts printed on the pack or supplied by the business. */
   facts: [label: string, value: string][];
-  /** `amount` stays empty until the business confirms it from the pack. Never guess it. */
+  /** `amount` and `care` hold one point per line. Leave `amount` empty until the business supplies it. Never guess it. */
   howTo: { steps: string[]; amount: string; care: string };
   /** Words beside the product in the home page opening. */
   slide: { heading: string; text: string };
