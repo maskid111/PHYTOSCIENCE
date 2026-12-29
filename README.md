@@ -22,9 +22,19 @@ Each save is stored in this repository and the site rebuilds itself in a few min
 If a save contains a mistake, such as a package with no products, the site stays as it was
 and the failed deployment's log on Vercel says what to fix.
 
-To sign in, each person needs a GitHub account that can write to this repository, and an
-access token: GitHub > Settings > Developer settings > Fine-grained tokens, this repository
-only, with Contents set to "Read and write". Treat the token like a password.
+Sign in with the email and password set on Vercel. `api/admin.js` checks them and passes the panel's
+saves on to GitHub, so the GitHub key never reaches the browser. It needs three settings under
+Settings > Environment Variables on Vercel, followed by a redeploy:
+
+| Name | Value |
+| --- | --- |
+| `ADMIN_EMAIL` | The email to sign in with |
+| `ADMIN_PASSWORD` | At least 12 characters, not used anywhere else |
+| `GITHUB_TOKEN` | A fine-grained GitHub token for this repository only, with Contents set to "Read and write" |
+
+To change the password, change it there and redeploy; everyone is then signed out. When the GitHub
+token expires, the login page says so: make a new one and replace `GITHUB_TOKEN`.
+The panel does not work with `astro dev` or `astro preview`, because `api/` only runs on Vercel.
 
 ## Publishing on Vercel
 

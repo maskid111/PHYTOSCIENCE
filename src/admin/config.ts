@@ -18,11 +18,14 @@ const address: Field = {
 export const config = (logo: string): CmsConfig => ({
   load_config_file: false,
   // No branch named, so it always saves to the repository's main (default) branch.
-  backend: { name: 'github', repo: 'maskid111/PHYTOSCIENCE', auth_methods: ['token'] },
+  // api_root is this site: api/admin.js checks the login and passes requests on to GitHub.
+  backend: { name: 'github', repo: 'maskid111/PHYTOSCIENCE', api_root: location.origin, auth_methods: ['token'] },
   app_title: 'Phytoscience admin',
   logo: { src: logo },
   media_folder: '/src/assets/packs',
   public_folder: '/src/assets/packs',
+  // Vercel refuses a save over 4.5 MB, and phone photos are often bigger, so they are shrunk first.
+  media_libraries: { default: { config: { max_file_size: 30_000_000, transformations: { raster_image: { format: 'webp', quality: 88, width: 1800, height: 1800 } } } } },
   collections: [
     {
       name: 'shop', label: 'Shop', icon: 'storefront',
