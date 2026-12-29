@@ -59,8 +59,11 @@ export const config = (logo: string): CmsConfig => ({
               {
                 name: 'howTo', label: 'How to use', widget: 'object', required: false, collapsed: true,
                 fields: [
+                  { name: 'intro', label: 'Introduction', widget: 'text', required: false },
                   { name: 'steps', label: 'Steps', label_singular: 'Step', widget: 'list', required: false, field: { name: 'step', label: 'Step', widget: 'string' }, hint: 'One short step each. Start with a title and a colon to make it bold, like "Drink water: have a full glass."' },
-                  { name: 'amount', label: 'How much, and when', widget: 'text', required: false, hint: 'One point per line. While it is empty, customers are told to follow the pack or ask you.' },
+                  { name: 'amountTitle', label: 'Heading for the amount', widget: 'string', required: false },
+                  { name: 'amount', label: 'How much, and when', widget: 'text', required: false, hint: 'One point per line. While it is empty, customers are told to follow the pack.' },
+                  { name: 'careTitle', label: 'Heading for the precautions', widget: 'string', required: false },
                   { name: 'care', label: 'Before you use it', widget: 'text', required: false, hint: 'Allergies, medicines and storage. One point per line.' },
                 ],
               },

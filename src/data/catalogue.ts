@@ -35,7 +35,7 @@ export interface Product {
   /** Only facts printed on the pack or supplied by the business. */
   facts: [label: string, value: string][];
   /** `amount` and `care` hold one point per line. Leave `amount` empty until the business supplies it. Never guess it. */
-  howTo: { steps: string[]; amount: string; care: string };
+  howTo: { intro: string; steps: string[]; amountTitle: string; amount: string; careTitle: string; care: string };
   /** Words beside the product in the home page opening. */
   slide: { heading: string; text: string };
   search: string;
@@ -68,7 +68,7 @@ interface RawProduct {
   name: string; id: string; group?: Maybe<string>; image?: Maybe<string>; gallery?: Maybe<string[]>; photo?: Maybe<boolean>; background?: Maybe<string>; shape?: Maybe<string>;
   price?: Maybe<number | string>; stock?: Maybe<string>; summary?: Maybe<string>; facts?: Maybe<{ label: string; value: string }[]>;
   unit?: Maybe<{ one?: Maybe<string>; many?: Maybe<string> }>; search?: Maybe<string>;
-  howTo?: Maybe<{ steps?: Maybe<string[]>; amount?: Maybe<string>; care?: Maybe<string> }>;
+  howTo?: Maybe<{ intro?: Maybe<string>; steps?: Maybe<string[]>; amountTitle?: Maybe<string>; careTitle?: Maybe<string>; amount?: Maybe<string>; care?: Maybe<string> }>;
   slide?: Maybe<{ heading?: Maybe<string>; text?: Maybe<string> }>;
 }
 interface RawPackage {
@@ -95,7 +95,7 @@ export const products: Product[] = (productData.products as RawProduct[]).map((p
   stock: stock(p.stock),
   summary: text(p.summary),
   facts: (p.facts ?? []).map((f): [string, string] => [f.label, f.value]),
-  howTo: { steps: (p.howTo?.steps ?? []).map(text).filter(Boolean), amount: text(p.howTo?.amount), care: text(p.howTo?.care) },
+  howTo: { intro: text(p.howTo?.intro), amountTitle: text(p.howTo?.amountTitle) || 'How much, and when', careTitle: text(p.howTo?.careTitle) || 'Before you use it', steps: (p.howTo?.steps ?? []).map(text).filter(Boolean), amount: text(p.howTo?.amount), care: text(p.howTo?.care) },
   slide: { heading: text(p.slide?.heading) || text(p.name), text: text(p.slide?.text) || text(p.summary) },
   search: `${p.name} ${p.search ?? ''}`.toLowerCase(),
 }));
