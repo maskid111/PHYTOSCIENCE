@@ -66,10 +66,11 @@ try {
   const n = await p.locator('[data-key=gallery] li').count();
   for (let i = n; i > 1; i--) await p.getByRole('button', { name: `Move photo ${i} earlier` }).click();
   await p.locator('[data-key=gallery]').scrollIntoViewIfNeeded(); await snap(p, 'a6-photos');
+  await p.getByText('Full description', { exact: true }).click(); await box(p, 'about.intro').fill('A brand new opening line.'); assert.equal(await p.locator('[data-key="about.sections"] .item').count(), 3);
   await p.getByText('How to use', { exact: true }).click(); await p.getByRole('button', { name: 'Add a step' }).click(); await p.keyboard.type('Enjoy: Tell a friend.');
   await save(p);
   const page = await text('/products/double-stemcell/');
-  for (const w of ['Double Stemcell Plus', '₦65,000', 'Tell a friend.', '/pictures/share-']) assert.ok(page.includes(w), w);
+  for (const w of ['Double Stemcell Plus', '₦65,000', 'Tell a friend.', 'A brand new opening line.', 'Acai Berry Extract:', '/pictures/share-']) assert.ok(page.includes(w), w);
   assert.ok((await text('/')).includes('/pictures/share-'), 'the new first photo is on the home page');
   const file = [...db.files].find(([k]) => k.startsWith('share-') && k.endsWith('.webp'))[1];
   assert.equal(file.body.subarray(8, 12).toString(), 'WEBP', 'a real picture was stored');

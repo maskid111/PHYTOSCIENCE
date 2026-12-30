@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import DeliveryCheck from '../../components/DeliveryCheck.astro';
 import { findItem, packagesWith, naira, href, count, stockText, contentsText } from '../../data/catalogue';
+import About from '../../components/About.astro';
 import HowTo from '../../components/HowTo.astro';
 import Slides from '../../components/Slides.astro';
 import { packImage, gallery } from '../../lib/images';
@@ -48,6 +49,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name,
         </div>
       </div>
     </div>
+    <About about={p.about} name={p.name} />
     {p.howTo.steps.length > 0 && <section class="use-one">
       <div class="sec-head"><h2>How to use {p.name}</h2></div>
       <HowTo product={p} />

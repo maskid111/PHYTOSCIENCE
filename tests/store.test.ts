@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { packages, products, packagesWith, saving, blocked, naira, contentsText, findItem, forBrowser, setCatalogue, type Package } from '../src/data/catalogue.ts';
 import { apply, defaults, fromRows, type Row } from '../src/data/content.ts';
-import { words, line } from '../src/lib/words.ts';
+import { words, line, described } from '../src/lib/words.ts';
 import { srcFor, srcset } from '../src/lib/pictures.ts';
 import { priceCart, pickList, orderMessage, waLink, nigerianPhone, orderRef } from '../src/lib/order.ts';
 import { store } from '../src/config.ts';
@@ -126,4 +126,14 @@ test('small things', () => {
   assert.equal(naira(4014100), '₦4,014,100');
   assert.match(store.whatsapp, /^234\d{10}$/);
   assert.match(orderRef(new Date('2026-12-24T10:00:00Z')), /^PSC-261224-[A-Z0-9]{4}$/);
+});
+
+test('every product and package has its long description, also when saved before those existed', () => {
+  const old = asRows().map((r) => { const { about, ...data } = r.data; return { ...r, data }; });
+  apply(fromRows(old));
+  for (const i of [...products, ...packages]) { assert.ok(i.about.intro.length > 60, i.id); assert.ok(i.about.sections.length >= 3, i.id); }
+  apply(fromRows(old.map((r) => (r.id === 'iiq-plus' ? { ...r, data: { ...r.data, about: { intro: '', sections: [] } } } : r))));
+  assert.equal(products.find((p) => p.id === 'iiq-plus')!.about.intro, '', 'emptied in the panel stays empty');
+  assert.equal(described('Key parts:\n\n- Apple: <b>good</b>\n- plain'), '<h3>Key parts</h3><ul><li><b>Apple:</b> &lt;b&gt;good&lt;/b&gt;</li><li>plain</li></ul>');
+  apply(defaults);
 });

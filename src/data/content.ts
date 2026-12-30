@@ -30,10 +30,17 @@ export function apply(next: Content) {
   setStore(next.store);
 }
 
+/** Items saved before long descriptions existed get the supplied one, until they are saved in the panel. */
+export function withAbout<T extends { collection: string; id: string; data: any }>(row: T): T {
+  if ((row.collection !== 'products' && row.collection !== 'packages') || row.data?.about !== undefined) return row;
+  const about = defaults[row.collection].find((x) => x.id === row.id)?.about;
+  return about ? { ...row, data: { ...row.data, about } } : row;
+}
+
 /** Database rows, already in display order, as content. No rows at all means the panel has not been opened yet. */
 export function fromRows(rows: Row[]): Content {
   if (!rows.length) return defaults;
-  const list = (name: string) => rows.filter((r) => r.collection === name).map((r) => ({ ...r.data, id: r.id, hidden: !r.visible }));
+  const list = (name: string) => rows.filter((r) => r.collection === name).map((r) => ({ ...withAbout(r).data, id: r.id, hidden: !r.visible }));
   const shown = (name: string) => list(name).filter((x) => !x.hidden);
   const setting = (id: string) => rows.find((r) => r.collection === 'settings' && r.id === id)?.data;
   const home = { ...defaults.home, ...setting('home') };

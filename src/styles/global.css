@@ -313,6 +313,9 @@ input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--green); 
 .faqs details::details-content { height: 0; overflow: clip; transition: height .35s var(--ease), content-visibility .35s allow-discrete; }
 .faqs details[open]::details-content { height: auto; }
 
+/* Long descriptions */
+.about-item { max-width: 44rem; padding-bottom: 56px; } .about-item > p { margin-bottom: 18px; } .about-text { display: grid; gap: 12px; padding-bottom: 22px; } .faqs .about-text p { padding: 0; } .about-text ul { display: grid; gap: 12px; } .about-text :is(p, li) { color: var(--mute); overflow-wrap: anywhere; } .about-text li { position: relative; padding-left: 18px; } .about-text li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--green-2); } .about-text b { color: var(--ink); font-weight: 620; } .about-text h3 { font: 650 1.0625rem var(--sans, inherit); margin-top: 8px; }
+
 /* Detail pages */
 .crumb { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; font-weight: 600; color: var(--green-2); text-decoration: none; }
 .detail { padding-bottom: 56px; display: grid; gap: 24px; }

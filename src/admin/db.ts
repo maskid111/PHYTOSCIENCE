@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_KEY, SUPABASE_URL } from '../lib/supabase.ts';
+import { withAbout } from '../data/content.ts';
 import saved from '../data/defaults.json' with { type: 'json' };
 
 const db = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storageKey: 'phyto-admin', detectSessionInUrl: false } });
@@ -43,7 +44,7 @@ export async function access(): Promise<'ok' | 'setup' | 'denied'> {
 export async function loadRows(): Promise<Row[]> {
   const read = async () => must(await db.from('entries').select('collection,id,position,visible,data').order('position').order('id').limit(1000)) as Row[];
   const rows = await read();
-  if (rows.length) return rows;
+  if (rows.length) return rows.map(withAbout);
   // First time: put everything already on the site into the database, all or nothing.
   const { pages, home, store, ...lists } = saved;
   const all: Row[] = Object.entries(lists).flatMap(([collection, items]) => (items as { id: string }[]).map(({ id, ...data }, position) => ({ collection, id, position, visible: true, data })));

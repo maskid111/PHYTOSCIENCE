@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import PackageCard from '../../components/PackageCard.astro';
 import DeliveryCheck from '../../components/DeliveryCheck.astro';
 import { findItem, packages, tiers, naira, href, count, contentsOf, contentsText, unitsIn, savingText, stockText } from '../../data/catalogue';
+import About from '../../components/About.astro';
 import Slides from '../../components/Slides.astro';
 import Pic from '../../components/Pic.astro';
 import { gallery, packagePhoto } from '../../lib/images';
@@ -57,6 +58,7 @@ const codesText = inTier.map((x) => x.code).join(inTier.length > 2 ? ', ' : ' an
           </div>
         </div>
       </div>
+      <About about={p!.about} name={p!.name} />
       {photos.length > 0 && <section class="look">
         <div class="sec-head"><h2>A closer look at what's inside</h2><p>Tap a picture to read more about that product.</p></div>
         <Slides label={`Products in ${p!.name}`} sizes="(min-width: 960px) 560px, 92vw" slides={photos} />

@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { described } from '../lib/words';
+import type { About } from '../data/catalogue';
+interface Props { about: About; name: string }
+const { about, name } = Astro.props;
+---
+{(about.intro || about.sections.length > 0) && (
+  <section class="about-item">
+    <div class="sec-head"><h2>About {name}</h2></div>
+    <Fragment set:html={described(about.intro)} />
+    {about.sections.length > 0 && <div class="faqs">{about.sections.map((s, i) => <details open={i === 0}><summary>{s.heading}<Icon name="down" size={20} /></summary><div class="about-text" set:html={described(s.text)} /></details>)}</div>}
+  </section>
+)}

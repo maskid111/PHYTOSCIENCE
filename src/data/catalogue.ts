@@ -39,8 +39,12 @@ export interface Product {
   howTo: { intro: string; steps: string[]; amountTitle: string; amount: string; careTitle: string; care: string };
   /** Words beside the product in the home page opening. */
   slide: { heading: string; text: string };
+  about: About;
   search: string;
 }
+
+/** The long description. Each section opens with a tap. */
+export interface About { intro: string; sections: { heading: string; text: string }[] }
 
 export interface Package {
   kind: 'package';
@@ -58,6 +62,7 @@ export interface Package {
   /** Photo of what is inside. Empty = a drawing made from the product pictures. */
   image: Picture | null;
   summary: string;
+  about: About;
 }
 
 export interface Tier { id: string; name: string; heading: string; intro: string }
@@ -65,6 +70,7 @@ export type Item = Product | Package;
 
 /** What the admin panel may save: optional boxes can be missing, empty or null. */
 type Maybe<T> = T | null | undefined;
+interface RawAbout { intro?: Maybe<string>; sections?: Maybe<{ heading?: Maybe<string>; text?: Maybe<string> }[]> }
 export interface RawProduct {
   hidden?: Maybe<boolean>;
   name: string; id: string; group?: Maybe<string>; image?: Maybe<Picture>; gallery?: Maybe<Picture[]>; photo?: Maybe<boolean>; background?: Maybe<string>; shape?: Maybe<string>;
@@ -72,13 +78,15 @@ export interface RawProduct {
   unit?: Maybe<{ one?: Maybe<string>; many?: Maybe<string> }>; search?: Maybe<string>;
   howTo?: Maybe<{ intro?: Maybe<string>; steps?: Maybe<string[]>; amountTitle?: Maybe<string>; careTitle?: Maybe<string>; amount?: Maybe<string>; care?: Maybe<string> }>;
   slide?: Maybe<{ heading?: Maybe<string>; text?: Maybe<string> }>;
+  about?: Maybe<RawAbout>;
 }
 export interface RawPackage {
   id: string; code: string; tier: string; price: number | string; stock?: Maybe<string>; promo?: Maybe<boolean>; promoEnds?: Maybe<string>;
-  image?: Maybe<Picture>; summary?: Maybe<string>; contents?: Maybe<{ product: string; qty: number | string }[]>;
+  image?: Maybe<Picture>; summary?: Maybe<string>; about?: Maybe<RawAbout>; contents?: Maybe<{ product: string; qty: number | string }[]>;
 }
 
 const text = (s: Maybe<string>) => (s ?? '').replace(/[<>"]/g, '').trim();
+const about = (a: Maybe<RawAbout>): About => ({ intro: a?.intro?.trim() ?? '', sections: (a?.sections ?? []).filter((s) => s?.heading?.trim() && s?.text?.trim()).map((s) => ({ heading: s.heading!.trim(), text: s.text! })) });
 const stock = (s: Maybe<string>): Stock => (s === 'in' || s === 'out' ? s : 'ask');
 const amount = (n: Maybe<number | string>) => (Number(n) > 0 ? Number(n) : null);
 
@@ -102,6 +110,7 @@ const toProduct = (p: RawProduct): Product => ({
   facts: (p.facts ?? []).filter((f) => f?.label && f?.value).map((f): [string, string] => [f.label, f.value]),
   howTo: { intro: text(p.howTo?.intro), amountTitle: text(p.howTo?.amountTitle) || 'How much, and when', careTitle: text(p.howTo?.careTitle) || 'Before you use it', steps: (p.howTo?.steps ?? []).map(text).filter(Boolean), amount: text(p.howTo?.amount), care: text(p.howTo?.care) },
   slide: { heading: text(p.slide?.heading) || text(p.name), text: text(p.slide?.text) || text(p.summary) },
+  about: about(p.about),
   search: `${p.name} ${p.search ?? ''}`.toLowerCase(),
 });
 
@@ -122,6 +131,7 @@ const toPackage = (p: RawPackage, levels: Tier[]): Package => {
     contents,
     image: p.image ?? null,
     summary: text(p.summary),
+    about: about(p.about),
   };
 };
 
@@ -154,7 +164,7 @@ export function setCatalogue(raw: RawCatalogue) {
 /** The part of the catalogue the cart, search and filters need. */
 export const forBrowser = (raw: RawCatalogue): RawCatalogue => ({
   products: raw.products.map(({ id, name, hidden, price, stock, summary, unit, search, shape }) => ({ id, name, hidden, price, stock, summary, unit, search, shape })),
-  packages: raw.packages.map(({ image, summary, ...p }) => p),
+  packages: raw.packages.map(({ image, summary, about, ...p }) => p),
   levels: raw.levels,
 });
 

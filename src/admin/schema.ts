@@ -58,6 +58,10 @@ export const kinds: Kind[] = [
         { key: 'image', label: 'Main picture', type: 'picture', hint: 'Used for small pictures and packages. A clear front view with no background looks best.' },
         { key: 'gallery', label: 'Slideshow photos', type: 'pictures', hint: 'Square photos work best. The first one is used most, and on the home page slides.' },
       ] },
+      { title: 'Full description', hint: 'Customers tap a section to open it. The first one is already open.', fields: [
+        { key: 'about.intro', label: 'Opening paragraph', type: 'long' },
+        { key: 'about.sections', label: 'Sections', type: 'list', one: 'section', name: (x) => x.heading, fields: [{ key: 'heading', label: 'Heading', type: 'text' }, { key: 'text', label: 'Text', type: 'long', hint: 'Start a line with "- " for a list. Words before the first ":" on a line are made bold.' }] },
+      ] },
       { title: 'Details', hint: 'Anything printed on the pack: pack size, ingredients, NAFDAC number.', fields: [
         { key: 'facts', label: 'Details', type: 'list', one: 'detail', name: (x) => x.label, fields: [{ key: 'label', label: 'Title', type: 'text' }, { key: 'value', label: 'Text', type: 'long' }] },
       ] },
@@ -80,7 +84,7 @@ export const kinds: Kind[] = [
         { key: 'photo', label: 'The main picture is a real photo', type: 'switch', hint: 'Turn off for a drawing. Customers are then told it is one.' },
       ] },
     ],
-    fresh: () => ({ name: '', price: null, stock: 'ask', summary: '', group: 'Nutrition', image: null, gallery: [], facts: [], howTo: { intro: '', steps: [], amountTitle: '', amount: '', careTitle: '', care: '' }, slide: { heading: '', text: '' }, unit: { one: 'pack', many: 'packs' }, search: '', shape: 'tall', background: '#eff6ea', photo: true }),
+    fresh: () => ({ name: '', price: null, stock: 'ask', summary: '', group: 'Nutrition', image: null, gallery: [], facts: [], about: { intro: '', sections: [] }, howTo: { intro: '', steps: [], amountTitle: '', amount: '', careTitle: '', care: '' }, slide: { heading: '', text: '' }, unit: { one: 'pack', many: 'packs' }, search: '', shape: 'tall', background: '#eff6ea', photo: true }),
     newId: (d) => slug(d.name),
     keep: (id, all) => {
       const inside = (all.packages ?? []).filter((p) => p.data.contents?.some((c: any) => c.product === id)).map((p) => packageName(p, all));
@@ -102,13 +106,17 @@ export const kinds: Kind[] = [
         { key: 'image', label: 'Picture', type: 'picture', hint: 'If empty, the site draws one from the product pictures.' },
       ] },
       { title: "What's inside", open: true, fields: [{ key: 'contents', label: 'Products and how many of each', type: 'contents', need: true }] },
-      { title: 'Promo and description', fields: [
+      { title: 'Full description', hint: 'If you change what is inside the package, update this too.', fields: [
+        { key: 'about.intro', label: 'Opening paragraph', type: 'long' },
+        { key: 'about.sections', label: 'Sections', type: 'list', one: 'section', name: (x) => x.heading, fields: [{ key: 'heading', label: 'Heading', type: 'text' }, { key: 'text', label: 'Text', type: 'long', hint: 'Start a line with "- " for a list. Words before the first ":" on a line are made bold.' }] },
+      ] },
+      { title: 'Promo and short description', fields: [
         { key: 'promo', label: 'This is a promo package', type: 'switch' },
         { key: 'promoEnds', label: 'Last day of the promo', type: 'date', hint: 'After this day it can no longer be ordered. Leave empty for no end date.', only: (d) => d.promo },
         { key: 'summary', label: 'Short description', type: 'long', hint: 'If empty, the site lists what is inside.' },
       ] },
     ],
-    fresh: () => ({ tier: '', code: '', price: null, stock: 'ask', promo: false, promoEnds: null, image: null, summary: '', contents: [] }),
+    fresh: () => ({ tier: '', code: '', price: null, stock: 'ask', promo: false, promoEnds: null, image: null, summary: '', about: { intro: '', sections: [] }, contents: [] }),
     newId: (d) => slug(`${d.tier}-${d.code}`),
     check: (d, all, id) => {
       if (!slug(d.code ?? '') || slug(d.code) !== d.code.toLowerCase()) return 'The package code can only use letters, numbers and dashes, like B1.';
