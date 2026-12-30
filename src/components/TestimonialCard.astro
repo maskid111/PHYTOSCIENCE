@@ -2,14 +2,82 @@
 import Pic from './Pic.astro';
 import type { Review } from '../data/content';
 import { href, products } from '../data/catalogue';
-interface Props { item: Review }
-const { item: t } = Astro.props;
+import { shortReview } from '../data/testimonials';
+import { fileFor } from '../lib/pictures';
+/** `short`: long reviews start folded, with a button to read the rest. */
+interface Props { item: Review; short?: boolean }
+const { item: t, short = false } = Astro.props;
 const product = products.find((p) => p.id === t.product);
+const text = t.text?.trim() ?? '';
+const start = short ? shortReview(text) : null;
+const shots = t.shots ?? [];
+const id = `${short ? 'home-' : ''}${t.id}`;
 ---
 <figure class="tcard">
-  <blockquote>{t.text.split(/\n\s*\n/).map((x) => <p>{x}</p>)}</blockquote>
+  <div class="tbody">
+    {shots.length > 0 && (
+      <div class:list={['tshots', { one: shots.length === 1 }]} data-shots data-title={`Chat with ${t.name}`}>
+        {shots.map((s, i) => (
+          <a href={fileFor(s, s.w)} data-w={s.w} data-h={s.h} hidden={i > 1} aria-label={`Open screenshot ${i + 1} from ${t.name}`}>
+            {i < 2 && <Pic src={s} alt="" sizes="(min-width: 960px) 360px, 80vw" />}
+            {i === 1 && shots.length > 2 && <b>+{shots.length - 2}</b>}
+          </a>
+        ))}
+        <span class="tshots-label" aria-hidden="true">Tap to read the chat</span>
+      </div>
+    )}
+    {text && (
+      <blockquote>
+        {start && <p data-short>{start}</p>}
+        <div id={id} class="tfull" hidden={!!start}>{text.split(/\n\s*\n/).map((x) => <p>{x}</p>)}</div>
+        {start && <button type="button" class="link" data-unfold={id} aria-expanded="false" aria-controls={id} aria-label={`Read the full review from ${t.name}`}>Read the full review</button>}
+      </blockquote>
+    )}
+  </div>
   <figcaption>
     {t.photo ? <Pic src={t.photo} alt="" sizes="52px" width={52} height={52} /> : <i aria-hidden="true">{t.name.trim()[0].toUpperCase()}</i>}
     <span><b>{t.name}</b>{t.place && <small>{t.place}</small>}{product && <small>Bought <a href={href(product)}>{product.name}</a></small>}</span>
   </figcaption>
 </figure>
+<script>
+  // Long reviews unfold in place.
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-unfold]');
+    if (!b) return;
+    const card = b.closest('.tcard')!;
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    b.textContent = open ? 'Show less' : 'Read the full review';
+    b.setAttribute('aria-label', b.getAttribute('aria-label')!.replace(/^.*(?= from )/, open ? 'Show less of the review' : 'Read the full review'));
+    document.getElementById(b.dataset.unfold!)!.hidden = !open;
+    card.querySelector<HTMLElement>('[data-short]')!.hidden = open;
+    card.classList.toggle('open', open);
+    if (!open) card.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+
+  // Screenshots open large enough to read. Without this script the links open the picture itself.
+  let viewer: HTMLDialogElement | undefined;
+  document.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-shots] a');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const set = link.closest<HTMLElement>('[data-shots]')!;
+    if (!viewer) {
+      viewer = document.createElement('dialog');
+      viewer.className = 'sheet-full chat';
+      viewer.innerHTML = '<div class="sheet-head"><h2></h2><button class="ico" data-close aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="chat-in"></div>';
+      document.body.append(viewer);
+    }
+    viewer.querySelector('h2')!.textContent = set.dataset.title!;
+    const pictures = [...set.querySelectorAll('a')].map((a, i) => {
+      const img = new Image(Number(a.dataset.w), Number(a.dataset.h));
+      img.alt = `Screenshot ${i + 1} of the chat`;
+      img.src = a.href;
+      return img;
+    });
+    viewer.querySelector('.chat-in')!.replaceChildren(...pictures);
+    viewer.showModal();
+    const at = [...set.querySelectorAll('a')].indexOf(link);
+    if (at > 0) pictures[at].scrollIntoView(); else viewer.scrollTop = 0;
+  });
+</script>

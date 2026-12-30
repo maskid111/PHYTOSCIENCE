@@ -106,6 +106,20 @@ try {
   const shop = await text('/shop/'); assert.ok(shop.indexOf('/products/crystal-cell/') < shop.indexOf('/products/double-stemcell/'));
   await d.goto(base + '/admin/#/reviews/+new'); await box(d, 'name').fill('Test Person'); await box(d, 'text').fill('It arrived in two days.'); await box(d, 'product').selectOption('iiq-plus'); await snap(d, 'b2-review'); await save(d);
   assert.ok((await text('/')).includes('It arrived in two days.')); assert.ok((await text('/testimonials/')).includes('Test Person'));
+  // A long review with a screenshot: shortened on the home page, opened by a tap.
+  const long = 'Ordering was easy and the packs came well wrapped. '.repeat(12) + 'The very last words.';
+  await d.goto(base + '/admin/#/reviews/+new'); await box(d, 'name').fill('Long Writer');
+  await d.locator('.savebar .btn').click(); await d.getByText('Type their words or add a screenshot.').waitFor();
+  assert.ok(await box(d, 'home').isChecked(), 'on the home page unless switched off');
+  await box(d, 'text').fill(long); await d.locator('[data-key=shots] input[type=file]').setInputFiles([process.env.CHAT ?? 'public/share.jpg', 'public/share.jpg', 'public/share.jpg']); await d.waitForFunction(() => document.querySelectorAll('[data-key=shots] li').length === 3 && !document.querySelector('.busy')); await snap(d, 'b4-review'); await save(d);
+  await text('/'); const h = await open(390, 844); await h.goto(base + '/'); const card = h.locator('.tcard', { hasText: 'Long Writer' }); await card.scrollIntoViewIfNeeded();
+  assert.ok(!(await card.getByText('The very last words.').isVisible())); await h.waitForTimeout(300); await snap(h, 'c1-home');
+  await card.getByRole('button').click(); assert.ok(await card.getByText('The very last words.').isVisible()); await snap(h, 'c2-open'); await card.getByRole('button').click(); assert.ok(!(await card.getByText('The very last words.').isVisible()));
+  await card.locator('.tshots a').first().click(); assert.equal(await h.locator('.chat-in img').count(), 3); await h.waitForTimeout(500); await snap(h, 'c3-chat'); await h.locator('.chat [data-close]').click(); await h.locator('.chat').waitFor({ state: 'hidden' });
+  await h.goto(base + '/testimonials/'); assert.ok(await h.getByText('The very last words.').isVisible()); assert.ok(await h.evaluate(() => document.documentElement.scrollWidth <= 390)); await h.setViewportSize({ width: 1280, height: 860 }); await h.goto(base + '/'); await h.locator('.tcard').first().scrollIntoViewIfNeeded(); await h.waitForTimeout(300); await snap(h, 'c4-wide');
+  await box(d, 'home').click(); await save(d); assert.ok(!(await text('/')).includes('Long Writer')); assert.ok((await text('/testimonials/')).includes('Long Writer'));
+  await d.goto(base + '/admin/#/reviews'); await d.getByText('Not on the home page').waitFor();
+  console.log('ok   long review, screenshots, home page switch');
   await d.click('.side [data-nav=home]'); await d.getByText('Package chooser').click(); await snap(d, 'b3-home');
   await d.locator('.item[open] [role=switch]').click(); await d.getByRole('button', { name: 'Move Reviews up' }).click(); await box(d, 'welcome.heading').fill('Brand new heading'); await save(d);
   const home = await text('/'); assert.ok(home.includes('Brand new heading') && !home.includes('Not sure which package')); assert.ok(home.indexOf('It arrived in two days.') < home.indexOf('More about us'));

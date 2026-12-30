@@ -10,7 +10,11 @@ import type { Picture } from '../lib/pictures.ts';
 import { SUPABASE_URL, SUPABASE_KEY } from '../lib/supabase.ts';
 
 export interface Page { title: string; intro: string; sections: { heading: string; text: string }[] }
-export interface Review { id: string; name: string; place?: string | null; text: string; product?: string | null; photo?: Picture | null }
+export interface Review { id: string; name: string; place?: string | null; text?: string; product?: string | null; photo?: Picture | null;
+  /** Screenshots of the chat with the customer. */
+  shots?: Picture[] | null;
+  /** Shown on the home page unless switched off. */
+  home?: boolean }
 export interface Faq { id: string; question: string; answer: string }
 export interface HomeSection { id: string; show: boolean; heading: string; text: string; steps?: { title: string; text: string }[] }
 export interface Home { welcome: { show: boolean; image: Picture | null; heading: string; text: string }; slider: string[]; sections: HomeSection[] }
@@ -38,7 +42,7 @@ export function fromRows(rows: Row[]): Content {
     products: list('products'),
     packages: shown('packages'),
     levels: list('levels'),
-    reviews: shown('reviews').filter((r) => r.name?.trim() && r.text?.trim()),
+    reviews: shown('reviews').filter((r) => r.name?.trim() && (r.text?.trim() || r.shots?.length)),
     faqs: shown('faqs').filter((f) => f.question?.trim() && f.answer?.trim()),
     pages,
     // A section added to the site later still appears, at the end.

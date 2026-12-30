@@ -64,7 +64,7 @@ export function field(f: Field, data: any, cx: Context): HTMLElement {
       return wrap(s);
     }
     case 'switch': {
-      const i = h('input', { ...aria, type: 'checkbox', role: 'switch', checked: value() ?? false, onchange: () => put(i.checked) });
+      const i = h('input', { ...aria, type: 'checkbox', role: 'switch', checked: value() ?? f.on ?? false, onchange: () => put(i.checked) });
       return h('div', { class: 'field' }, h('label', { class: 'switch' }, h('span', {}, f.label), i), hint);
     }
     case 'colour': {

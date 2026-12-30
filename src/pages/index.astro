@@ -14,7 +14,8 @@ import { isLight, type Picture } from '../lib/pictures';
 import { packImage, packagePhoto, gallery } from '../lib/images';
 import { line, words } from '../lib/words';
 import { groups } from '../data/catalogue';
-const { home, reviews } = content;
+const { home } = content;
+const reviews = content.reviews.filter((r) => r.home !== false);
 const edge = (p: Picture) => ({ a: p.a, b: p.b, light: isLight(p) });
 /** Products with photos open the page, each in the colours of its own first photo. */
 const shot = products.filter((p) => gallery(p).length);
@@ -136,7 +137,7 @@ const levels = tiers.map((t) => {
     <section class="sec" style="padding-top:0">
       <div class="wrap">
         <div class="sec-head side"><h2>{x.heading}</h2><a class="link" href="/testimonials/">See all</a></div>
-        <Row label="Testimonials" class="row-t">{reviews.slice(0, 8).map((t) => <TestimonialCard item={t} />)}</Row>
+        <Row label="Testimonials" class="row-t">{reviews.map((t) => <TestimonialCard item={t} short />)}</Row>
         <a class="btn btn-soft tleave" href={waLink(reviewMessage)} target="_blank" rel="noopener">Leave a review</a>
       </div>
     </section>
