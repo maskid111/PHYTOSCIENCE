@@ -5,7 +5,7 @@ import { field, get, uploads } from './form.ts';
 import { kinds, singles, type Kind, type Rows } from './schema.ts';
 import { emblem, srcFor } from '../lib/pictures.ts';
 import { naira } from '../data/catalogue.ts';
-import { shortReview } from '../data/testimonials.ts';
+import { reviewText } from '../data/testimonials.ts';
 import { SUPABASE_URL } from '../lib/supabase.ts';
 import setupSql from '../../supabase/setup.sql?raw';
 
@@ -152,7 +152,7 @@ function preview(k: Kind, d: any): HTMLElement | null {
   const price = d.price > 0 ? naira(Number(d.price)) : k.id === 'products' ? 'Price on request' : 'No price yet';
   if (k.id === 'products') return h('div', { class: 'look' }, pic(d.gallery?.[0] ?? d.image), h('b', {}, d.name || 'Product name'), h('strong', {}, price), h('p', {}, d.summary), h('span', { class: 'fake' }, d.stock === 'out' ? 'Out of stock' : d.price > 0 ? 'Add to cart' : 'Ask for price'));
   if (k.id === 'packages') return h('div', { class: 'look' }, pic(d.image), h('b', {}, k.title(d, all)), h('strong', {}, price), h('ul', {}, all.products.flatMap((p) => { const q = Number(d.contents?.find((c: any) => c.product === p.id)?.qty ?? 0); return q ? [h('li', {}, `${q} ${q === 1 ? p.data.unit?.one || 'pack' : p.data.unit?.many || 'packs'} ${p.data.name}`)] : []; })), h('span', { class: 'fake' }, d.stock === 'out' ? 'Out of stock' : 'Add to cart'));
-  if (k.id === 'reviews') return h('div', { class: 'look quote' }, d.shots?.[0] && h('img', { class: 'chat-shot', src: srcFor(d.shots[0], 480), alt: '' }), (d.text || !d.shots?.length) && h('p', {}, shortReview(d.text ?? '') ?? (d.text || 'Their words')), shortReview(d.text ?? '') && h('u', {}, 'Read the full review'), h('b', {}, d.name || 'Name'), h('small', {}, d.place));
+  if (k.id === 'reviews') { const all = reviewText(d.text).replace(/\s+/g, ' '); const long = all.length > 170; return h('div', { class: 'look quote' }, d.shots?.[0] && h('img', { class: 'chat-shot', src: srcFor(d.shots[0], 480), alt: '' }), (d.text || !d.shots?.length) && h('p', {}, long ? `${all.slice(0, 170).replace(/\s+\S*$/, '')}…` : all || 'Their words'), long && h('u', {}, 'Read the full review'), h('b', {}, d.name || 'Name'), h('small', {}, d.place)); }
   return null;
 }
 

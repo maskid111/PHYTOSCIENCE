@@ -138,7 +138,7 @@ const levels = tiers.map((t) => {
     <section class="sec" style="padding-top:0">
       <div class="wrap">
         <div class="sec-head side"><h2>{x.heading}</h2><a class="link" href="/testimonials/">See all</a></div>
-        <Row label="Testimonials" class="row-t">{reviews.map((t) => <TestimonialCard item={t} short />)}</Row>
+        <Row label="Reviews" class="row-t">{reviews.map((t) => <TestimonialCard item={t} />)}</Row>
         <a class="btn btn-soft tleave" href={waLink(reviewMessage)} target="_blank" rel="noopener">Leave a review</a>
       </div>
     </section>

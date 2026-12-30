@@ -237,7 +237,7 @@ input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--green); 
 .sec-head.side { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; max-width: none; } .side .link { flex: none; margin-bottom: -8px; }
 .row-x { position: relative; }
 .row-track { display: grid; grid-auto-flow: column; grid-auto-columns: var(--col); gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scroll-padding-inline: var(--gut); }
-.row-track::-webkit-scrollbar { display: none; } .row-track > * { scroll-snap-align: start; min-width: 0; }
+.row-track::-webkit-scrollbar { display: none; } .row-track > * { scroll-snap-align: start; min-width: 0; } @media (hover: none) { .row-track:focus-visible { outline: 0; } }
 .row-x .slides-nav { top: 34%; } .row-x .slides-nav[hidden] { display: none; }
 .row-p, .row-u { --col: 42%; } .row-k { --col: 66%; }
 .pic img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 22px; margin-bottom: 12px; }
@@ -255,11 +255,12 @@ input[type='checkbox'] { width: 22px; height: 22px; accent-color: var(--green); 
 .row-t { --col: 84%; } .tgrid { display: grid; gap: 16px; margin-top: 30px; } .tell { margin-top: 32px; max-width: 36rem; } .tell h2 { font-size: 1.5rem; } .tleave { margin-top: 20px; }
 @media (min-width: 640px) { .row-t { --col: 46%; } .tgrid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 960px) { .row-t { --col: calc((100% - 44px) / 3); } .tgrid { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
-.tbody { display: grid; gap: 16px; align-content: start; min-width: 0; } .tfull { display: grid; gap: 10px; white-space: pre-line; } .tcard blockquote .link { justify-self: start; margin-block: -6px -10px; padding: 0; text-decoration: underline; text-underline-offset: 5px; }
-.row-track:has(> .tcard.open) { align-items: start; }
-.tshots { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .tshots.one { grid-template-columns: 1fr; } .tshots a { position: relative; display: block; height: 220px; border-radius: 14px; overflow: clip; border: 1px solid var(--line); background: #fff; } .tshots img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.tbody { display: grid; gap: 16px; min-width: 0; } .tcard blockquote .link { justify-self: start; margin-block: -6px -10px; padding: 0; text-decoration: underline; text-underline-offset: 5px; }
+/* A picture takes the room of seven lines, so a card with one and a card without line up. */
+.tstart { --lines: 6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines); line-clamp: var(--lines); overflow: hidden; } .tcard:has(.tshots) .tstart { --lines: 4; } :is(.row-t, .tgrid):has(.tshots) .tcard:not(:has(.tshots)) .tstart { --lines: 11; } .tstart.big { font: 400 1.375rem/1.4 var(--serif); color: var(--green); } .tcard blockquote:has(.big) { align-content: center; }
+.tshots { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-height: 9.85rem; } .tshots.one { grid-template-columns: 1fr; } .tshots a { position: relative; display: block; border-radius: 14px; overflow: clip; border: 1px solid var(--line); background: #fff; } .tshots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .tshots a b { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(6 40 30 / .55); color: #fff; font-size: 1.5rem; } .tshots-label { position: absolute; left: 50%; bottom: 12px; translate: -50%; padding: 8px 14px; border-radius: 99px; background: var(--green); color: #fff; font-size: .9rem; font-weight: 620; white-space: nowrap; pointer-events: none; }
-.chat h2 { font-size: 1.25rem; overflow-wrap: anywhere; } .chat .sheet-head { z-index: 1; flex: none; } .chat-in { display: grid; justify-items: center; gap: 16px; padding: 16px var(--gut) 32px; background: var(--mist); flex: 1; align-content: start; } .chat-in img { width: 100%; max-width: 460px; height: auto; border-radius: 12px; scroll-margin-top: 84px; }
+.viewer h2 { font-size: 1.25rem; overflow-wrap: anywhere; } .viewer .sheet-head { z-index: 1; flex: none; } .viewer-in { display: grid; justify-items: center; gap: 16px; padding: 16px var(--gut) 32px; background: var(--mist); flex: 1; align-content: start; } .viewer-in img { width: 100%; max-width: 460px; height: auto; border-radius: 12px; scroll-margin-top: 84px; } .viewer-text { width: 100%; max-width: 40rem; display: grid; gap: 14px; line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere; }
 
 /* How to use */
 .howto { display: grid; gap: 20px; }

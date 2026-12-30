@@ -2,35 +2,33 @@
 import Pic from './Pic.astro';
 import type { Review } from '../data/content';
 import { href, products } from '../data/catalogue';
-import { shortReview } from '../data/testimonials';
+import { reviewText } from '../data/testimonials';
 import { fileFor } from '../lib/pictures';
-/** `short`: long reviews start folded, with a button to read the rest. */
-interface Props { item: Review; short?: boolean }
-const { item: t, short = false } = Astro.props;
+/** One review. Cards side by side keep one height; the rest of a long review opens in a window. */
+interface Props { item: Review }
+const { item: t } = Astro.props;
 const product = products.find((p) => p.id === t.product);
-const text = t.text?.trim() ?? '';
-const start = short ? shortReview(text) : null;
+const text = reviewText(t.text);
 const shots = t.shots ?? [];
-const id = `${short ? 'home-' : ''}${t.id}`;
 ---
-<figure class="tcard">
+<figure class="tcard" data-review={`Review from ${t.name}`}>
   <div class="tbody">
     {shots.length > 0 && (
-      <div class:list={['tshots', { one: shots.length === 1 }]} data-shots data-title={`Chat with ${t.name}`}>
+      <div class:list={['tshots', { one: shots.length === 1 }]} data-shots>
         {shots.map((s, i) => (
-          <a href={fileFor(s, s.w)} data-w={s.w} data-h={s.h} hidden={i > 1} aria-label={`Open screenshot ${i + 1} from ${t.name}`}>
+          <a href={fileFor(s, s.w)} data-w={s.w} data-h={s.h} hidden={i > 1} aria-label={`See picture ${i + 1} from ${t.name}`}>
             {i < 2 && <Pic src={s} alt="" sizes="(min-width: 960px) 360px, 80vw" />}
             {i === 1 && shots.length > 2 && <b>+{shots.length - 2}</b>}
           </a>
         ))}
-        <span class="tshots-label" aria-hidden="true">Tap to read the chat</span>
+        <span class="tshots-label" aria-hidden="true">Tap to see {shots.length > 1 ? 'pictures' : 'picture'}</span>
       </div>
     )}
     {text && (
       <blockquote>
-        {start && <p data-short>{start}</p>}
-        <div id={id} class="tfull" hidden={!!start}>{text.split(/\n\s*\n/).map((x) => <p>{x}</p>)}</div>
-        {start && <button type="button" class="link" data-unfold={id} aria-expanded="false" aria-controls={id} aria-label={`Read the full review from ${t.name}`}>Read the full review</button>}
+        <p class:list={['tstart', { big: text.length < 90 && !shots.length }]}>{text.replace(/\s+/g, ' ').slice(0, 700)}</p>
+        {text.length > 100 && <button type="button" class="link" data-read aria-label={`Read the full review from ${t.name}`}>Read the full review</button>}
+        {text.length > 100 && <div hidden data-full>{text.split(/\n\s*\n/).map((x) => <p>{x}</p>)}</div>}
       </blockquote>
     )}
   </div>
@@ -40,44 +38,45 @@ const id = `${short ? 'home-' : ''}${t.id}`;
   </figcaption>
 </figure>
 <script>
-  // Long reviews unfold in place.
-  document.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-unfold]');
-    if (!b) return;
-    const card = b.closest('.tcard')!;
-    const open = b.getAttribute('aria-expanded') !== 'true';
-    b.setAttribute('aria-expanded', String(open));
-    b.textContent = open ? 'Show less' : 'Read the full review';
-    b.setAttribute('aria-label', b.getAttribute('aria-label')!.replace(/^.*(?= from )/, open ? 'Show less of the review' : 'Read the full review'));
-    document.getElementById(b.dataset.unfold!)!.hidden = !open;
-    card.querySelector<HTMLElement>('[data-short]')!.hidden = open;
-    card.classList.toggle('open', open);
-    if (!open) card.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  });
+  // The button only shows when there is more to read than the card holds.
+  const fit = new ResizeObserver((all) => { for (const { target: p } of all) { const b = p.parentElement!.querySelector<HTMLElement>('[data-read]'); if (b) b.hidden = p.scrollHeight <= p.clientHeight + 2 && p.textContent!.length < 700; } });
+  document.querySelectorAll('.tstart').forEach((p) => fit.observe(p));
 
-  // Screenshots open large enough to read. Without this script the links open the picture itself.
+  // Reviews and their pictures open large enough to read. Without this script the links open the picture itself.
   let viewer: HTMLDialogElement | undefined;
   document.addEventListener('click', (e) => {
-    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-shots] a');
-    if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const from = e.target as HTMLElement;
+    const link = from.closest<HTMLAnchorElement>('[data-shots] a');
+    const read = from.closest<HTMLElement>('[data-read]');
+    if ((!link && !read) || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    const set = link.closest<HTMLElement>('[data-shots]')!;
+    const card = from.closest<HTMLElement>('[data-review]')!;
     if (!viewer) {
       viewer = document.createElement('dialog');
-      viewer.className = 'sheet-full chat';
-      viewer.innerHTML = '<div class="sheet-head"><h2></h2><button class="ico" data-close aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="chat-in"></div>';
+      viewer.className = 'sheet-full viewer';
+      viewer.innerHTML = '<div class="sheet-head"><h2></h2><button class="ico" data-close aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="viewer-in"></div>';
       document.body.append(viewer);
     }
-    viewer.querySelector('h2')!.textContent = set.dataset.title!;
-    const pictures = [...set.querySelectorAll('a')].map((a, i) => {
+    viewer.querySelector('h2')!.textContent = card.dataset.review!;
+    const links = [...card.querySelectorAll<HTMLAnchorElement>('[data-shots] a')];
+    const pictures = links.map((a, i) => {
       const img = new Image(Number(a.dataset.w), Number(a.dataset.h));
-      img.alt = `Screenshot ${i + 1} of the chat`;
+      img.alt = `Picture ${i + 1} sent with this review`;
       img.src = a.href;
       return img;
     });
-    viewer.querySelector('.chat-in')!.replaceChildren(...pictures);
+    const words = document.createElement('div');
+    words.className = 'viewer-text';
+    if (read) {
+      words.append(...[...card.querySelector('[data-full]')!.children].map((p) => p.cloneNode(true)));
+      const note = document.createElement('p');
+      note.className = 'note';
+      note.textContent = 'A personal experience. Our products are not medicines and do not replace treatment.';
+      words.append(note);
+    }
+    viewer.querySelector('.viewer-in')!.replaceChildren(...(read ? [words] : []), ...pictures);
     viewer.showModal();
-    const at = [...set.querySelectorAll('a')].indexOf(link);
+    const at = link ? links.indexOf(link) : 0;
     if (at > 0) pictures[at].scrollIntoView(); else viewer.scrollTop = 0;
   });
 </script>

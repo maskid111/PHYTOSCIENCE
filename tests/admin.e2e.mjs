@@ -111,14 +111,16 @@ try {
   // A long review with a screenshot: shortened on the home page, opened by a tap.
   const long = 'Ordering was easy and the packs came well wrapped. '.repeat(12) + 'The very last words.';
   await d.goto(base + '/admin/#/reviews/+new'); await box(d, 'name').fill('Long Writer');
-  await d.locator('.savebar .btn').click(); await d.getByText('Type their words or add a screenshot.').waitFor();
+  await d.locator('.savebar .btn').click(); await d.getByText('Type their words or add a picture.').waitFor();
   assert.ok(await box(d, 'home').isChecked(), 'on the home page unless switched off');
   await box(d, 'text').fill(long); await d.locator('[data-key=shots] input[type=file]').setInputFiles([process.env.CHAT ?? 'public/share.jpg', 'public/share.jpg', 'public/share.jpg']); await d.waitForFunction(() => document.querySelectorAll('[data-key=shots] li').length === 3 && !document.querySelector('.busy')); await snap(d, 'b4-review'); await save(d);
   await text('/'); const h = await open(390, 844); await h.goto(base + '/'); const card = h.locator('.tcard', { hasText: 'Long Writer' }); await card.scrollIntoViewIfNeeded();
-  assert.ok(!(await card.getByText('The very last words.').isVisible())); await h.waitForTimeout(300); await snap(h, 'c1-home');
-  await card.getByRole('button').click(); assert.ok(await card.getByText('The very last words.').isVisible()); await snap(h, 'c2-open'); await card.getByRole('button').click(); assert.ok(!(await card.getByText('The very last words.').isVisible()));
-  await card.locator('.tshots a').first().click(); assert.equal(await h.locator('.chat-in img').count(), 3); await h.waitForTimeout(500); await snap(h, 'c3-chat'); await h.locator('.chat [data-close]').click(); await h.locator('.chat').waitFor({ state: 'hidden' });
-  await h.goto(base + '/testimonials/'); assert.ok(await h.getByText('The very last words.').isVisible()); assert.ok(await h.evaluate(() => document.documentElement.scrollWidth <= 390)); await h.setViewportSize({ width: 1280, height: 860 }); await h.goto(base + '/'); await h.locator('.tcard').first().scrollIntoViewIfNeeded(); await h.waitForTimeout(300); await snap(h, 'c4-wide');
+  assert.ok(await card.locator('.tstart').evaluate((p) => p.scrollHeight > p.clientHeight + 20), 'long review is shortened'); await h.waitForTimeout(300); await snap(h, 'c1-home');
+  await card.getByRole('button').click(); await h.locator('.viewer').getByText('The very last words.').waitFor(); await h.waitForTimeout(500); await snap(h, 'c2-open'); await h.locator('.viewer [data-close]').click(); await h.locator('.viewer').waitFor({ state: 'hidden' });
+  const sizes = await h.$$eval('.row-t .tcard', (c) => c.map((x) => x.offsetHeight)); assert.ok(sizes.length > 1 && new Set(sizes).size === 1 && sizes[0] < 480, `review cards ${sizes}`);
+  assert.ok(await h.getByText('Tap to see pictures').isVisible());
+  await card.locator('.tshots a').first().click(); assert.equal(await h.locator('.viewer-in img').count(), 3); await h.waitForTimeout(500); await snap(h, 'c3-chat'); await h.locator('.viewer [data-close]').click(); await h.locator('.viewer').waitFor({ state: 'hidden' });
+  await h.goto(base + '/'); await h.click('.burger'); await h.locator('#menu').getByRole('link', { name: 'Reviews' }).click(); await h.waitForURL('**/testimonials/'); assert.ok(await h.locator('.tcard', { hasText: 'Long Writer' }).isVisible()); assert.ok(await h.evaluate(() => document.documentElement.scrollWidth <= 390)); await h.setViewportSize({ width: 1280, height: 860 }); await h.goto(base + '/'); await h.locator('.tcard').first().scrollIntoViewIfNeeded(); await h.waitForTimeout(300); await snap(h, 'c4-wide');
   await box(d, 'home').click(); await save(d); assert.ok(!(await text('/')).includes('Long Writer')); assert.ok((await text('/testimonials/')).includes('Long Writer'));
   await d.goto(base + '/admin/#/reviews'); await d.getByText('Not on the home page').waitFor();
   console.log('ok   long review, screenshots, home page switch');
