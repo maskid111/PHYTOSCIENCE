@@ -1,11 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Prose from '../components/Prose.astro';
+import { content } from '../data/content';
+import { line } from '../lib/words';
 import DeliveryCheck from '../components/DeliveryCheck.astro';
+const page = content.pages['delivery'];
 ---
 <Layout title="Delivery in Nigeria" description="How delivery fees and arrival times are confirmed before you pay.">
   <div class="wrap page narrow">
-    <h1>Delivery</h1>
-    <p>Fees depend on your area and the size of your order, so we confirm them with you before you pay.</p>
-    <div class="prose"><p>Send your order and we will reply on WhatsApp with the fee and an estimated arrival. You see the full total before paying. If the estimate changes after dispatch, we will contact you.</p></div><div style="margin-top:26px"><DeliveryCheck /></div>
+    <h1>{page.title}</h1>
+    <p set:html={line(page.intro)} />
+    <Prose page={page} />
+    <div style="margin-top:26px"><DeliveryCheck /></div>
   </div>
 </Layout>

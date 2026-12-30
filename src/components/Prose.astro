@@ -1,0 +1,7 @@
+---
+import type { Page } from '../data/content';
+import { words } from '../lib/words';
+interface Props { page: Page }
+const parts = Astro.props.page.sections.filter((s) => s.heading?.trim() || s.text?.trim());
+---
+{parts.length > 0 && <div class="prose">{parts.map((s) => <>{s.heading?.trim() && <h2>{s.heading}</h2>}<Fragment set:html={words(s.text)} /></>)}</div>}

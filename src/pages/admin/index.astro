@@ -1,88 +1,20 @@
 ---
-import icon from '../../assets/art/emblem.png';
+export const prerender = true;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
     <title>Phytoscience admin</title>
     <link rel="icon" href="/favicon-96.png" type="image/png" />
-    <style>
-      body { margin: 0; }
-      #login { box-sizing: border-box; min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 24px; background: #eff6ea; color: #063e2e; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
-      #login[hidden] { display: none; }
-      #login h1 { margin: 4px 0 0; font-size: 1.5rem; }
-      #login p { margin: 0; }
-      form { box-sizing: border-box; display: grid; gap: 16px; width: min(360px, calc(100vw - 48px)); margin-top: 16px; padding: 24px; background: #fff; border-radius: 16px; text-align: left; }
-      label { display: grid; gap: 6px; font-weight: 600; }
-      input { box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid #7f978c; border-radius: 10px; font: inherit; font-weight: 400; color: inherit; background: #fff; }
-      .show { display: flex; align-items: center; gap: 10px; font-weight: 400; min-height: 32px; }
-      .show input { width: 20px; height: 20px; accent-color: #063e2e; }
-      button { height: 50px; border: 0; border-radius: 999px; background: #063e2e; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-      button:disabled { opacity: .65; cursor: default; }
-      :focus-visible { outline: 3px solid #7fb800; outline-offset: 2px; }
-      #problem { color: #a3180c; font-weight: 600; }
-      #problem:empty { display: none; }
-    </style>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
-  <body data-logo={icon.src}>
-    <main id="login" hidden>
-      <img src={icon.src} alt="" width="84" height="84" style="object-fit:contain" />
-      <h1>Phytoscience admin</h1>
-      <p>Log in to edit the site.</p>
-      <form>
-        <label>Email<input name="email" type="email" autocomplete="username" required /></label>
-        <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
-        <label class="show"><input type="checkbox" />Show password</label>
-        <p id="problem" role="alert"></p>
-        <button>Log in</button>
-      </form>
-    </main>
-    <script>
-      import { config } from '../../admin/config.ts';
-      const USER = 'sveltia-cms.user';
-      const login = document.querySelector<HTMLElement>('#login')!;
-      const form = login.querySelector('form')!;
-      const problem = login.querySelector('#problem')!;
-      const button = form.querySelector('button')!;
-      const password = form.elements.namedItem('password') as HTMLInputElement;
-
-      const openPanel = async () => {
-        // The real key stays on the server. The panel only needs to believe someone is signed in.
-        localStorage.setItem(USER, JSON.stringify({ backendName: 'github', token: 'held-by-the-server' }));
-        // The panel empties this entry when someone signs out or the session ends. Go back to our login then.
-        const save = Storage.prototype.setItem;
-        Storage.prototype.setItem = function (key, value) {
-          save.call(this, key, value);
-          if (key === USER && value === '{}') fetch('/api/logout', { method: 'POST' }).finally(() => location.replace('/admin/'));
-        };
-        const { default: CMS } = await import('@sveltia/cms');
-        login.remove();
-        CMS.init({ config: config(document.body.dataset.logo!) });
-      };
-
-      form.querySelector('.show input')!.addEventListener('change', (e) => { password.type = (e.target as HTMLInputElement).checked ? 'text' : 'password'; });
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        problem.textContent = '';
-        button.disabled = true;
-        button.textContent = 'Logging in…';
-        try {
-          const answer = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
-          if (answer.ok) return await openPanel();
-          problem.textContent = (await answer.json()).error;
-        } catch {
-          problem.textContent = 'Could not log in. Check your internet and try again.';
-        }
-        button.disabled = false;
-        button.textContent = 'Log in';
-      });
-
-      const session = await fetch('/api/session').then((r) => r.json()).catch(() => null);
-      if (session?.signedIn) await openPanel();
-      else { localStorage.removeItem(USER); login.hidden = false; }
-    </script>
+  <body>
+    <div id="admin"></div>
+    <noscript>The admin panel needs JavaScript.</noscript>
+    <script>import '../../admin/app.ts';</script>
   </body>
 </html>

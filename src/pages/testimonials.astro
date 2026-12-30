@@ -2,15 +2,18 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import TestimonialCard from '../components/TestimonialCard.astro';
-import { testimonials, reviewMessage } from '../data/testimonials';
+import { reviewMessage } from '../data/testimonials';
+import { content } from '../data/content';
 import { waLink } from '../lib/order';
-const any = testimonials.length > 0;
+const { reviews } = content;
+const page = content.pages.testimonials;
+const any = reviews.length > 0;
 ---
 <Layout title="Testimonials" description="What customers say about ordering from Phytoscience Stem Cell Therapy, in their own words." noindex={!any}>
   <div class="wrap page">
-    <h1>{any ? 'What our customers say' : 'Tell us how it went'}</h1>
-    <p class="lede">{any ? 'In their own words, shared with their permission.' : 'Bought from us? Tell us about your order, the delivery and the product. With your permission, we will share it here.'}</p>
-    {any && <div class="tgrid">{testimonials.map((t) => <TestimonialCard item={t} />)}</div>}
+    <h1>{any ? page.title : 'Tell us how it went'}</h1>
+    <p class="lede">{any ? page.intro : 'Bought from us? Tell us about your order, the delivery and the product. With your permission, we will share it here.'}</p>
+    {any && <div class="tgrid">{reviews.map((t) => <TestimonialCard item={t} />)}</div>}
     <div class="ask tell">
       {any && <><h2>Bought from us?</h2><p>Tell us about your order, the delivery and the product.</p></>}
       <a class="btn btn-wa" href={waLink(reviewMessage)} target="_blank" rel="noopener"><Icon name="whatsapp" size={22} />Leave a review on WhatsApp</a>

@@ -1,0 +1,1404 @@
+{
+ "products": [
+  {
+   "name": "Double Stemcell",
+   "id": "double-stemcell",
+   "group": "Nutrition",
+   "image": {
+    "url": "/pictures/double-stemcell",
+    "ext": "webp",
+    "w": 1164,
+    "h": 582,
+    "a": "#3f3e39",
+    "b": "#364f2b"
+   },
+   "gallery": [
+    {
+     "url": "/pictures/double-stemcell-1",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#460712",
+     "b": "#330309"
+    },
+    {
+     "url": "/pictures/double-stemcell-2",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#e7d1bd",
+     "b": "#edddcd"
+    },
+    {
+     "url": "/pictures/double-stemcell-4",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    },
+    {
+     "url": "/pictures/double-stemcell-3",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#849143",
+     "b": "#695e2e"
+    },
+    {
+     "url": "/pictures/double-stemcell-5",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    },
+    {
+     "url": "/pictures/double-stemcell-6",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#b5acac",
+     "b": "#aaae8b"
+    },
+    {
+     "url": "/pictures/double-stemcell-7",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#bab6b5",
+     "b": "#c4c1c1"
+    }
+   ],
+   "photo": true,
+   "background": "#4b0d1a",
+   "shape": "wide",
+   "price": 60000,
+   "stock": "ask",
+   "summary": "A fruit blend featuring Swiss apple and Burgundy grape extracts.",
+   "facts": [
+    {
+     "label": "Pack size",
+     "value": "14 sachets of 1,200 mg"
+    },
+    {
+     "label": "Features",
+     "value": "Swiss apple and Burgundy grape extracts"
+    },
+    {
+     "label": "Type",
+     "value": "Nutrition"
+    }
+   ],
+   "unit": {
+    "one": "pack",
+    "many": "packs"
+   },
+   "search": "double stem cell doublestemcell apple grape ds",
+   "howTo": {
+    "intro": "To use Phytoscience Double Stem Cell, pour the powder directly under your tongue on an empty stomach, allow it to dissolve completely, and follow it with plenty of water.",
+    "steps": [
+     "Take on an empty stomach: Consume the sachet first thing in the morning before breakfast for optimal absorption.",
+     "Pour under the tongue: Open one 1200mg sachet and empty the entire powder directly beneath your tongue (sublingual administration).",
+     "Let it dissolve: Keep the powder under your tongue until it melts completely into your saliva—do not swallow it immediately or chew it. (Alternatively, the powder can be mixed into pure water or a drink, though sublingual intake is standard).",
+     "Drink plenty of water: Once the powder has fully dissolved and been swallowed, drink a full glass of water and stay well-hydrated throughout the day."
+    ],
+    "amountTitle": "Recommended Dosage",
+    "amount": "Standard maintenance: Take 1 sachet daily (one pack of 14 sachets lasts two weeks).\nInitial intensive phase: Some product instructions suggest taking 2 sachets per day (one in the morning and one at night on an empty stomach) for the first two weeks before dropping to 1 sachet daily.",
+    "careTitle": "Important Precautions & Storage",
+    "care": "Medical guidance: Consult a doctor before use if you are pregnant, breastfeeding, taking prescription medications, or managing a chronic health condition. Do not use this supplement as a substitute for prescribed medical treatment.\nDietary & allergy checks: Avoid the product if you have allergies to apples, grapes, or berries. Because the powder is largely carbohydrate-based, individuals with diabetes should account for each sachet in their daily carb intake.\nStorage: Keep the sachets in a cool, dry place below 30°C, away from direct sunlight and out of children's reach."
+   },
+   "slide": {
+    "heading": "Discover the power of plant-based nutrition",
+    "text": "Are you looking for an addition to your wellness routine? Double Stemcell features plant stem cell extracts from Swiss green apples and Burgundy grapes, complemented by blueberry and acai."
+   }
+  },
+  {
+   "name": "Crystal Cell",
+   "id": "crystal-cell",
+   "group": "Nutrition",
+   "image": {
+    "url": "/pictures/crystal-cell",
+    "ext": "webp",
+    "w": 513,
+    "h": 960,
+    "a": "#a2a6a4",
+    "b": "#3c6458"
+   },
+   "gallery": [
+    {
+     "url": "/pictures/crystal-cell-1",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#3c0105",
+     "b": "#5e010a"
+    },
+    {
+     "url": "/pictures/crystal-cell-2",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#a59e68",
+     "b": "#d9bda2"
+    },
+    {
+     "url": "/pictures/crystal-cell-3",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    },
+    {
+     "url": "/pictures/crystal-cell-4",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#b1a980",
+     "b": "#d8bfac"
+    },
+    {
+     "url": "/pictures/crystal-cell-5",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    },
+    {
+     "url": "/pictures/crystal-cell-6",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#f1cfc8",
+     "b": "#e4b9b1"
+    },
+    {
+     "url": "/pictures/crystal-cell-7",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    },
+    {
+     "url": "/pictures/crystal-cell-8",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#c4c5cb",
+     "b": "#cbccd1"
+    }
+   ],
+   "photo": true,
+   "background": "#d3482f",
+   "shape": "tall",
+   "price": 60000,
+   "stock": "ask",
+   "summary": "A blend featuring tomato extract, packed in sachets inside a pouch.",
+   "facts": [
+    {
+     "label": "Pack size",
+     "value": "14 sachets of 1,250 mg"
+    },
+    {
+     "label": "Features",
+     "value": "Tomato extract"
+    },
+    {
+     "label": "Type",
+     "value": "Nutrition"
+    }
+   ],
+   "unit": {
+    "one": "pack",
+    "many": "packs"
+   },
+   "search": "crystalcell crystal cell tomato cc",
+   "howTo": {
+    "intro": "Like Double Stem Cell, Phytoscience Crystal Cell is taken sublingually (under the tongue) on an empty stomach, followed by plenty of water.",
+    "steps": [
+     "Take on an empty stomach: Consume the sachet first thing in the morning before eating or drinking anything else to maximize absorption.",
+     "Pour under the tongue: Open one 1,250 mg sachet and empty the entire powder directly underneath your tongue.",
+     "Allow it to dissolve: Hold the powder under your tongue until it dissolves completely in your saliva rather than swallowing or chewing it immediately.",
+     "Drink plenty of water: After the powder has fully melted and been swallowed, drink a full glass of water and maintain high water intake throughout the day."
+    ],
+    "amountTitle": "Recommended Dosage",
+    "amount": "Standard daily serving: Take 1 sachet per day (one pouch of 14 sachets provides a two-week supply).\nFollow label guidance: Always check the specific serving instructions printed on your pouch and avoid exceeding the recommended daily amount unless advised by a healthcare professional.",
+    "careTitle": "Important Precautions & Storage",
+    "care": "Allergies & sugar content: Do not use this supplement if you are allergic to tomatoes, grapes, apples, or berries. Each sachet contains dextrose and fruit powders (roughly 1 g of sugar), so individuals managing diabetes should factor it into their daily carbohydrate intake.\nMedical guidance: Consult a doctor before use if you are pregnant, breastfeeding, taking prescription medications, or managing a chronic medical condition. Do not use it to replace prescribed medical treatments.\nSun protection: Although marketed for skin support, Crystal Cell is a food supplement and does not replace topical sunscreen outdoors.\nStorage: Store the pouches in a cool, dry place away from direct sunlight and out of the reach of children."
+   },
+   "slide": {
+    "heading": "Let your wellness routine shine",
+    "text": "Crystal Cell features tomato-derived phytoene and phytofluene, alongside plant extracts and antioxidant-rich berries."
+   }
+  },
+  {
+   "name": "Snowphyll Forte",
+   "id": "snowphyll-forte",
+   "group": "Nutrition",
+   "image": {
+    "url": "/pictures/snowphyll-forte",
+    "ext": "webp",
+    "w": 1188,
+    "h": 516,
+    "a": "#5e98aa",
+    "b": "#3594a6"
+   },
+   "gallery": [
+    {
+     "url": "/pictures/snowphyll-forte-1",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#8fbfdf",
+     "b": "#83badf"
+    },
+    {
+     "url": "/pictures/snowphyll-forte-2",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#b3a26c",
+     "b": "#e1b38b"
+    },
+    {
+     "url": "/pictures/snowphyll-forte-3",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#bfdfec",
+     "b": "#b6ddeb"
+    },
+    {
+     "url": "/pictures/snowphyll-forte-4",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#b0bf74",
+     "b": "#8fa821"
+    },
+    {
+     "url": "/pictures/snowphyll-forte-5",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    },
+    {
+     "url": "/pictures/snowphyll-forte-6",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    },
+    {
+     "url": "/pictures/snowphyll-forte-7",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#e9eef1"
+    },
+    {
+     "url": "/pictures/snowphyll-forte-8",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#b9d6e8",
+     "b": "#b5d3e6"
+    }
+   ],
+   "photo": true,
+   "background": "#c4e6f4",
+   "shape": "wide",
+   "price": 60000,
+   "stock": "ask",
+   "summary": "A botanical drink mix with wheat grass, chlorophyll and snow algae.",
+   "facts": [
+    {
+     "label": "Pack size",
+     "value": "15 sachets of 3,000 mg"
+    },
+    {
+     "label": "Features",
+     "value": "Wheat grass, chlorophyll and snow algae"
+    },
+    {
+     "label": "Type",
+     "value": "Nutrition"
+    }
+   ],
+   "unit": {
+    "one": "pack",
+    "many": "packs"
+   },
+   "search": "snowphyll snow phyll snowphyl chlorophyll algae sf",
+   "howTo": {
+    "intro": "Unlike Double Stem Cell, which is placed under the tongue, Phytoscience Snowphyll Forte is mixed into water and taken as a drink.",
+    "steps": [
+     "Measure your water: Pour cool or room-temperature plain water into a glass or bottle. Avoid hot water, as heat can degrade the botanical extracts.",
+     "Dissolve the powder: Empty a sachet of Snowphyll Forte into the water.",
+     "Mix and drink fresh: Stir or shake well until the powder dissolves completely and the drink turns bright green, then drink it right away.",
+     "Stay hydrated: Drink plenty of additional water throughout the day to support digestion and cleansing."
+    ],
+    "amountTitle": "Usage & Timing",
+    "amount": "Best time to take it: You can drink it at any time of day, though many people prefer taking it in the morning or between meals for a refreshing boost.\nAdhere to guidelines: Follow the product labeling and consult with a healthcare professional regarding appropriate usage amounts.",
+    "careTitle": "Important Precautions & Side Effects",
+    "care": "Harmless color changes: Because of the high chlorophyll content, the drink may temporarily tint your tongue or turn your stools green—this is normal and harmless.\nSun sensitivity: Chlorophyll can increase sensitivity to sunlight in some individuals; wear sun protection if spending extended time outdoors.\nAllergies & medications: Avoid this supplement if you have a wheat allergy or celiac disease (it contains wheatgrass). Consult a doctor before use if you are pregnant, breastfeeding, under 18, taking blood thinners, or managing diabetes.\nStorage: Keep the carton in a cool, dry place away from direct sunlight."
+   },
+   "slide": {
+    "heading": "A fresh perspective on everyday wellness",
+    "text": "Inspired by nature, Snowphyll Forte combines snow algae, chlorophyll and wheatgrass in a distinctive nutritional formula."
+   }
+  },
+  {
+   "name": "iiQ Plus",
+   "id": "iiq-plus",
+   "group": "Nutrition",
+   "image": {
+    "url": "/pictures/iiq-plus",
+    "ext": "webp",
+    "w": 775,
+    "h": 1138,
+    "a": "#0f4138",
+    "b": "#063e2e"
+   },
+   "gallery": [
+    {
+     "url": "/pictures/iiq-plus-1",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#2d033d",
+     "b": "#67367d"
+    },
+    {
+     "url": "/pictures/iiq-plus-2",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#88902f",
+     "b": "#ddbea5"
+    },
+    {
+     "url": "/pictures/iiq-plus-3",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    },
+    {
+     "url": "/pictures/iiq-plus-4",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#a9a95b",
+     "b": "#655329"
+    },
+    {
+     "url": "/pictures/iiq-plus-5",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    },
+    {
+     "url": "/pictures/iiq-plus-6",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    },
+    {
+     "url": "/pictures/iiq-plus-7",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#d3bbe6",
+     "b": "#dcc5f0"
+    },
+    {
+     "url": "/pictures/iiq-plus-8",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    }
+   ],
+   "photo": true,
+   "background": "#dcd0fa",
+   "shape": "tall",
+   "price": 100000,
+   "stock": "ask",
+   "summary": "A mixed fruit juice drink with lutein, zeaxanthin and goji berry.",
+   "facts": [
+    {
+     "label": "Pack size",
+     "value": "15 sachets of 20 ml"
+    },
+    {
+     "label": "Features",
+     "value": "Lutein, zeaxanthin and goji berry"
+    },
+    {
+     "label": "Type",
+     "value": "Nutrition"
+    }
+   ],
+   "unit": {
+    "one": "box",
+    "many": "boxes"
+   },
+   "search": "iiq iq plus iiqplus juice lutein goji",
+   "howTo": {
+    "intro": "Unlike the other Phytoscience health and wellness products that are taken on an empty stomach or mixed into water, Phytoscience IIQ Plus is a ready-to-drink liquid sachet taken directly after a meal.",
+    "steps": [
+     "Eat a meal first: Take IIQ Plus after eating rather than on an empty stomach. Dietary fats from your food help your body absorb the fat-soluble carotenoids (lutein, zeaxanthin, and astaxanthin) in the drink.",
+     "Tear and drink directly: Open one 20 ml liquid sachet and drink the berry juice directly from the pouch, or pour it into a cup. No mixing or water dilution is required.",
+     "Take consistently: The product is formulated for regular daily intake rather than occasional use."
+    ],
+    "amountTitle": "Recommended Dosage",
+    "amount": "Standard daily serving: Take 1 to 2 sachets per day after meals. One box contains 15 sachets, which lasts roughly 1 to 2 weeks depending on your daily serving.\nChildren's use: While marketed for both adults and children over 3 years old, the packaging does not list exact milligram amounts per sachet, so confirm the right serving size for a child's age and weight with a doctor or pharmacist.",
+    "careTitle": "Important Precautions & Storage",
+    "care": "Medical & medication checks: Speak with a doctor before use if you are pregnant, breastfeeding, taking prescription medications (especially blood thinners, as phosphatidylserine may interact with them), or managing a chronic condition.\nAllergies: Avoid this product if you are allergic to berries or fruit juices, including wolfberry (goji), blackcurrant, strawberry, bilberry, or blueberry.\nEye health care: This supplement is meant for general nutritional support and does not replace prescribed eye treatments, corrective lenses, or urgent medical care if you experience sudden vision changes or eye pain.\nStorage: Keep the sachets in a cool, dry place away from direct sunlight and out of children's reach."
+   },
+   "slide": {
+    "heading": "Nourish your focus on mind and eye wellness",
+    "text": "This juice beverage features lutein, zeaxanthin and wolfberry, alongside other selected ingredients."
+   }
+  },
+  {
+   "name": "Miracle Intense Essence",
+   "id": "triple-stemcell-miracle-intense-essence",
+   "group": "Skincare",
+   "image": {
+    "url": "/pictures/miracle-intense-essence",
+    "ext": "webp",
+    "w": 564,
+    "h": 960,
+    "a": "#555651",
+    "b": "#6b3639"
+   },
+   "gallery": [
+    {
+     "url": "/pictures/miracle-intense-essence-1",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#270108",
+     "b": "#420311"
+    },
+    {
+     "url": "/pictures/miracle-intense-essence-2",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#e5b7af",
+     "b": "#f0c4bc"
+    },
+    {
+     "url": "/pictures/miracle-intense-essence-3",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    },
+    {
+     "url": "/pictures/miracle-intense-essence-4",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#d4caa3",
+     "b": "#d2ab96"
+    },
+    {
+     "url": "/pictures/miracle-intense-essence-5",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    },
+    {
+     "url": "/pictures/miracle-intense-essence-6",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#f4f3f7",
+     "b": "#f5f5f9"
+    },
+    {
+     "url": "/pictures/miracle-intense-essence-7",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#dedee0",
+     "b": "#e2e2e4"
+    },
+    {
+     "url": "/pictures/miracle-intense-essence-8",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#989ca5",
+     "b": "#b7bac4"
+    }
+   ],
+   "photo": true,
+   "background": "#f3d9d8",
+   "shape": "tall",
+   "price": 100000,
+   "stock": "ask",
+   "summary": "A topical skincare essence in the Triple Stemcell range.",
+   "facts": [
+    {
+     "label": "Range",
+     "value": "Triple Stemcell"
+    },
+    {
+     "label": "Size",
+     "value": "100 ml (3.3 fl oz)"
+    },
+    {
+     "label": "Type",
+     "value": "Skincare, for use on skin only"
+    }
+   ],
+   "unit": {
+    "one": "bottle",
+    "many": "bottles"
+   },
+   "search": "mie triple stemcell stem cell miracle intense essence serum skincare",
+   "howTo": {
+    "intro": "Unlike the oral supplements in the lineup, Phytoscience Triple Stemcell Miracle Intense Essence is a topical facial spray applied directly to clean skin after cleansing and before moisturizing.",
+    "steps": [
+     "Cleanse your skin: Wash your face and neck thoroughly, gently pat dry, and apply a toner if you use one.",
+     "Shake and mist evenly: Shake the 100 ml bottle gently, close your eyes, and spray the essence evenly across your face and neck from about 20 cm away.",
+     "Pat until absorbed: Gently pat or massage the mist into your skin until it absorbs completely rather than wiping it off.",
+     "Lock in moisture: Follow with your regular moisturizer (such as Triple Stemcell H2O Moisturizer) to seal in hydration.",
+     "Apply sunscreen during the day: If using the essence in the morning, finish your routine with a broad-spectrum sunscreen, as the mist does not provide sun protection."
+    ],
+    "amountTitle": "Usage Frequency",
+    "amount": "Twice daily routine: Apply every morning and night after cleansing.\nMidday refresh: You can also mist it over your skin during the day whenever your face feels dry or needs a quick refresh.",
+    "careTitle": "Important Precautions & Storage",
+    "care": "External use only: Keep your eyes, nose, and mouth closed while spraying. If any liquid gets into your eyes, rinse them thoroughly with clean water.\nPatch test & allergies: Test a small amount on your inner arm and wait 24 hours before full facial application if you have sensitive skin. Avoid use if you have a wheat allergy, as the formula contains wheat extract.\nSkin condition: Do not apply the spray to broken, burnt, or irritated skin, and discontinue use if redness, itching, or swelling develops.\nStorage: Keep the bottle tightly capped in a cool, dry place away from direct sunlight and out of children's reach."
+   },
+   "slide": {
+    "heading": "Reveal a fresher-looking you",
+    "text": "Give your skincare routine fresh appeal with this spray-on essence, featuring three plant stem cell extracts, DermCom and hyaluronic acid."
+   }
+  },
+  {
+   "name": "H2O Moisturizer",
+   "id": "triple-stemcell-h2o-moisturizer",
+   "group": "Skincare",
+   "image": {
+    "url": "/pictures/h2o-moisturizer",
+    "ext": "webp",
+    "w": 898,
+    "h": 960,
+    "a": "#464d46",
+    "b": "#573233"
+   },
+   "gallery": [
+    {
+     "url": "/pictures/h2o-moisturizer-1",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#c7dde3",
+     "b": "#97bcc6"
+    },
+    {
+     "url": "/pictures/h2o-moisturizer-2",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#3d010a",
+     "b": "#520913"
+    },
+    {
+     "url": "/pictures/h2o-moisturizer-3",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#e7d9c9",
+     "b": "#e2d2c5"
+    },
+    {
+     "url": "/pictures/h2o-moisturizer-4",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#cbbd9b",
+     "b": "#ba8f6e"
+    },
+    {
+     "url": "/pictures/h2o-moisturizer-5",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    },
+    {
+     "url": "/pictures/h2o-moisturizer-6",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#fefefe",
+     "b": "#fefefe"
+    },
+    {
+     "url": "/pictures/h2o-moisturizer-7",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#d9dde6",
+     "b": "#dde0e9"
+    },
+    {
+     "url": "/pictures/h2o-moisturizer-8",
+     "ext": "webp",
+     "w": 1254,
+     "h": 1254,
+     "a": "#7b797b",
+     "b": "#97959a"
+    }
+   ],
+   "photo": true,
+   "background": "#f3d9d8",
+   "shape": "square",
+   "price": null,
+   "stock": "ask",
+   "summary": "A moisturising gel in the Triple Stemcell skincare range.",
+   "facts": [
+    {
+     "label": "Range",
+     "value": "Triple Stemcell"
+    },
+    {
+     "label": "Type",
+     "value": "Skincare, for use on skin only"
+    }
+   ],
+   "unit": {
+    "one": "bottle",
+    "many": "bottles"
+   },
+   "search": "h2o h20 triple stemcell stem cell moisturizer moisturiser gel skincare cream",
+   "howTo": {
+    "steps": [
+     "Try a little on your inner arm first and wait a day.",
+     "Start with clean hands and clean, dry skin.",
+     "Smooth the gel gently over your skin.",
+     "Close the bottle after each use."
+    ],
+    "amount": "",
+    "care": "For skin only. Keep it out of your eyes, and stop using it if your skin feels sore or turns red."
+   },
+   "slide": {
+    "heading": "Hydration that feels like a refresh",
+    "text": "Treat your skin to a lightweight, water-inspired moisturizing gel, formulated with selected plant stem cell extracts."
+   }
+  }
+ ],
+ "packages": [
+  {
+   "id": "bronze-b1",
+   "code": "B1",
+   "tier": "bronze",
+   "price": 159850,
+   "stock": "ask",
+   "promo": false,
+   "promoEnds": null,
+   "summary": "Two packs of Double Stemcell and one of Snowphyll Forte. Prefer Crystal Cell? Bronze B2 is the same price.",
+   "contents": [
+    {
+     "product": "double-stemcell",
+     "qty": 2
+    },
+    {
+     "product": "snowphyll-forte",
+     "qty": 1
+    }
+   ],
+   "image": {
+    "url": "/pictures/package-b1",
+    "ext": "webp",
+    "w": 1280,
+    "h": 735,
+    "a": "#fbf2e9",
+    "b": "#cda183"
+   }
+  },
+  {
+   "id": "bronze-b2",
+   "code": "B2",
+   "tier": "bronze",
+   "price": 159850,
+   "stock": "ask",
+   "promo": false,
+   "promoEnds": null,
+   "summary": "Two packs of Crystal Cell and one of Snowphyll Forte. Prefer Double Stemcell? Bronze B1 is the same price.",
+   "contents": [
+    {
+     "product": "crystal-cell",
+     "qty": 2
+    },
+    {
+     "product": "snowphyll-forte",
+     "qty": 1
+    }
+   ],
+   "image": {
+    "url": "/pictures/package-b2",
+    "ext": "webp",
+    "w": 1280,
+    "h": 735,
+    "a": "#fbf2e9",
+    "b": "#cda183"
+   }
+  },
+  {
+   "id": "silver-s1",
+   "code": "S1",
+   "tier": "silver",
+   "price": 288100,
+   "stock": "ask",
+   "promo": false,
+   "promoEnds": null,
+   "summary": "Four packs of Crystal Cell, plus one each of Double Stemcell and Snowphyll Forte.",
+   "contents": [
+    {
+     "product": "double-stemcell",
+     "qty": 1
+    },
+    {
+     "product": "crystal-cell",
+     "qty": 4
+    },
+    {
+     "product": "snowphyll-forte",
+     "qty": 1
+    }
+   ],
+   "image": {
+    "url": "/pictures/package-s1",
+    "ext": "webp",
+    "w": 1280,
+    "h": 707,
+    "a": "#f5f5f2",
+    "b": "#bfbcbe"
+   }
+  },
+  {
+   "id": "silver-s2",
+   "code": "S2",
+   "tier": "silver",
+   "price": 288100,
+   "stock": "ask",
+   "promo": false,
+   "promoEnds": null,
+   "summary": "Four packs of Crystal Cell and two of Snowphyll Forte.",
+   "contents": [
+    {
+     "product": "crystal-cell",
+     "qty": 4
+    },
+    {
+     "product": "snowphyll-forte",
+     "qty": 2
+    }
+   ],
+   "image": {
+    "url": "/pictures/package-s2",
+    "ext": "webp",
+    "w": 1280,
+    "h": 740,
+    "a": "#f5f5f5",
+    "b": "#bfbcbe"
+   }
+  },
+  {
+   "id": "gold-g1",
+   "code": "G1",
+   "tier": "gold",
+   "price": 1387600,
+   "stock": "ask",
+   "promo": false,
+   "promoEnds": null,
+   "summary": "Choose this mix if you want Double Stemcell, Crystal Cell and Snowphyll Forte without iiQ Plus.",
+   "contents": [
+    {
+     "product": "double-stemcell",
+     "qty": 4
+    },
+    {
+     "product": "crystal-cell",
+     "qty": 22
+    },
+    {
+     "product": "snowphyll-forte",
+     "qty": 4
+    }
+   ],
+   "image": {
+    "url": "/pictures/package-g1",
+    "ext": "webp",
+    "w": 1280,
+    "h": 699,
+    "a": "#f9f3dd",
+    "b": "#d6b78f"
+   }
+  },
+  {
+   "id": "gold-g2",
+   "code": "G2",
+   "tier": "gold",
+   "price": 1590100,
+   "stock": "ask",
+   "promo": true,
+   "promoEnds": null,
+   "summary": "Mostly Crystal Cell, with Snowphyll Forte and iiQ Plus. No Double Stemcell in this one.",
+   "contents": [
+    {
+     "product": "crystal-cell",
+     "qty": 26
+    },
+    {
+     "product": "snowphyll-forte",
+     "qty": 6
+    },
+    {
+     "product": "iiq-plus",
+     "qty": 2
+    }
+   ],
+   "image": {
+    "url": "/pictures/package-g2",
+    "ext": "webp",
+    "w": 1280,
+    "h": 699,
+    "a": "#f9f3dd",
+    "b": "#d6b78f"
+   }
+  },
+  {
+   "id": "gold-g3",
+   "code": "G3",
+   "tier": "gold",
+   "price": 1590100,
+   "stock": "ask",
+   "promo": true,
+   "promoEnds": null,
+   "summary": "The G2 mix with four Crystal Cell packs swapped for Double Stemcell.",
+   "contents": [
+    {
+     "product": "double-stemcell",
+     "qty": 4
+    },
+    {
+     "product": "crystal-cell",
+     "qty": 22
+    },
+    {
+     "product": "snowphyll-forte",
+     "qty": 6
+    },
+    {
+     "product": "iiq-plus",
+     "qty": 2
+    }
+   ],
+   "image": {
+    "url": "/pictures/package-g3",
+    "ext": "webp",
+    "w": 1280,
+    "h": 679,
+    "a": "#f3eccc",
+    "b": "#d7b790"
+   }
+  },
+  {
+   "id": "jnr-platinum-j1",
+   "code": "J1",
+   "tier": "jnr-platinum",
+   "price": 2124100,
+   "stock": "ask",
+   "promo": true,
+   "promoEnds": null,
+   "summary": "Mostly Crystal Cell: 32 packs, against six of Double Stemcell. J2 reverses those counts.",
+   "contents": [
+    {
+     "product": "double-stemcell",
+     "qty": 6
+    },
+    {
+     "product": "crystal-cell",
+     "qty": 32
+    },
+    {
+     "product": "snowphyll-forte",
+     "qty": 6
+    },
+    {
+     "product": "iiq-plus",
+     "qty": 2
+    }
+   ],
+   "image": {
+    "url": "/pictures/package-j1",
+    "ext": "webp",
+    "w": 1280,
+    "h": 712,
+    "a": "#f3f3f3",
+    "b": "#8a9db3"
+   }
+  },
+  {
+   "id": "jnr-platinum-j2",
+   "code": "J2",
+   "tier": "jnr-platinum",
+   "price": 2124100,
+   "stock": "ask",
+   "promo": true,
+   "promoEnds": null,
+   "summary": "Mostly Double Stemcell: 32 packs, against six of Crystal Cell. J1 reverses those counts.",
+   "contents": [
+    {
+     "product": "double-stemcell",
+     "qty": 32
+    },
+    {
+     "product": "crystal-cell",
+     "qty": 6
+    },
+    {
+     "product": "snowphyll-forte",
+     "qty": 6
+    },
+    {
+     "product": "iiq-plus",
+     "qty": 2
+    }
+   ],
+   "image": {
+    "url": "/pictures/package-j2",
+    "ext": "webp",
+    "w": 1280,
+    "h": 712,
+    "a": "#f3f3f3",
+    "b": "#8a9db3"
+   }
+  },
+  {
+   "id": "platinum-p1",
+   "code": "P1",
+   "tier": "platinum",
+   "price": 3621100,
+   "stock": "ask",
+   "promo": true,
+   "promoEnds": null,
+   "summary": "Thirty packs of Double Stemcell and twenty of Crystal Cell, with Snowphyll Forte and iiQ Plus.",
+   "contents": [
+    {
+     "product": "double-stemcell",
+     "qty": 30
+    },
+    {
+     "product": "crystal-cell",
+     "qty": 20
+    },
+    {
+     "product": "snowphyll-forte",
+     "qty": 8
+    },
+    {
+     "product": "iiq-plus",
+     "qty": 4
+    }
+   ],
+   "image": {
+    "url": "/pictures/package-p1",
+    "ext": "webp",
+    "w": 1280,
+    "h": 701,
+    "a": "#fbf1ee",
+    "b": "#b88e8b"
+   }
+  },
+  {
+   "id": "platinum-p2",
+   "code": "P2",
+   "tier": "platinum",
+   "price": 4014100,
+   "stock": "ask",
+   "promo": true,
+   "promoEnds": null,
+   "summary": "All six products in one package, and the only one that includes the skincare range.",
+   "contents": [
+    {
+     "product": "double-stemcell",
+     "qty": 30
+    },
+    {
+     "product": "crystal-cell",
+     "qty": 32
+    },
+    {
+     "product": "snowphyll-forte",
+     "qty": 12
+    },
+    {
+     "product": "iiq-plus",
+     "qty": 8
+    },
+    {
+     "product": "triple-stemcell-h2o-moisturizer",
+     "qty": 1
+    },
+    {
+     "product": "triple-stemcell-miracle-intense-essence",
+     "qty": 3
+    }
+   ],
+   "image": {
+    "url": "/pictures/package-p2",
+    "ext": "webp",
+    "w": 1280,
+    "h": 661,
+    "a": "#dbb7b5",
+    "b": "#b9908c"
+   }
+  }
+ ],
+ "levels": [
+  {
+   "name": "Bronze",
+   "id": "bronze",
+   "heading": "Two ways to buy Bronze",
+   "intro": "Both include one pack of Snowphyll Forte. Choose the second product you want."
+  },
+  {
+   "name": "Silver",
+   "id": "silver",
+   "heading": "Two ways to buy Silver",
+   "intro": "Both include four Crystal Cell packs. S1 adds Double Stemcell, S2 adds more Snowphyll Forte."
+  },
+  {
+   "name": "Gold",
+   "id": "gold",
+   "heading": "Three ways to buy Gold",
+   "intro": "G1 is the standard mix. G2 and G3 are promo packages that add iiQ Plus."
+  },
+  {
+   "name": "Junior Platinum",
+   "id": "jnr-platinum",
+   "heading": "Which product do you want more of?",
+   "intro": "J1 is mostly Crystal Cell. J2 reverses the counts and is mostly Double Stemcell."
+  },
+  {
+   "name": "Platinum",
+   "id": "platinum",
+   "heading": "Two ways to buy Platinum",
+   "intro": "Both include 30 Double Stemcell packs. P2 has more of the rest and adds skincare."
+  }
+ ],
+ "reviews": [],
+ "faqs": [
+  {
+   "id": "question-1",
+   "question": "Can I buy one product without buying a package?",
+   "answer": "Yes. Open Shop, choose the product and add it to your cart. If a product shows \"Price on request\", ask us for the price on WhatsApp."
+  },
+  {
+   "id": "question-2",
+   "question": "Why are two packages the same price?",
+   "answer": "They contain different products or quantities. Open Compare to see them side by side. Your exact choice is written in your order message."
+  },
+  {
+   "id": "question-3",
+   "question": "How do I pay?",
+   "answer": "Not on this website. Your order goes to us on WhatsApp. We confirm stock and the delivery fee, then tell you the full total and how to pay."
+  },
+  {
+   "id": "question-4",
+   "question": "Does buying a package register me as a member?",
+   "answer": "A retail purchase does not enrol you. If an offer is limited to members, we'll explain the requirements separately before you pay."
+  },
+  {
+   "id": "question-5",
+   "question": "Can I use these products with my medication?",
+   "answer": "We can share the ingredients and directions on the pack. Please show the label to your doctor or pharmacist for advice about your medicines or individual needs."
+  },
+  {
+   "id": "question-6",
+   "question": "How do I check the product I received?",
+   "answer": "Compare the product name, pack size and seal with your order, then check the batch and expiry details. If the seal is broken or the product is different, set it aside and message us with your order number."
+  }
+ ],
+ "pages": {
+  "shop": {
+   "title": "Shop products",
+   "intro": "Every product, sold one at a time. Buying several? [Packages cost less.](/packages/)",
+   "sections": []
+  },
+  "packages": {
+   "title": "Packages",
+   "intro": "Pick a ready-made mix. The exact amount of each product is on every card.",
+   "sections": []
+  },
+  "how-to-use": {
+   "title": "How to use each product",
+   "intro": "Find your product, then follow the steps. The directions on your own pack always come first.",
+   "sections": [
+    {
+     "heading": "Check with a professional first if",
+     "text": "You are pregnant or breastfeeding, have a health condition, take medicine, or are buying for a child. Show the label to a doctor or pharmacist. These products are not medicines and do not replace treatment."
+    }
+   ]
+  },
+  "about": {
+   "title": "About the store",
+   "intro": "Phytoscience Stem Cell Therapy is a Nigerian online shop for Phytoscience nutrition and skincare products.",
+   "sections": [
+    {
+     "heading": "",
+     "text": "We make it easy to read the label, compare what is in each package and see the price before you order. If you need help, tell us which products you want and where you need delivery."
+    },
+    {
+     "heading": "What we do not do",
+     "text": "This shop sells packaged products. We do not provide clinical stem cell procedures, diagnose conditions or prescribe treatment. A doctor or pharmacist should answer questions about your health."
+    },
+    {
+     "heading": "How we sell",
+     "text": "You choose on the website, and a person finishes the order with you on WhatsApp. They confirm stock, the delivery fee and the full total before you pay anything."
+    }
+   ]
+  },
+  "help": {
+   "title": "Frequently asked questions",
+   "intro": "Quick answers first. If yours isn't here, message us.",
+   "sections": []
+  },
+  "testimonials": {
+   "title": "What our customers say",
+   "intro": "In their own words, shared with their permission.",
+   "sections": []
+  },
+  "contact": {
+   "title": "Contact us",
+   "intro": "Send the product name or package code, your delivery area and the best way to reach you.",
+   "sections": [
+    {
+     "heading": "",
+     "text": "Already ordered? Include your order number. Please leave out medical details and payment card details."
+    }
+   ]
+  },
+  "delivery": {
+   "title": "Delivery",
+   "intro": "Fees depend on your area and the size of your order, so we confirm them with you before you pay.",
+   "sections": [
+    {
+     "heading": "",
+     "text": "Send your order and we will reply on WhatsApp with the fee and an estimated arrival. You see the full total before paying. If the estimate changes after dispatch, we will contact you."
+    }
+   ]
+  },
+  "returns": {
+   "title": "Returns and refunds",
+   "intro": "To cancel, return or ask for a refund, contact us with your order number and the item involved.",
+   "sections": [
+    {
+     "heading": "If something arrived wrong",
+     "text": "If a product arrived damaged, incorrect, expired or unsealed, set it aside and do not use it. Keep the pack and send us a photo to help us investigate."
+    },
+    {
+     "heading": "What we will tell you",
+     "text": "We will explain the available remedy, any collection arrangements and when to expect an update. Your statutory rights remain protected."
+    }
+   ]
+  },
+  "product-information": {
+   "title": "Product information",
+   "intro": "Read the label before you order, and check it again when your parcel arrives.",
+   "sections": [
+    {
+     "heading": "Before you order",
+     "text": "Each product page lists the details we can confirm from the pack. Ask us on WhatsApp for clear photos of the full label, including ingredients, allergens, directions, warnings and storage."
+    },
+    {
+     "heading": "When it arrives",
+     "text": "Compare the product name, pack size and seal with your order. Check the batch and expiry details. If the seal is broken or the product is different, set it aside and message us."
+    },
+    {
+     "heading": "Your health",
+     "text": "These are packaged nutrition and skincare products. They are not medicines and do not replace treatment. If you are pregnant, breastfeeding, have a health condition or take medication, show the label to your doctor or pharmacist first."
+    }
+   ]
+  },
+  "privacy": {
+   "title": "Privacy notice",
+   "intro": "We use your contact and address details to process your order, arrange delivery and provide support.",
+   "sections": [
+    {
+     "heading": "What we collect",
+     "text": "Your name, phone number, delivery address, order and any note you add. Email is optional. Please do not send medical details."
+    },
+    {
+     "heading": "Where it goes",
+     "text": "This website has no customer accounts and does not store your details on a server. They are placed in a WhatsApp message on your own phone, and we receive them only when you press send. WhatsApp handles that message under its own privacy policy. We share your name, phone number and address with the courier who delivers your order."
+    },
+    {
+     "heading": "What stays on your device",
+     "text": "Your cart and last order number are kept in your browser. The details you type are kept only until you close the tab."
+    },
+    {
+     "heading": "Offers",
+     "text": "We send offers only if you tick the box at checkout. Tell us on WhatsApp at any time to stop."
+    },
+    {
+     "heading": "Your rights",
+     "text": "Under the Nigeria Data Protection Act 2023 you can ask to see, correct or delete the information we hold about you, and you can complain to the Nigeria Data Protection Commission. Write to us at the email address on our [contact page](/contact/)."
+    }
+   ]
+  },
+  "terms": {
+   "title": "Terms of sale",
+   "intro": "These terms cover orders placed through this website and WhatsApp.",
+   "sections": [
+    {
+     "heading": "Placing an order",
+     "text": "Sending us a WhatsApp message is a request to buy. The order is agreed once we confirm stock, the delivery fee and the full total, and you accept."
+    },
+    {
+     "heading": "Prices",
+     "text": "Prices are in naira and do not include delivery. If a price on the website is wrong or has changed, we will tell you before you pay and you can cancel."
+    },
+    {
+     "heading": "Promo and restricted packages",
+     "text": "Packages marked Promo depend on the promo still running. If a package has any eligibility requirement we will explain it before you pay."
+    },
+    {
+     "heading": "No substitutions",
+     "text": "We will not swap one product or package for another without asking you."
+    },
+    {
+     "heading": "Membership",
+     "text": "A retail purchase does not enrol you as a member of anything."
+    },
+    {
+     "heading": "Returns",
+     "text": "See our [returns and refunds](/returns/) page. Nothing here limits your rights under Nigerian consumer law."
+    }
+   ]
+  }
+ },
+ "home": {
+  "welcome": {
+   "show": true,
+   "image": {
+    "url": "/pictures/all-products",
+    "ext": "webp",
+    "w": 1280,
+    "h": 753,
+    "a": "#063e2e",
+    "b": "#063e2e"
+   },
+   "heading": "Everything Phytoscience, in one place",
+   "text": "Plant-based nutrition and Triple Stemcell skincare, delivered in Nigeria. Buy one product, or save with a package."
+  },
+  "slider": [
+   "double-stemcell",
+   "snowphyll-forte",
+   "crystal-cell",
+   "iiq-plus",
+   "triple-stemcell-miracle-intense-essence",
+   "triple-stemcell-h2o-moisturizer"
+  ],
+  "sections": [
+   {
+    "id": "products",
+    "show": true,
+    "heading": "Our products",
+    "text": ""
+   },
+   {
+    "id": "packages",
+    "show": true,
+    "heading": "Packages",
+    "text": ""
+   },
+   {
+    "id": "chooser",
+    "show": true,
+    "heading": "Not sure which package to choose?",
+    "text": "Tap the products you want. We'll show you every package that includes them."
+   },
+   {
+    "id": "how-to-use",
+    "show": true,
+    "heading": "How to use each product",
+    "text": ""
+   },
+   {
+    "id": "about",
+    "show": true,
+    "heading": "Fruit, plants and a little glow",
+    "text": "Phytoscience drink mixes and Triple Stemcell skincare. Buy one at a time, or save with a ready-made package.\n\n- Prices in naira, right on the page\n- You pay only after we confirm stock and the delivery fee\n\nWe're a shop, not a clinic. We don't offer stem cell procedures or medical treatment."
+   },
+   {
+    "id": "reviews",
+    "show": true,
+    "heading": "What our customers say",
+    "text": ""
+   },
+   {
+    "id": "steps",
+    "show": true,
+    "heading": "Order on WhatsApp, without the typing",
+    "text": "",
+    "steps": [
+     {
+      "title": "Fill your cart",
+      "text": "Add packages, single products or both."
+     },
+     {
+      "title": "Tell us where to deliver",
+      "text": "Your name, phone number and address. No account needed."
+     },
+     {
+      "title": "Press send",
+      "text": "WhatsApp opens with your full order already written. We reply with stock, the delivery fee and how to pay."
+     }
+    ]
+   },
+   {
+    "id": "ask",
+    "show": true,
+    "heading": "Ask before you order",
+    "text": "For quick answers, see our [frequently asked questions](/help/)."
+   }
+  ]
+ },
+ "store": {
+  "whatsapp": "0706 481 0563",
+  "phone": "0706 481 0563",
+  "email": "phytosciencetaiye@gmail.com",
+  "launched": false,
+  "footer": "A Nigerian online shop for packaged Phytoscience nutrition and skincare products. We do not provide clinical stem cell procedures, diagnose conditions or prescribe treatment.",
+  "consult": "This is a general guide. Talk to our consultant before you buy, for directions that fit you.",
+  "consultButton": "Talk to our consultant"
+ }
+}

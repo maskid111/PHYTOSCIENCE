@@ -1,15 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { products } from '../data/catalogue';
-const ask = products.filter((p) => p.price === null).map((p) => p.name);
-const onRequest = ask.length ? ` For ${new Intl.ListFormat('en').format(ask)}, ask us for the price on WhatsApp.` : '';
-const faqs = [
-  ['Can I buy one product without buying a package?', `Yes. Open Shop, choose the product and add it to your cart.${onRequest}`],
-  ['Why are two packages the same price?', 'They contain different products or quantities. Open Compare to see them side by side. Your exact choice is written in your order message.'],
-  ['How do I pay?', 'Not on this website. Your order goes to us on WhatsApp. We confirm stock and the delivery fee, then tell you the full total and how to pay.'],
-  ['Does buying a package register me as a member?', "A retail purchase does not enrol you. If an offer is limited to members, we'll explain the requirements separately before you pay."],
-  ['Can I use these products with my medication?', 'We can share the ingredients and directions on the pack. Please show the label to your doctor or pharmacist for advice about your medicines or individual needs.'],
-  ['How do I check the product I received?', 'Compare the product name, pack size and seal with your order, then check the batch and expiry details. If the seal is broken or the product is different, set it aside and message us with your order number.'],
-];
+import { content } from '../data/content';
+import { words } from '../lib/words';
 ---
-<div class="faqs">{faqs.map(([q, a]) => <details name="faq"><summary>{q}<Icon name="down" size={20} /></summary><p>{a}</p></details>)}</div>
+<div class="faqs">{content.faqs.map((f) => <details name="faq"><summary>{f.question}<Icon name="down" size={20} /></summary><Fragment set:html={words(f.answer)} /></details>)}</div>

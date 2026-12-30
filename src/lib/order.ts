@@ -1,4 +1,4 @@
-import { type Item, blocked, contentsOf, contentsText, products, findItem, naira } from '../data/catalogue.ts';
+import { type Item, type Product, blocked, contentsOf, contentsText, findItem, naira } from '../data/catalogue.ts';
 import { store } from '../config.ts';
 
 export interface Line { id: string; qty: number }
@@ -21,13 +21,13 @@ export function priceCart(lines: Line[], now = new Date()) {
 
 /** Everything the packer needs, with packages broken down into single items. */
 export function pickList(lines: { item: Item; qty: number }[]) {
-  const pick: Record<string, number> = {};
-  const add = (c: string, n: number) => (pick[c] = (pick[c] ?? 0) + n);
+  const pick = new Map<Product, number>();
+  const add = (p: Product, n: number) => pick.set(p, (pick.get(p) ?? 0) + n);
   for (const { item, qty } of lines) {
-    if (item.kind === 'product') add(item.id, qty);
-    else for (const [p, n] of contentsOf(item)) add(p.id, n * qty);
+    if (item.kind === 'product') add(item, qty);
+    else for (const [p, n] of contentsOf(item)) add(p, n * qty);
   }
-  return products.filter((p) => pick[p.id]).map((p) => ({ product: p, qty: pick[p.id] }));
+  return [...pick].map(([product, qty]) => ({ product, qty }));
 }
 
 /** 0803..., 234803... and +234 803... all become +234803... Null if not a Nigerian mobile. */

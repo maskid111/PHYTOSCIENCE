@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { packages, products, packagesWith, saving, problems, blocked, naira, contentsText, type Package } from '../src/data/catalogue.ts';
+import { packages, products, packagesWith, saving, blocked, naira, contentsText, findItem, forBrowser, setCatalogue, type Package } from '../src/data/catalogue.ts';
+import { apply, defaults, fromRows, type Row } from '../src/data/content.ts';
+import { words, line } from '../src/lib/words.ts';
+import { srcFor, srcset } from '../src/lib/pictures.ts';
 import { priceCart, pickList, orderMessage, waLink, nigerianPhone, orderRef } from '../src/lib/order.ts';
 import { store } from '../src/config.ts';
 import { states } from '../src/lib/states.ts';
@@ -10,18 +13,65 @@ const buyer = { name: 'Ada Obi', phone: '0803 123 4567', email: '', state: 'Lago
 const items = (k: Package) => Object.values(k.contents).reduce((a, b) => a + b, 0);
 
 // Prices, products and packages are edited in the admin panel, so tests check rules, never today's figures.
-test('the saved catalogue has no mistakes', () => assert.deepEqual(problems(), []));
+const asRows = (): Row[] => [
+  ...(['products', 'packages', 'levels', 'faqs'] as const).flatMap((collection) => (defaults[collection] as { id: string }[]).map((data) => ({ collection, id: data.id, visible: true, data }))),
+  ...Object.entries(defaults.pages).map(([id, data]) => ({ collection: 'pages', id, visible: true, data })),
+  { collection: 'settings', id: 'home', visible: true, data: defaults.home }, { collection: 'settings', id: 'store', visible: true, data: defaults.store },
+];
 
-test('mistakes made in the admin panel are caught', () => {
-  const b = packages[0];
-  const bad = (k: Partial<Package>) => problems(products, [{ ...b, ...k }]).join(' ');
-  assert.match(bad({ price: 0 }), /needs a price/);
-  assert.match(bad({ contents: {} }), /is empty/);
-  assert.match(bad({ contents: { gone: 1 } }), /not in the product list/);
-  assert.match(bad({ tier: 'gone' }), /no longer exists/);
-  assert.match(problems([...products, products[0]]).join(), /Two products/);
-  assert.match(problems(products, [b, b]).join(), /Two packages/);
-  assert.match(problems([{ ...products[0], id: 'Has Space' }]).join(), /web address/);
+test('the starting content is complete', () => {
+  assert.equal(products.length, defaults.products.length);
+  assert.equal(packages.length, defaults.packages.length);
+  for (const p of products) assert.ok(p.image && p.gallery.length, p.id);
+});
+
+test('content from the database shows exactly the same shop', () => {
+  const before = JSON.stringify([products, packages]);
+  apply(fromRows(asRows()));
+  assert.equal(JSON.stringify([products, packages]), before);
+  assert.equal(fromRows([]), defaults, 'an empty database shows the starting content');
+  setCatalogue(forBrowser(defaults));
+  assert.deepEqual(packages.map((p) => [p.name, p.price, contentsText(p)]), JSON.parse(before)[1].map((p: Package) => [p.name, p.price, contentsText(p)]), 'the browser copy has the same prices');
+  apply(defaults);
+});
+
+test('half-finished or broken entries never reach the shop', () => {
+  const rows = asRows();
+  const edit = (id: string, change: object) => rows.map((r) => (r.id === id ? { ...r, data: { ...r.data, ...change } } : r));
+  const k = packages[0];
+  for (const bad of [{ price: 0 }, { price: null }, { contents: [] }, { contents: null }, { tier: 'gone' }, { code: null }]) {
+    apply(fromRows(edit(k.id, bad)));
+    assert.equal(findItem(k.id), undefined, JSON.stringify(bad));
+  }
+  apply(fromRows([...rows, { collection: 'products', id: 'new-one', visible: true, data: { name: '<b>New"' } }]));
+  assert.equal(findItem('new-one')?.name, 'bNew');
+  assert.equal(blocked(findItem('new-one')!), 'Price on request');
+  apply(fromRows([{ collection: 'products', id: 'only', visible: true, data: { name: 'Only' } }]));
+  assert.equal(packages.length, 0);
+  apply(defaults);
+});
+
+test('a hidden product cannot be bought alone but packages still list it', () => {
+  const p = products[0];
+  const k = packages.find((x) => x.contents[p.id])!;
+  const listed = contentsText(k);
+  apply(fromRows(asRows().map((r) => (r.id === p.id ? { ...r, visible: false } : r))));
+  assert.equal(findItem(p.id), undefined);
+  assert.equal(contentsText(findItem(k.id) as Package), listed);
+  assert.match(orderMessage('X', [{ id: k.id, qty: 1 }], buyer), new RegExp(`To pack:.*${p.name}`));
+  apply(defaults);
+});
+
+test('typed text is safe to show', () => {
+  assert.equal(words('Hi <script>\n\n- one\n- two'), '<p>Hi &lt;script&gt;</p><ul><li>one</li><li>two</li></ul>');
+  assert.equal(line('See [help](/help/)'), 'See <a href="/help/">help</a>');
+  for (const bad of ['[x](javascript:alert(1))', '[x](//evil.example)', '[x](/a"onclick=1)']) assert.ok(!/<a [^>]*(javascript|"\/\/|" ?onclick)/.test(line(bad)), bad);
+});
+
+test('pictures use only sizes that exist', () => {
+  const p = { url: '/x', ext: 'webp', w: 600, h: 300, a: '#000000', b: '#000000' } as const;
+  assert.equal(srcset(p), '/x-240.webp 240w, /x-480.webp 480w, /x-600.webp 600w');
+  assert.equal(srcFor(p, 2000), '/x-600.webp');
 });
 
 test('filters return exactly the packages that qualify', () => {

@@ -158,7 +158,8 @@ dialog[open]::backdrop { opacity: 1; }
 .intro { display: grid; gap: 34px; }
 .lead { margin-top: 14px; font-size: 1.125rem; }
 .hands { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .hands a { overflow: hidden; border-radius: 20px; } .hands a:first-child { grid-column: 1 / -1; border-radius: 26px; } .hands img { width: 100%; }
-.intro ul { display: grid; gap: 12px; margin-block: 24px; } .intro li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; font-weight: 560; } .intro li svg { color: #2f8a4f; margin-top: 1px; }
+.intro-words { display: grid; gap: 24px; margin-top: 16px; } .intro-words p { color: var(--mute); } .intro-words p:first-child { font-size: 1.125rem; color: var(--ink); }
+.intro-words ul { display: grid; gap: 12px; } .intro-words li { position: relative; padding-left: 34px; font-weight: 560; } .intro-words li::before { content: ''; position: absolute; left: 4px; top: .35em; width: 14px; height: 7px; border: solid #2f8a4f; border-width: 0 0 2.5px 2.5px; rotate: -45deg; }
 
 /* Ways to shop */
 

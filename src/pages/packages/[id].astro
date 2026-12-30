@@ -3,17 +3,16 @@ import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import PackageCard from '../../components/PackageCard.astro';
 import DeliveryCheck from '../../components/DeliveryCheck.astro';
-import { packages, tiers, naira, href, count, contentsOf, contentsText, unitsIn, savingText, stockText, type Package } from '../../data/catalogue';
+import { findItem, packages, tiers, naira, href, count, contentsOf, contentsText, unitsIn, savingText, stockText } from '../../data/catalogue';
 import Slides from '../../components/Slides.astro';
-import { Image } from 'astro:assets';
+import Pic from '../../components/Pic.astro';
 import { gallery, packagePhoto } from '../../lib/images';
 import { wallHtml } from '../../lib/wall';
 import { waLink, askAbout } from '../../lib/order';
-export const getStaticPaths = () => [
-  ...packages.map((p) => ({ params: { id: p.id }, props: { p } })),
-  ...tiers.map((t) => ({ params: { id: t.id }, props: { t } })),
-];
-const { p, t } = Astro.props as { p?: Package; t?: (typeof tiers)[number] };
+const found = findItem(Astro.params.id!);
+const p = found?.kind === 'package' ? found : undefined;
+const t = p ? undefined : tiers.find((x) => x.id === Astro.params.id);
+if (!p && !t) return Astro.rewrite('/404');
 const tier = t ?? tiers.find((x) => x.id === p!.tier)!;
 const inTier = packages.filter((x) => x.tier === tier.id);
 const others = inTier.filter((x) => x !== p);
@@ -40,7 +39,7 @@ const codesText = inTier.map((x) => x.code).join(inTier.length > 2 ? ', ' : ' an
       <a class="crumb" href="/packages/"><Icon name="back" size={20} />All packages</a>
       <div class="detail">
         {photo
-          ? <div class="media kpic big"><Image src={photo} alt={`The products in ${p!.name}: ${contentsOf(p!).map(([x]) => x.name).join(', ')}`} widths={[390, 640, 900, 1280]} sizes="(min-width: 960px) 600px, 92vw" quality={72} loading="eager" fetchpriority="high" /><p class="note">The picture shows which products are inside. The full amounts are listed on this page.</p></div>
+          ? <div class="media kpic big"><Pic src={photo} alt={`The products in ${p!.name}: ${contentsOf(p!).map(([x]) => x.name).join(', ')}`} sizes="(min-width: 960px) 600px, 92vw" first /><p class="note">The picture shows which products are inside. The full amounts are listed on this page.</p></div>
           : <div class="media big-wall pop" set:html={wallHtml(p!)} />}
         <div class="info">
           <div class="khead"><h1>{p!.name}</h1>{p!.promo && <span class="tag">Promo</span>}</div>

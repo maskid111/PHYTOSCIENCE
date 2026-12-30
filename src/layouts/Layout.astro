@@ -1,15 +1,16 @@
 ---
-import { Image, getImage } from 'astro:assets';
 import '../styles/global.css';
 import interUrl from '../fonts/inter.woff2?url';
 import serifUrl from '../fonts/young-serif.woff2?url';
-import emblem from '../assets/art/emblem.png';
+import Pic from '../components/Pic.astro';
+import { emblem, srcFor } from '../lib/pictures';
+import { content } from '../data/content';
 import { packImage } from '../lib/images';
-import { products, packages, tiers } from '../data/catalogue';
+import { products, tiers, forBrowser } from '../data/catalogue';
 import { store } from '../config';
 import { waLink } from '../lib/order';
-import { testimonials } from '../data/testimonials';
 import Icon from '../components/Icon.astro';
+import { SUPABASE_URL } from '../lib/supabase';
 
 interface Props { title: string; description: string; wa?: string; noindex?: boolean; focus?: boolean;
   /** Colours the header carries on from, on a page that opens with a full-screen photo. */
@@ -17,10 +18,10 @@ interface Props { title: string; description: string; wa?: string; noindex?: boo
 const { title, description, noindex = false, focus = false, scene } = Astro.props;
 const wa = Astro.props.wa ?? "Hello, I'd like some help choosing from your store.";
 const url = new URL(Astro.url.pathname, Astro.site);
-const thumbs = (await Promise.all(products.map(async (p) => {
-  const img = await getImage({ src: packImage(p), width: 132, format: 'webp', quality: 70 });
-  return `.t-${p.id}{background-image:url("${img.src}")}`;
-}))).join('');
+const thumbs = products.map((p) => `.t-${p.id}{background-image:url("${srcFor(packImage(p), 240)}")}`).join('');
+const uploads = content.products.some((p) => p.gallery?.some((g) => g.url.startsWith(SUPABASE_URL)));
+/** What the cart, search and filters need in the browser. */
+const carried = JSON.stringify({ catalogue: forBrowser(content), store: content.store }).replace(/</g, '\\u003c');
 const nav = [['Home', '/'], ['Shop', '/shop/'], ['Packages', '/packages/'], ['How to use', '/how-to-use/'], ['About', '/about/'], ['Help', '/help/']];
 const here = Astro.url.pathname;
 const current = (h: string) => ((h === '/' ? here === h : here.startsWith(h)) ? 'page' : undefined);
@@ -48,6 +49,7 @@ const current = (h: string) => ((h === '/' ? here === h : here.startsWith(h)) ? 
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={serifUrl} as="font" type="font/woff2" crossorigin />
+    {uploads && <link rel="preconnect" href={SUPABASE_URL} />}
     <style is:inline set:html={`@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}${thumbs}`}></style>
   </head>
   <body class:list={[scene && 'scened', scene?.light && 'light']} style={scene && `--a:${scene.a};--b:${scene.b}`}>
@@ -55,7 +57,7 @@ const current = (h: string) => ((h === '/' ? here === h : here.startsWith(h)) ? 
     <header class="top">
       <div class="wrap top-in">
         <a class="brand" href="/" aria-label={`${store.name}, home`}>
-          <Image src={emblem} alt="" width={48} height={48} densities={[1, 2, 3]} loading="eager" />
+          <Pic src={emblem} alt="" sizes="48px" width={48} height={48} eager />
           <span><b>Phytoscience</b><small>Stem Cell Therapy</small></span>
         </a>
         <nav class="nav" aria-label="Main">
@@ -74,13 +76,13 @@ const current = (h: string) => ((h === '/' ? here === h : here.startsWith(h)) ? 
     <footer class="foot">
       <div class="wrap">
         <div class="foot-top">
-          <Image src={emblem} alt={store.name} width={104} height={104} densities={[1, 2]} />
-          <p>A Nigerian online shop for packaged Phytoscience nutrition and skincare products. We do not provide clinical stem cell procedures, diagnose conditions or prescribe treatment.</p>
+          <Pic src={emblem} alt={store.name} sizes="104px" width={104} height={104} />
+          <p>{store.footer}</p>
         </div>
         <div class="foot-cols">
           <nav aria-label="Shop"><h2>Shop</h2><a href="/shop/">All products</a><a href="/packages/">All packages</a>{tiers.map((t) => <a href={`/packages/${t.id}/`}>{t.name}</a>)}<a href="/compare/">Compare packages</a></nav>
           <nav aria-label="Support"><h2>Support</h2><a href="/help/">Help</a><a href="/how-to-use/">How to use</a><a href={waLink("Hello, I'd like to ask about my order.")} target="_blank" rel="noopener">Ask about an order</a><a href="/delivery/">Delivery</a><a href="/returns/">Returns</a><a href="/contact/">Contact</a></nav>
-          <nav aria-label="Store"><h2>Store</h2><a href="/about/">About</a><a href="/testimonials/">{testimonials.length ? 'Testimonials' : 'Leave a review'}</a><a href="/product-information/">Product information</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+          <nav aria-label="Store"><h2>Store</h2><a href="/about/">About</a><a href="/testimonials/">{content.reviews.length ? 'Testimonials' : 'Leave a review'}</a><a href="/product-information/">Product information</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
           <div><h2>Talk to us</h2><a href={waLink(wa)} target="_blank" rel="noopener">WhatsApp</a><a href={`tel:${store.phone}`}>{store.phoneDisplay}</a><a href={`mailto:${store.email}`}>{store.email}</a></div>
         </div>
       </div>
@@ -106,7 +108,7 @@ const current = (h: string) => ((h === '/' ? here === h : here.startsWith(h)) ? 
         <button type="button" class="ico" data-close aria-label="Close search"><Icon name="close" /></button>
       </form>
       <ul id="results" class="results" aria-label="Results"></ul>
-      <p id="noresults" class="pad" hidden>Nothing matches that. Try a product such as {products[0].name}, or a code such as {packages[0].code}.</p>
+      <p id="noresults" class="pad" hidden>Nothing matches that. Try a product name or a package code.</p>
     </dialog>
 
     <dialog id="added" class="sheet" aria-label="Added to cart">
@@ -117,6 +119,7 @@ const current = (h: string) => ((h === '/' ? here === h : here.startsWith(h)) ? 
       <a class="btn btn-main" href="/cart/">View cart</a>
       <button class="btn btn-soft" data-close>Keep shopping</button>
     </dialog>
+    <script is:inline type="application/json" id="shop-data" set:html={carried} />
     <script>import '../scripts/app.ts';</script>
   </body>
 </html>

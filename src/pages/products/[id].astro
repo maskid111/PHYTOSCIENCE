@@ -1,30 +1,30 @@
 ---
-import { Image } from 'astro:assets';
+import Pic from '../../components/Pic.astro';
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import DeliveryCheck from '../../components/DeliveryCheck.astro';
-import { products, packagesWith, naira, href, count, stockText, contentsText, type Product } from '../../data/catalogue';
+import { findItem, packagesWith, naira, href, count, stockText, contentsText } from '../../data/catalogue';
 import HowTo from '../../components/HowTo.astro';
 import Slides from '../../components/Slides.astro';
 import { packImage, gallery } from '../../lib/images';
 import { waLink, askAbout } from '../../lib/order';
 import { store } from '../../config';
-export const getStaticPaths = () => products.map((p) => ({ params: { id: p.id }, props: { p } }));
-const { p } = Astro.props as { p: Product };
+const p = findItem(Astro.params.id!);
+if (p?.kind !== 'product') return Astro.rewrite('/404');
 const photos = gallery(p);
 const inside = packagesWith([p.id]);
 const label = `Hello, please send me clear photos of the ${p.name} label. I'd like to read the ingredients, directions, warnings and storage details.`;
 const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.summary, brand: { '@type': 'Brand', name: 'Phytoscience' }, ...(p.price && { offers: { '@type': 'Offer', price: p.price, priceCurrency: 'NGN' } }) };
 ---
 <Layout title={`${p.name} ${p.price ? 'Price' : ''} & Package Options in Nigeria`.replace('  ', ' ')} description={`${p.summary} ${p.price ? `${naira(p.price)} each.` : ''} Compare the Phytoscience packages that include ${p.name}.`} wa={askAbout(p)}>
-  {store.launched && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />}
+  {store.launched && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
   <div class="wrap">
     <a class="crumb" href="/shop/"><Icon name="back" size={20} />All products</a>
     <div class="detail">
       {photos.length > 0
         ? <Slides class="media" thumbs eager label={`${p.name} pictures`} sizes="(min-width: 960px) 580px, 92vw" slides={photos.map((src, i) => ({ src, alt: `${p.name}, picture ${i + 1} of ${photos.length}` }))} />
         : <div class="media stage" style={`background:${p.background}`}>
-        <Image src={packImage(p)} alt={p.photo ? `${p.name} pack, front` : `Drawing of the ${p.name} pack`} widths={[360, 640, 900]} sizes="(min-width: 960px) 500px, 80vw" loading="eager" fetchpriority="high" style={`view-transition-name:pack-${p.id}`} />
+        <Pic src={packImage(p)} alt={p.photo ? `${p.name} pack, front` : `Drawing of the ${p.name} pack`} sizes="(min-width: 960px) 500px, 80vw" first style={`view-transition-name:pack-${p.id}`} />
       </div>}
       <div class="info">
         <h1>{p.name}</h1>

@@ -1,14 +1,18 @@
-// Whole-journey check against a running preview: npm run build && npm run preview, then npm run test:e2e
+// Whole-journey check against the built site. It starts the site itself, with a stand-in for the database.
+// npm run build, then npm run test:e2e
 // Needs Playwright. If it is installed globally, set PLAYWRIGHT_FROM=/
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
-import { readdirSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { fakeSupabase } from './fake-supabase.mjs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM ?? import.meta.url)('playwright');
-const base = process.env.BASE ?? 'http://localhost:4321';
+const base = process.env.BASE ?? 'http://localhost:4331';
+const fake = fakeSupabase(4598, { ready: false });
+const site = process.env.BASE ? null : spawn('node', ['dist/server/entry.mjs'], { env: { ...process.env, PORT: '4331', HOST: 'localhost', SUPABASE_URL: 'http://localhost:4598' }, stdio: 'ignore' });
+for (let i = 0; i < 50 && !(await fetch(base).then((r) => r.ok, () => false)); i++) await new Promise((r) => setTimeout(r, 100));
 // The site may sit in a folder, if BASE has one.
 const { origin, pathname } = new URL(base);
 const root = pathname.replace(/\/$/, '');
-const dist = process.env.DIST ?? 'dist';
 const b = await chromium.launch();
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
 const errors = [];
@@ -135,7 +139,8 @@ const checks = {
     assert.equal(await p.locator('a[href$="/checkout/"]').count(), 0);
   },
   async 'every page fits 320, 390, 768 and 1280 wide, and links resolve'() {
-    const pages = readdirSync(dist, { recursive: true }).map(String).filter((f) => f.endsWith('index.html') && !f.startsWith('admin')).map((f) => '/' + f.replace('index.html', ''));
+    const pages = [...(await (await fetch(base + '/sitemap.xml')).text()).matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1]).concat('/cart/', '/checkout/', '/compare/', '/order-sent/', '/404/');
+    assert.ok(pages.length > 35);
     const links = new Set();
     await Promise.all([320, 390, 768, 1280].map(async (width) => {
       const p = await open({ viewport: { width, height: 800 }, isMobile: width < 700, hasTouch: width < 700 });
@@ -162,4 +167,6 @@ const results = await Promise.allSettled(run.map(([, f]) => f()));
 run.map(([n]) => n).forEach((n, i) => console.log(results[i].status === 'fulfilled' ? 'ok  ' : 'FAIL', n, results[i].reason?.stack ?? ''));
 if (errors.length) console.log('Page errors:', errors);
 await b.close();
+site?.kill();
+fake.server.close();
 process.exit(errors.length || results.some((r) => r.status === 'rejected') ? 1 : 0);

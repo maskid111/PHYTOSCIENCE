@@ -1,0 +1,6 @@
+---
+import { type Picture, fileFor, srcset } from '../lib/pictures';
+interface Props { src: Picture; alt: string; sizes: string; eager?: boolean; first?: boolean; width?: number; height?: number; style?: string }
+const { src, alt, sizes, eager = false, first = false, width = src.w, height = src.h, style } = Astro.props;
+---
+<img src={fileFor(src, Math.min(src.w, 800))} srcset={srcset(src)} sizes={sizes} alt={alt} width={width} height={height} loading={eager || first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'auto'} decoding="async" style={style} />

@@ -1,6 +1,7 @@
 ---
 import type { Product } from '../data/catalogue';
 import { waLink } from '../lib/order';
+import { store } from '../config';
 import Icon from './Icon.astro';
 interface Props { product: Product }
 const { product: p } = Astro.props;
@@ -20,7 +21,7 @@ const care = lines(p.howTo.care);
   </div>
   {care.length > 0 && <div class="howto-care"><h3>{p.howTo.careTitle}</h3><ul>{care.map((s) => <li>{s.title && <b>{s.title}: </b>}{s.rest}</li>)}</ul></div>}
   <div class="howto-talk">
-    <p>This is a general guide. Talk to our consultant before you buy, for directions that fit you.</p>
-    <a class="btn btn-wa" href={waLink(ask)} target="_blank" rel="noopener"><Icon name="whatsapp" size={22} />Talk to our consultant<span class="sr"> about {p.name}</span></a>
+    {store.consult && <p>{store.consult}</p>}
+    <a class="btn btn-wa" href={waLink(ask)} target="_blank" rel="noopener"><Icon name="whatsapp" size={22} />{store.consultButton || 'Talk to our consultant'}<span class="sr"> about {p.name}</span></a>
   </div>
 </div>

@@ -1,6 +1,6 @@
 ---
 import { type Package, naira, href, contentsOf, count, savingText } from '../data/catalogue';
-import { Image } from 'astro:assets';
+import Pic from './Pic.astro';
 import { wallHtml } from '../lib/wall';
 import { packagePhoto } from '../lib/images';
 interface Props { pack: Package; compare?: boolean }
@@ -9,7 +9,7 @@ const photo = packagePhoto(p);
 ---
 <article class="kcard" data-pack={p.id} data-price={p.price} data-has={Object.keys(p.contents).join(' ')}>
   {photo
-    ? <a class="kpic" href={href(p)} tabindex="-1" aria-hidden="true"><Image src={photo} alt="" widths={[360, 560, 740, 960]} sizes="(min-width: 960px) 400px, 92vw" quality={68} /></a>
+    ? <a class="kpic" href={href(p)} tabindex="-1" aria-hidden="true"><Pic src={photo} alt="" sizes="(min-width: 960px) 400px, 92vw" /></a>
     : <a class="kwall" href={href(p)} tabindex="-1" aria-hidden="true" set:html={wallHtml(p)} />}
   <div class="kbody">
     <div class="khead"><h3><a href={href(p)}>{p.name}</a></h3>{p.promo && <span class="tag">Promo</span>}</div>
