@@ -9,7 +9,7 @@ import { line, words } from '../lib/words';
 const page = content.pages['how-to-use'];
 const guides = products.filter((p) => p.howTo.steps.length);
 ---
-<Layout title="How to Use Each Product" description="Simple steps for using each Phytoscience drink, sachet and Triple Stemcell skincare product." wa="Hello, I have a question about how to use a product.">
+<Layout title="How to Use Phytoscience Products, Step by Step" description="Step-by-step directions for Phytoscience Double Stemcell, Crystal Cell, Snowphyll Forte, iiQ Plus and Triple Stemcell skincare, with precautions." seo={page.seo} crumbs={[['How to use', '/how-to-use/']]} wa="Hello, I have a question about how to use a product.">
   <div class="wrap page">
     <h1>{page.title}</h1>
     <p class="lede" set:html={line(page.intro)} />

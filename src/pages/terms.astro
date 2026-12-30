@@ -5,7 +5,7 @@ import { content } from '../data/content';
 import { line } from '../lib/words';
 const page = content.pages['terms'];
 ---
-<Layout title="Terms of Sale" description="The terms that apply when you order from this store.">
+<Layout title="Terms of Sale" description="The terms that apply when you order Phytoscience products and packages from this shop, from confirming your order to payment and delivery." seo={page.seo} crumbs={[['Terms', '/terms/']]}>
   <div class="wrap page narrow">
     <h1>{page.title}</h1>
     <p set:html={line(page.intro)} />

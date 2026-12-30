@@ -6,7 +6,7 @@ import { line } from '../lib/words';
 import Talk from '../components/Talk.astro';
 const page = content.pages['contact'];
 ---
-<Layout title="Contact Us" description="Call, WhatsApp or email the store about products and orders.">
+<Layout title="Contact Us" description="Call, WhatsApp or email Phytoscience Stem Cell Therapy in Nigeria about a product, a package, your order or delivery to your area." seo={page.seo} crumbs={[['Contact', '/contact/']]}>
   <div class="wrap page narrow">
     <h1>{page.title}</h1>
     <p set:html={line(page.intro)} />

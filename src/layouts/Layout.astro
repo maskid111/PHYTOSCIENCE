@@ -11,13 +11,27 @@ import { store } from '../config';
 import { waLink } from '../lib/order';
 import Icon from '../components/Icon.astro';
 import { SUPABASE_URL } from '../lib/supabase';
+import { cardFor, cardUrl } from '../lib/share';
+import { clip, trail, type Seo } from '../lib/seo';
 
-interface Props { title: string; description: string; wa?: string; noindex?: boolean; focus?: boolean;
+interface Props { title: string; description: string;
+  /** The owner's own words for Google, from the admin panel. */
+  seo?: Seo | null;
+  /** Extra facts for Google, and the steps from the home page to here. */
+  facts?: object[]; crumbs?: [string, string][]; product?: number | null;
+  wa?: string; noindex?: boolean; focus?: boolean;
   /** Colours the header carries on from, on a page that opens with a full-screen photo. */
   scene?: { a: string; b: string; light: boolean } }
-const { title, description, noindex = false, focus = false, scene } = Astro.props;
+const { seo, facts = [], crumbs, product } = Astro.props;
+const named = seo?.title?.trim() || Astro.props.title;
+const title = /phytoscience/i.test(named) ? named : `${named} | Phytoscience Nigeria`;
+const description = clip(seo?.description?.trim() || Astro.props.description);
+const { noindex = false, focus = false, scene } = Astro.props;
 const wa = Astro.props.wa ?? "Hello, I'd like some help choosing from your store.";
-const url = new URL(Astro.url.pathname, Astro.site);
+const url = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
+const card = noindex ? null : cardFor(url.pathname);
+const preview = new URL(card ? cardUrl(url.pathname, card) : '/share.jpg', Astro.site);
+const graph = [...facts, ...(crumbs ? [trail(Astro.site!, ...crumbs)] : [])];
 const thumbs = products.map((p) => `.t-${p.id}{background-image:url("${srcFor(packImage(p), 240)}")}`).join('');
 const uploads = content.products.some((p) => p.gallery?.some((g) => g.url.startsWith(SUPABASE_URL)));
 /** What the cart, search and filters need in the browser. */
@@ -39,11 +53,25 @@ const current = (h: string) => ((h === '/' ? here === h : here.startsWith(h)) ? 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={product ? 'product' : 'website'} />
+    {product && <><meta property="product:price:amount" content={String(product)} /><meta property="product:price:currency" content="NGN" /></>}
+    <meta property="og:locale" content="en_NG" />
     <meta property="og:site_name" content={store.name} />
-    <meta property="og:image" content={new URL('/share.jpg', Astro.site)} />
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:secure_url" content={preview} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={card ? `${card.title}. ${card.alt}` : store.name} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={preview} />
+    <meta name="application-name" content={store.shortName} />
+    <meta name="apple-mobile-web-app-title" content={store.shortName} />
+    {!noindex && store.launched && <meta name="robots" content="max-image-preview:large" />}
+    {graph.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -56,9 +84,9 @@ const current = (h: string) => ((h === '/' ? here === h : here.startsWith(h)) ? 
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <div class="wrap top-in">
-        <a class="brand" href="/" aria-label={`${store.name}, home`}>
+        <a class="brand" href="/">
           <Pic src={emblem} alt="" sizes="48px" width={48} height={48} eager />
-          <span><b>Phytoscience</b><small>Stem Cell Therapy</small></span>
+          <span><b>Phytoscience</b> <small>Stem Cell Therapy</small></span>
         </a>
         <nav class="nav" aria-label="Main">
           {nav.map(([t, h]) => <a href={h} aria-current={current(h)}>{t}</a>)}

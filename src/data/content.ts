@@ -9,7 +9,8 @@ import { setStore, type RawStore } from '../config.ts';
 import type { Picture } from '../lib/pictures.ts';
 import { SUPABASE_URL, SUPABASE_KEY } from '../lib/supabase.ts';
 
-export interface Page { title: string; intro: string; sections: { heading: string; text: string }[] }
+type Seo = { title?: string | null; description?: string | null } | null;
+export interface Page { seo?: Seo; title: string; intro: string; sections: { heading: string; text: string }[] }
 export interface Review { id: string; name: string; place?: string | null; text?: string; product?: string | null; photo?: Picture | null;
   /** Screenshots of the chat with the customer. */
   shots?: Picture[] | null;
@@ -17,7 +18,7 @@ export interface Review { id: string; name: string; place?: string | null; text?
   home?: boolean }
 export interface Faq { id: string; question: string; answer: string }
 export interface HomeSection { id: string; show: boolean; heading: string; text: string; steps?: { title: string; text: string }[] }
-export interface Home { welcome: { show: boolean; image: Picture | null; heading: string; text: string }; slider: string[]; sections: HomeSection[] }
+export interface Home { seo?: Seo; welcome: { show: boolean; image: Picture | null; heading: string; text: string }; slider: string[]; sections: HomeSection[] }
 export interface Content extends RawCatalogue { reviews: Review[]; faqs: Faq[]; pages: Record<string, Page>; home: Home; store: RawStore }
 export interface Row { collection: string; id: string; visible: boolean; data: any }
 

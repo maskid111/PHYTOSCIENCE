@@ -6,7 +6,7 @@ import { line } from '../lib/words';
 import Talk from '../components/Talk.astro';
 const page = content.pages['returns'];
 ---
-<Layout title="Returns, Cancellations and Refunds" description="How to cancel an order or report a damaged, incorrect, expired or unsealed product.">
+<Layout title="Returns, Cancellations and Refunds" description="How to cancel a Phytoscience order, and what to do if a product arrives damaged, incorrect, expired or unsealed." seo={page.seo} crumbs={[['Returns', '/returns/']]}>
   <div class="wrap page narrow">
     <h1>{page.title}</h1>
     <p set:html={line(page.intro)} />

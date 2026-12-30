@@ -40,6 +40,11 @@ const levelName = (id: string, all: Rows) => all.levels?.find((l) => l.id === id
 const packageName = (r: Row, all: Rows) => `${levelName(r.data.tier, all)} ${r.data.code}`.trim();
 const LINK = 'To add a link, type [the words](/packages/).';
 
+/** The site writes good words by itself. These replace them. */
+const google: Group = { title: 'Google and link preview', hint: 'Optional. The site writes these by itself. Fill them in only to use your own words. The preview picture is made from the photo, name and price.', fields: [
+  { key: 'seo.title', label: 'Title on Google', type: 'text', hint: 'Best under 60 letters.' }, { key: 'seo.description', label: 'Text under the title', type: 'long', hint: 'Best under 155 letters.' },
+] };
+
 export const kinds: Kind[] = [
   {
     id: 'products', label: 'Products', one: 'product', icon: 'products', intro: 'Tap a product to change anything about it. The site shows them in this order.',
@@ -83,6 +88,7 @@ export const kinds: Kind[] = [
         { key: 'background', label: 'Colour behind the main picture', type: 'colour' },
         { key: 'photo', label: 'The main picture is a real photo', type: 'switch', hint: 'Turn off for a drawing. Customers are then told it is one.' },
       ] },
+      google,
     ],
     fresh: () => ({ name: '', price: null, stock: 'ask', summary: '', group: 'Nutrition', image: null, gallery: [], facts: [], about: { intro: '', sections: [] }, howTo: { intro: '', steps: [], amountTitle: '', amount: '', careTitle: '', care: '' }, slide: { heading: '', text: '' }, unit: { one: 'pack', many: 'packs' }, search: '', shape: 'tall', background: '#eff6ea', photo: true }),
     newId: (d) => slug(d.name),
@@ -115,6 +121,7 @@ export const kinds: Kind[] = [
         { key: 'promoEnds', label: 'Last day of the promo', type: 'date', hint: 'After this day it can no longer be ordered. Leave empty for no end date.', only: (d) => d.promo },
         { key: 'summary', label: 'Short description', type: 'long', hint: 'If empty, the site lists what is inside.' },
       ] },
+      google,
     ],
     fresh: () => ({ tier: '', code: '', price: null, stock: 'ask', promo: false, promoEnds: null, image: null, summary: '', about: { intro: '', sections: [] }, contents: [] }),
     newId: (d) => slug(`${d.tier}-${d.code}`),
@@ -131,7 +138,7 @@ export const kinds: Kind[] = [
     sort: true, add: true, title: (d) => d.name || 'New level', note: (d) => d.heading,
     groups: [{ title: 'Level', open: true, fields: [
       { key: 'name', label: 'Name', type: 'text', need: true }, { key: 'heading', label: 'Heading on its page', type: 'text' }, { key: 'intro', label: 'Text under the heading', type: 'long' },
-    ] }],
+    ] }, google],
     fresh: () => ({ name: '', heading: '', intro: '' }), newId: (d) => slug(d.name),
     keep: (id, all) => { const n = (all.packages ?? []).filter((p) => p.data.tier === id).length; return n ? `${n} package${n > 1 ? 's are' : ' is'} still in this level. Move or delete ${n > 1 ? 'them' : 'it'} first.` : undefined; },
     page: (id) => `/packages/${id}/`, pages: ['/', '/packages/'],
@@ -165,7 +172,7 @@ export const kinds: Kind[] = [
     groups: [{ title: 'Page', open: true, fields: [
       { key: 'title', label: 'Heading', type: 'text', need: true }, { key: 'intro', label: 'First line', type: 'long', hint: LINK },
       { key: 'sections', label: 'Sections', type: 'list', one: 'section', name: (x) => x.heading || x.text?.slice(0, 40), fields: [{ key: 'heading', label: 'Heading', type: 'text' }, { key: 'text', label: 'Text', type: 'long', hint: `Leave an empty line between paragraphs. Start lines with "- " for a list. ${LINK}` }] },
-    ] }],
+    ] }, google],
     page: (id) => `/${id}/`, pages: [],
   },
 ];
@@ -189,6 +196,7 @@ export const singles: Kind[] = [
           { key: 'steps', label: 'Steps', type: 'list', one: 'step', name: (x) => x.title, only: (x) => x.id === 'steps', fields: [{ key: 'title', label: 'Title', type: 'text' }, { key: 'text', label: 'Text', type: 'long' }] },
         ] },
       ] },
+      google,
     ],
     page: () => '/', pages: ['/'],
   },

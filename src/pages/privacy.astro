@@ -5,7 +5,7 @@ import { content } from '../data/content';
 import { line } from '../lib/words';
 const page = content.pages['privacy'];
 ---
-<Layout title="Privacy Notice" description="What we collect when you order, who receives it and your rights.">
+<Layout title="Privacy Notice" description="What details Phytoscience Stem Cell Therapy collects when you order on WhatsApp, how they are used, who receives them and your rights." seo={page.seo} crumbs={[['Privacy', '/privacy/']]}>
   <div class="wrap page narrow">
     <h1>{page.title}</h1>
     <p set:html={line(page.intro)} />

@@ -9,6 +9,7 @@ import Slides from '../../components/Slides.astro';
 import Pic from '../../components/Pic.astro';
 import { gallery, packagePhoto } from '../../lib/images';
 import { wallHtml } from '../../lib/wall';
+import { itemLd } from '../../lib/seo';
 import { waLink, askAbout } from '../../lib/order';
 const found = findItem(Astro.params.id!);
 const p = found?.kind === 'package' ? found : undefined;
@@ -24,7 +25,7 @@ const photo = p && packagePhoto(p);
 const codesText = inTier.map((x) => x.code).join(inTier.length > 2 ? ', ' : ' and ');
 ---
 {t ? (
-  <Layout title={`${inTier.length > 1 ? 'Compare ' : ''}Phytoscience ${t.name} ${codesText}`} description={`${t.intro} See prices and exact pack counts for every ${t.name} option.`} wa={`Hello, I'm comparing ${t.name} ${codesText}. Can you confirm availability and the delivery fee to my area?`}>
+  <Layout title={`${inTier.length > 1 ? 'Compare ' : ''}Phytoscience ${t.name} ${codesText}`} description={`${t.intro} See prices and exact pack counts for every ${t.name} option.`} seo={t.seo} crumbs={[['Packages', '/packages/'], [t.name, `/packages/${t.id}/`]]} wa={`Hello, I'm comparing ${t.name} ${codesText}. Can you confirm availability and the delivery fee to my area?`}>
     <div class="wrap">
       <a class="crumb" href="/packages/"><Icon name="back" size={20} />All packages</a>
       <h1>{t.heading}</h1>
@@ -35,7 +36,7 @@ const codesText = inTier.map((x) => x.code).join(inTier.length > 2 ? ', ' : ' an
     </div>
   </Layout>
 ) : (
-  <Layout title={`${p!.name} Package Price & Contents`} description={`${p!.name} is ${naira(p!.price)}. ${p!.summary || contentsText(p!)}`} wa={askAbout(p!)}>
+  <Layout title={`Phytoscience ${p!.name} Package: Price and Contents`} description={`${p!.name} is ${naira(p!.price)} and includes ${contentsText(p!)}. See what you get, how to use it and order on WhatsApp in Nigeria.`} seo={p!.seo} facts={itemLd(Astro.site!, p!, `${contentsText(p!)}. ${p!.about.intro || p!.summary}`)} crumbs={[['Packages', '/packages/'], [tier.name, `/packages/${tier.id}/`], [p!.name, href(p!)]]} product={p!.price} wa={askAbout(p!)}>
     <div class="wrap">
       <a class="crumb" href="/packages/"><Icon name="back" size={20} />All packages</a>
       <div class="detail">

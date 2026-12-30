@@ -138,6 +138,25 @@ const checks = {
     await p.getByText('Price on request').waitFor();
     assert.equal(await p.locator('a[href$="/checkout/"]').count(), 0);
   },
+  async 'every page has its own title, description, preview picture and facts for Google'() {
+    const paths = [...(await (await fetch(base + '/sitemap.xml')).text()).matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1]);
+    const seen = new Set();
+    for (const path of paths) {
+      const html = await (await fetch(base + path)).text();
+      const get = (re) => html.match(re)?.[1].replace(/&amp;/g, '&');
+      for (const [what, value, max] of [['title', get(/<title>([^<]+)/), 65], ['description', get(/name="description" content="([^"]+)/), 170], ['picture', get(/og:image" content="([^"]+)/), 200]]) {
+        assert.ok(value && value.length <= max, `${path} ${what}: ${value}`);
+        assert.ok(!seen.has(value), `${path} repeats a ${what}: ${value}`); seen.add(value);
+      }
+      const picture = new URL(get(/og:image" content="([^"]+)/));
+      const r = await fetch(origin + picture.pathname + picture.search, { redirect: 'manual' });
+      const size = (await r.arrayBuffer()).byteLength;
+      assert.equal(r.headers.get('content-type'), 'image/jpeg', path); assert.ok(size > 20000 && size < 300000, `${path} preview is ${size} bytes`);
+      assert.ok(JSON.parse(html.match(/ld\+json">(.*?)<\/script>/s)[1])['@graph'].length, path);
+      assert.equal(new URL(get(/rel="canonical" href="([^"]+)/)).pathname, path);
+    }
+    assert.match(await (await fetch(base + '/shop')).text(), /rel="canonical" href="[^"]+\/shop\/"/);
+  },
   async 'every page fits 320, 390, 768 and 1280 wide, and links resolve'() {
     const pages = [...(await (await fetch(base + '/sitemap.xml')).text()).matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1]).concat('/cart/', '/checkout/', '/compare/', '/order-sent/', '/404/');
     assert.ok(pages.length > 35);

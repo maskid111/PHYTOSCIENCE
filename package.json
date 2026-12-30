@@ -18,7 +18,9 @@
     "@astrojs/node": "^11.2.3",
     "@astrojs/vercel": "^12.0.3",
     "@supabase/supabase-js": "^2.121.0",
-    "astro": "^7.5.3"
+    "astro": "^7.5.3",
+    "opentype.js": "^2.0.2",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

@@ -9,16 +9,15 @@ import HowTo from '../../components/HowTo.astro';
 import Slides from '../../components/Slides.astro';
 import { packImage, gallery } from '../../lib/images';
 import { waLink, askAbout } from '../../lib/order';
-import { store } from '../../config';
+import { itemLd } from '../../lib/seo';
 const p = findItem(Astro.params.id!);
 if (p?.kind !== 'product') return Astro.rewrite('/404');
 const photos = gallery(p);
 const inside = packagesWith([p.id]);
 const label = `Hello, please send me clear photos of the ${p.name} label. I'd like to read the ingredients, directions, warnings and storage details.`;
-const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.summary, brand: { '@type': 'Brand', name: 'Phytoscience' }, ...(p.price && { offers: { '@type': 'Offer', price: p.price, priceCurrency: 'NGN' } }) };
+const about = `${p.summary} ${p.about.intro}`.trim();
 ---
-<Layout title={`${p.name} ${p.price ? 'Price' : ''} & Package Options in Nigeria`.replace('  ', ' ')} description={`${p.summary} ${p.price ? `${naira(p.price)} each.` : ''} Compare the Phytoscience packages that include ${p.name}.`} wa={askAbout(p)}>
-  {store.launched && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
+<Layout title={`Phytoscience ${p.name}${p.price ? ' Price' : ''} in Nigeria`} description={`${p.price ? `${p.name} is ${naira(p.price)} in Nigeria. ` : ''}${p.summary} See ingredients, how to use it and the packages that include it.`} seo={p.seo} facts={itemLd(Astro.site!, p, about)} crumbs={[['Shop', '/shop/'], [p.name, href(p)]]} product={p.price} wa={askAbout(p)}>
   <div class="wrap">
     <a class="crumb" href="/shop/"><Icon name="back" size={20} />All products</a>
     <div class="detail">
@@ -43,7 +42,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name,
         <dl class="facts">{p.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}<div><dt>Sold as</dt><dd>{count(1, p.unit)}</dd></div></dl>
         {!p.photo && <p class="note">This is a drawing of the pack. Ask us on WhatsApp for a photo of the real one.</p>}
         <div class="ask">
-          <h3>See the label</h3>
+          <h2>See the label</h2>
           <p class="mute">Check the ingredients, allergens, directions, warnings and storage before you order.</p>
           <a class="btn btn-soft" style="background:#fff" href={waLink(label)} target="_blank" rel="noopener">Ask for label photos</a>
         </div>

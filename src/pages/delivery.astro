@@ -6,7 +6,7 @@ import { line } from '../lib/words';
 import DeliveryCheck from '../components/DeliveryCheck.astro';
 const page = content.pages['delivery'];
 ---
-<Layout title="Delivery in Nigeria" description="How delivery fees and arrival times are confirmed before you pay.">
+<Layout title="Delivery Across Nigeria" description="How Phytoscience orders are delivered in Nigeria, how the delivery fee for your area is worked out, and why you know the full cost before you pay." seo={page.seo} crumbs={[['Delivery', '/delivery/']]}>
   <div class="wrap page narrow">
     <h1>{page.title}</h1>
     <p set:html={line(page.intro)} />

@@ -12,6 +12,7 @@ import { products, packages, tiers, naira, href } from '../data/catalogue';
 import { content } from '../data/content';
 import { isLight, type Picture } from '../lib/pictures';
 import { packImage, packagePhoto, gallery } from '../lib/images';
+import { shopLd } from '../lib/seo';
 import { line, words } from '../lib/words';
 import { groups } from '../data/catalogue';
 const { home } = content;
@@ -44,7 +45,7 @@ const levels = tiers.map((t) => {
   return { t, all, photo: all.map(packagePhoto).find(Boolean) };
 });
 ---
-<Layout title="Shop Phytoscience Products & Packages in Nigeria" description="Compare nutrition and skincare products, explore package options and order on WhatsApp. Prices in naira, delivery fee confirmed before you pay." scene={scenes[0]}>
+<Layout title="Phytoscience Nigeria | Stem Cell Products and Packages" description="Buy Phytoscience Double Stemcell, Crystal Cell, Snowphyll Forte, iiQ Plus and skincare in Nigeria. See prices, compare packages and order on WhatsApp." seo={home.seo} facts={shopLd(Astro.site!)} scene={scenes[0]}>
   <section class="scenes" data-scenes>
     <div class="wrap scenes-in">
       {scenes.length > 1 && <div class="bars" aria-hidden="true">{scenes.map(() => <i><b></b></i>)}</div>}

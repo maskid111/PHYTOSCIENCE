@@ -82,6 +82,7 @@ try {
   await p.locator('[data-key=image] input[type=file]').setInputFiles('public/icon-512.png'); await p.locator('[data-key=image] .shot').waitFor();
   await save(p);
   assert.ok((await text('/shop/')).includes('/products/berry-glow/')); assert.ok((await text('/products/berry-glow/')).includes('₦12,500'));
+  const seen = await text('/products/berry-glow/'); const own = new URL(seen.match(/og:image" content="([^"]+)/)[1]); assert.ok(own.pathname === '/share/products/berry-glow.jpg');
   console.log('ok   add a new product');
 
   await p.goto(base + '/admin/#/packages/+new'); await p.reload();
@@ -127,7 +128,7 @@ try {
   await d.click('.side [data-nav=store]'); await box(d, 'whatsapp').fill('12345'); await d.locator('.savebar .btn').click(); await d.getByText('Enter a full Nigerian mobile number', { exact: false }).waitFor();
   await box(d, 'whatsapp').fill('0803 123 4567'); await save(d); assert.ok((await text('/contact/')).includes('wa.me/2348031234567'));
   await d.goto(base + '/admin/#/faqs/question-1'); await box(d, 'answer').fill('Yes. See [the shop](/shop/).'); await save(d); assert.ok((await text('/help/')).includes('<a href="/shop/">the shop</a>'));
-  await d.goto(base + '/admin/#/pages/about'); await box(d, 'title').fill('Who we are'); await save(d); assert.ok((await text('/about/')).includes('Who we are'));
+  await d.goto(base + '/admin/#/pages/about'); await box(d, 'title').fill('Who we are'); await d.getByText('Google and link preview').click(); await box(d, 'seo.title').fill('My own Google title'); await save(d); { const a = await text('/about/'); assert.ok(a.includes('Who we are') && a.includes('<title>My own Google title | Phytoscience Nigeria</title>')); }
   console.log('ok   order, reviews, home page, contact details, questions, page text');
 
   // The changed site still works in a browser, with nothing broken.

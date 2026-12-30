@@ -47,6 +47,8 @@ Settings > Domains, then redeploy once so share links use it.
 | Products, packages, prices and savings | `src/data/catalogue.ts` |
 | What can be edited in the panel | `src/admin/schema.ts` |
 | Order message | `src/lib/order.ts` |
+| Titles and facts for Google | `src/lib/seo.ts` |
+| Link preview pictures, drawn for each page | `src/lib/share.ts`, `src/lib/share-draw.ts` |
 | Picture sizes | `src/lib/pictures.ts` |
 
 "Let Google list the site" under Contact details is off until launch.
