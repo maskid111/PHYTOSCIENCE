@@ -22,6 +22,7 @@ button, a, label, summary { touch-action: manipulation; }
 .gate { min-height: 100dvh; display: grid; place-items: center; padding: 24px 20px; background: var(--mist); }
 .card { display: grid; justify-items: center; gap: 8px; width: min(400px, 100%); padding: 32px 24px; border-radius: 20px; background: #fff; text-align: center; } .card.wide { width: min(480px, 100%); }
 .card form { display: grid; gap: 16px; width: 100%; margin-top: 16px; text-align: left; } .card .btn { width: 100%; }
+.ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; } .ticks .tick { min-height: 50px; padding: 8px 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; } .ticks .tick:has(:checked) { background: #eff6ea; border-color: var(--green); } .ticks input { flex: none; }
 .tick { display: flex; align-items: center; gap: 10px; min-height: 32px; } .tick input { width: 20px; height: 20px; accent-color: var(--green); }
 .problem { color: var(--bad); font-weight: 600; } .problem:empty { display: none; }
 .setup { display: grid; gap: 14px; width: 100%; margin-top: 16px; counter-reset: s; text-align: left; } .setup li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; } .setup li::before { content: counter(s); font-weight: 700; color: var(--green-2); }

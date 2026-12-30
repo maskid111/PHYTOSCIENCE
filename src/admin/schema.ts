@@ -6,7 +6,7 @@ import type { Row } from './db.ts';
 export interface Field {
   /** Where the value lives. Dots go deeper: "howTo.intro". */
   key: string; label: string; hint?: string; need?: boolean;
-  type: 'text' | 'long' | 'money' | 'number' | 'pick' | 'switch' | 'picture' | 'pictures' | 'list' | 'lines' | 'contents' | 'product' | 'order' | 'colour' | 'date' | 'email' | 'phone';
+  type: 'text' | 'long' | 'money' | 'number' | 'pick' | 'switch' | 'picture' | 'pictures' | 'list' | 'lines' | 'contents' | 'products' | 'order' | 'colour' | 'date' | 'email' | 'phone';
   options?: [value: string, label: string][] | ((all: Rows) => [string, string][]);
   /** For 'list'. */
   fields?: Field[]; one?: string; name?: (x: any) => string; fixed?: boolean;
@@ -153,7 +153,7 @@ export const kinds: Kind[] = [
       { key: 'text', label: 'Their words', type: 'long', hint: 'Long reviews are shortened, with a button to read the rest. You can leave this empty if you add a picture.' },
       { key: 'shots', label: 'Pictures', type: 'pictures', hint: 'WhatsApp chats, product photos and so on. Customers tap to see them in full. First crop or cover names, phone numbers, hospital details and anything private.' },
       { key: 'place', label: 'Town', type: 'text' },
-      { key: 'product', label: 'Product they bought', type: 'product' },
+      { key: 'product', label: 'Products they bought', type: 'products', hint: 'Tick all that apply, or leave empty.' },
       { key: 'photo', label: 'Photo of the customer', type: 'picture', hint: 'Only their own photo, with permission. If empty, their first letter is shown.' },
     ] }],
     fresh: () => ({ name: '', text: '', place: '', product: '', photo: null, shots: [], home: true }), newId: unique('review'),

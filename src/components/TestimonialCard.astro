@@ -7,7 +7,11 @@ import { fileFor } from '../lib/pictures';
 /** One review. Cards side by side keep one height; the rest of a long review opens in a window. */
 interface Props { item: Review }
 const { item: t } = Astro.props;
-const product = products.find((p) => p.id === t.product);
+const ids = [t.product ?? []].flat();
+const bought = products.filter((p) => ids.includes(p.id));
+// Three or more are cut short, so the cards keep one height.
+const named = bought.length > 2 ? bought.slice(0, 1) : bought;
+const more = bought.length - named.length;
 const text = reviewText(t.text);
 const shots = t.shots ?? [];
 ---
@@ -34,7 +38,7 @@ const shots = t.shots ?? [];
   </div>
   <figcaption>
     {t.photo ? <Pic src={t.photo} alt="" sizes="52px" width={52} height={52} /> : <i aria-hidden="true">{t.name.trim()[0].toUpperCase()}</i>}
-    <span><b>{t.name}</b>{t.place && <small>{t.place}</small>}{product && <small>Bought <a href={href(product)}>{product.name}</a></small>}</span>
+    <span><b>{t.name}</b>{t.place && <small>{t.place}</small>}{named.length > 0 && <small title={bought.map((p) => p.name).join(', ')}>Bought {named.map((p, i) => <>{i > 0 && ' and '}<a href={href(p)}>{p.name}</a></>)}{more > 0 && ` and ${more} more`}</small>}</span>
   </figcaption>
 </figure>
 <script>

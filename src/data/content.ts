@@ -11,7 +11,7 @@ import { SUPABASE_URL, SUPABASE_KEY } from '../lib/supabase.ts';
 
 type Seo = { title?: string | null; description?: string | null } | null;
 export interface Page { seo?: Seo; title: string; intro: string; sections: { heading: string; text: string }[] }
-export interface Review { id: string; name: string; place?: string | null; text?: string; product?: string | null; photo?: Picture | null;
+export interface Review { id: string; name: string; place?: string | null; text?: string; product?: string | string[] | null; photo?: Picture | null;
   /** Screenshots of the chat with the customer. */
   shots?: Picture[] | null;
   /** Shown on the home page unless switched off. */

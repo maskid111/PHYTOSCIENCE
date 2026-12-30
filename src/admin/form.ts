@@ -57,9 +57,17 @@ export function field(f: Field, data: any, cx: Context): HTMLElement {
       const i = h('input', { ...aria, inputmode: 'numeric', autocomplete: 'off', value: show(value()), oninput: () => { const d = i.value.replace(/\D/g, '').slice(0, 11); put(d ? Number(d) : null); i.value = show(d); } });
       return wrap(f.type === 'money' ? h('div', { class: 'money' }, h('span', { 'aria-hidden': 'true' }, '₦'), i) : i);
     }
-    case 'pick': case 'product': {
-      const options = f.type === 'product' ? cx.all.products.map((p): [string, string] => [p.id, p.data.name]) : typeof f.options === 'function' ? f.options(cx.all) : f.options!;
-      const s = h('select', { ...aria, onchange: () => put(s.value) }, (f.type === 'product' || !options.some(([v]) => v === value())) && h('option', { value: '' }, f.type === 'product' ? 'Not chosen' : 'Choose'), options.map(([v, l]) => h('option', { value: v }, l)));
+    case 'products': {
+      // A review saved before this was a list holds a single product.
+      const chosen = () => [value() ?? []].flat().filter(Boolean) as string[];
+      return group(h('div', { class: 'ticks' }, cx.all.products.map((p) => {
+        const i = h('input', { type: 'checkbox', value: p.id, checked: chosen().includes(p.id), onchange: () => put(cx.all.products.map((x) => x.id).filter((x) => (x === p.id ? i.checked : chosen().includes(x)))) });
+        return h('label', { class: 'tick' }, i, p.data.name);
+      })));
+    }
+    case 'pick': {
+      const options = typeof f.options === 'function' ? f.options(cx.all) : f.options!;
+      const s = h('select', { ...aria, onchange: () => put(s.value) }, !options.some(([v]) => v === value()) && h('option', { value: '' }, 'Choose'), options.map(([v, l]) => h('option', { value: v }, l)));
       s.value = value() ?? '';
       return wrap(s);
     }

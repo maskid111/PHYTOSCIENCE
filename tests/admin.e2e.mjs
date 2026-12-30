@@ -106,7 +106,12 @@ try {
   await d.locator('.cards li').first().waitFor(); await snap(d, 'b1-products');
   await d.getByRole('button', { name: 'Move Crystal Cell up' }).click(); await d.waitForTimeout(400);
   const shop = await text('/shop/'); assert.ok(shop.indexOf('/products/crystal-cell/') < shop.indexOf('/products/double-stemcell/'));
-  await d.goto(base + '/admin/#/reviews/+new'); await box(d, 'name').fill('Test Person'); await box(d, 'text').fill('It arrived in two days.'); await box(d, 'product').selectOption('iiq-plus'); await snap(d, 'b2-review'); await save(d);
+  await d.goto(base + '/admin/#/reviews/+new'); await box(d, 'name').fill('Test Person'); await box(d, 'text').fill('It arrived in two days.'); await box(d, 'product').getByLabel('iiQ Plus').check(); await box(d, 'product').getByLabel('Crystal Cell').check(); await box(d, 'product').getByLabel('Snowphyll Forte').check(); await box(d, 'product').getByLabel('Snowphyll Forte').uncheck(); await box(d, 'product').scrollIntoViewIfNeeded(); await snap(d, 'b2-review'); await save(d);
+  { const key = [...db.rows.keys()].find((k) => k.startsWith('reviews/')); const row = db.rows.get(key); assert.deepEqual(row.data.product, ['crystal-cell', 'iiq-plus']);
+    const words = (await text('/testimonials/')).replace(/<[^>]+>/g, ''); assert.match(words, /Bought Crystal Cell and iiQ Plus/);
+    // Reviews saved when only one product could be chosen still work.
+    row.data.product = 'iiq-plus'; assert.match((await text('/testimonials/')).replace(/<[^>]+>/g, ''), /Bought iiQ Plus/);
+    await d.reload(); await box(d, 'product').getByLabel('iiQ Plus').waitFor(); assert.ok(await box(d, 'product').getByLabel('iiQ Plus').isChecked()); }
   assert.ok((await text('/')).includes('It arrived in two days.')); assert.ok((await text('/testimonials/')).includes('Test Person'));
   // A long review with a screenshot: shortened on the home page, opened by a tap.
   const long = 'Ordering was easy and the packs came well wrapped. '.repeat(12) + 'The very last words.';
